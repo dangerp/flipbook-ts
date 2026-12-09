@@ -195,13 +195,13 @@ export class FlipbookHandle {
    * Synthetic low-level events, for exercising the touch / legacy-mouse code paths that real
    * desktop input cannot reach. `target` selects where the event is dispatched.
    */
-  async dispatchTouch(type: 'touchstart' | 'touchmove' | 'touchend' | 'touchcancel', x: number, y: number, target = '.bounding-box') {
-    await this.page.evaluate(
+  async dispatchTouch(type: 'touchstart' | 'touchmove' | 'touchend' | 'touchcancel', x: number, y: number, target = '.bounding-box'): Promise<boolean> {
+    const prevented = await this.page.evaluate(
       ([type, x, y, target]) => {
         const el = document.querySelector(`#host ${target}`)!
         const touch = new Touch({ identifier: 1, target: el, clientX: x as number, clientY: y as number, pageX: x as number, pageY: y as number, screenX: x as number, screenY: y as number })
         const ended = type === 'touchend' || type === 'touchcancel'
-        el.dispatchEvent(
+        return !el.dispatchEvent(
           new TouchEvent(type as string, {
             bubbles: true,
             cancelable: true,
@@ -214,6 +214,19 @@ export class FlipbookHandle {
       [type, x, y, target] as const,
     )
     await this.tick()
+    return prevented
+  }
+  /** Synthetic wheel event on the viewport. Returns true if the component called preventDefault(). */
+  async dispatchWheel(deltaX: number, deltaY: number, x = 400, y = 300): Promise<boolean> {
+    const prevented = await this.page.evaluate(
+      ([dx, dy, x, y]) => {
+        const el = document.querySelector('#host .viewport')!
+        return !el.dispatchEvent(new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaX: dx, deltaY: dy, clientX: x, clientY: y }))
+      },
+      [deltaX, deltaY, x, y] as const,
+    )
+    await this.tick()
+    return prevented
   }
   async dispatchMouse(type: 'mousedown' | 'mousemove' | 'mouseup', x: number, y: number, opts: { button?: number; target?: string } = {}) {
     const { button = 0, target = '.bounding-box' } = opts
