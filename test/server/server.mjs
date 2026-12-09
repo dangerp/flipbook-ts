@@ -31,8 +31,8 @@ const roots = [
   ['/port-dist/', join(testRoot, '..', 'port', 'dist')],
 ]
 const vendor = {
-  '/vendor/vue3.js': join(testRoot, 'node_modules/vue/dist/vue.global.js'),
-  '/vendor/vue2.js': join(testRoot, 'node_modules/vue2/dist/vue.js'),
+  '/vendor/vue3.js': join(testRoot, 'node_modules/vue/dist/vue.global.prod.js'),
+  '/vendor/vue2.js': join(testRoot, 'node_modules/vue2/dist/vue.min.js'),
 }
 
 function resolve(pathname) {

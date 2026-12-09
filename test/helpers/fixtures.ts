@@ -29,6 +29,9 @@ export function pagesWithCover(n: number, kind: 'page' | 'hires' | 'wide' = 'pag
 
 export class FlipbookHandle {
   private pending = 0
+  /** Set true in tests that deliberately provoke an uncaught error. */
+  allowErrors = false
+  errors: string[] = []
   readonly host: Locator
   readonly viewport: Locator
   readonly boundingBox: Locator
@@ -90,9 +93,19 @@ export class FlipbookHandle {
     await this.page.evaluate(() => Promise.resolve())
   }
 
-  /** Advance the fake clock (drives rAF + Date.now), then let new images load. */
-  async advance(ms: number, opts: { settle?: boolean } = {}) {
-    await this.page.clock.runFor(ms)
+  /**
+   * Advance the fake clock in 16ms display frames (like a real browser: microtasks, i.e. the
+   * framework's re-render, run between frames), then let any newly requested images load.
+   */
+  async advance(ms: number, opts: { settle?: boolean; frame?: number } = {}) {
+    const frame = opts.frame ?? 16
+    let left = ms
+    while (left > 0) {
+      const step = Math.min(frame, left)
+      await this.page.clock.runFor(step)
+      await this.tick()
+      left -= step
+    }
     await this.tick()
     if (opts.settle !== false) await this.settle()
   }
@@ -256,7 +269,12 @@ export class FlipbookHandle {
 export const test = base.extend<{ impl: Impl; fb: FlipbookHandle }>({
   impl: ['legacy-vue3', { option: true }],
   fb: async ({ page, impl }, use, testInfo) => {
-    await use(new FlipbookHandle(page, impl, testInfo))
+    const handle = new FlipbookHandle(page, impl, testInfo)
+    const errors = handle.errors
+    page.on('pageerror', (e) => errors.push(String(e)))
+    await use(handle)
+    // Any uncaught exception in the component is a failure, unless the test opted out.
+    if (!handle.allowErrors) expect([...new Set(errors)].slice(0, 3), `uncaught page errors (${errors.length} total)`).toEqual([])
   },
 })
 export { expect }
