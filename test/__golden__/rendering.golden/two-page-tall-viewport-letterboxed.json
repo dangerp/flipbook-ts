@@ -1,0 +1,69 @@
+{
+  "mounted": true,
+  "viewport": {
+    "classes": [
+      "drag-to-scroll",
+      "viewport"
+    ],
+    "style": {
+      "cursor": "auto"
+    },
+    "scrollLeft": 0,
+    "scrollTop": 0,
+    "clientWidth": 1000,
+    "clientHeight": 900
+  },
+  "container": {
+    "transform": "scale(1)"
+  },
+  "clickToFlip": {
+    "left": {
+      "cursor": "auto"
+    },
+    "right": {
+      "cursor": "pointer"
+    }
+  },
+  "centerWrap": {
+    "transform": "translateX(0px)"
+  },
+  "fixedPages": [
+    {
+      "classes": [
+        "fixed",
+        "page"
+      ],
+      "src": "/fixtures/pages/page-01.svg",
+      "style": {
+        "width": "400px",
+        "height": "600px",
+        "left": "100px",
+        "top": "150px"
+      }
+    },
+    {
+      "classes": [
+        "fixed",
+        "page"
+      ],
+      "src": "/fixtures/pages/page-02.svg",
+      "style": {
+        "width": "400px",
+        "height": "600px",
+        "left": "500px",
+        "top": "150px"
+      }
+    }
+  ],
+  "polygonsWrap": {
+    "opacity": "1"
+  },
+  "polygons": [],
+  "boundingBox": {
+    "left": "100px",
+    "top": "150px",
+    "width": "800px",
+    "height": "600px",
+    "cursor": "zoom-in"
+  }
+}

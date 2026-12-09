@@ -2,7 +2,7 @@ import { test as base, expect, type Page, type Locator, type TestInfo } from '@p
 import { join } from 'node:path'
 import type { HarnessState, RecordedEvent, ZoomAt } from '../driver/contract'
 import { collectSnapshot } from './snapshot'
-import { DEFAULT_TOLERANCE, diff, readGolden, writeGolden, type Tolerance } from './compare'
+import { DEFAULT_TOLERANCE, diff, readGolden, writeGolden, type ToleranceSpec } from './compare'
 
 export type Impl = 'legacy-vue3' | 'legacy-vue2' | 'port'
 
@@ -244,7 +244,7 @@ export class FlipbookHandle {
    * Compare a value against its committed golden (recorded from the legacy Vue 3 build in
    * Chromium). Set UPDATE_GOLDEN=1 to (re)record; only allowed for that reference config.
    */
-  async golden(name: string, value: unknown, tol: Tolerance = DEFAULT_TOLERANCE) {
+  async golden(name: string, value: unknown, tol: ToleranceSpec = DEFAULT_TOLERANCE) {
     const specFile = this.info.file.split('/').pop()!.replace(/\.spec\.ts$/, '')
     const file = join(this.info.config.rootDir, '..', '__golden__', specFile, `${slug(name)}.json`)
     const data = JSON.parse(JSON.stringify(value))
@@ -261,7 +261,7 @@ export class FlipbookHandle {
     expect(diff(data, expected, tol), `golden mismatch: ${name}`).toEqual([])
   }
   /** snapshot() + golden() in one go. */
-  async expectSnapshot(name: string, tol?: Tolerance) {
+  async expectSnapshot(name: string, tol?: ToleranceSpec) {
     await this.golden(name, await this.snapshot(), tol)
   }
 }

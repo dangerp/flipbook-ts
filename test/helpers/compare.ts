@@ -7,7 +7,17 @@ export interface Tolerance {
   abs: number
   rel: number
 }
-export const DEFAULT_TOLERANCE: Tolerance = { abs: 1e-6, rel: 1e-9 }
+export type ToleranceSpec = Tolerance | ((path: string) => Tolerance)
+
+/**
+ * Browsers re-serialize inline styles: matrix3d() keeps ~6 significant digits and rgba()
+ * alpha is quantized to 1/255. A numerically identical port can therefore land one rounding
+ * step away, so tolerances are sized to that quantization (and no looser):
+ *  - lighting gradients: 0.006 absolute (alpha step is 0.0039)
+ *  - everything else: 2e-4 absolute / 2e-5 relative (6 significant digits)
+ */
+export const DEFAULT_TOLERANCE: ToleranceSpec = (path) =>
+  path.includes('.lighting.') ? { abs: 0.006, rel: 0 } : { abs: 2e-4, rel: 2e-5 }
 
 function numbersClose(a: number, b: number, tol: Tolerance) {
   const d = Math.abs(a - b)
@@ -15,8 +25,9 @@ function numbersClose(a: number, b: number, tol: Tolerance) {
 }
 
 /** Deep compare; every number embedded in any string is compared with tolerance. */
-export function diff(actual: unknown, expected: unknown, tol = DEFAULT_TOLERANCE, path = '$', out: string[] = []) {
+export function diff(actual: unknown, expected: unknown, spec: ToleranceSpec = DEFAULT_TOLERANCE, path = '$', out: string[] = []) {
   if (out.length > 30) return out
+  const tol = typeof spec === 'function' ? spec(path) : spec
   if (typeof expected === 'number' && typeof actual === 'number') {
     if (!numbersClose(actual, expected, tol)) out.push(`${path}: ${actual} != ${expected}`)
   } else if (typeof expected === 'string' && typeof actual === 'string') {
@@ -37,7 +48,7 @@ export function diff(actual: unknown, expected: unknown, tol = DEFAULT_TOLERANCE
   } else if (Array.isArray(expected)) {
     if (!Array.isArray(actual) || actual.length !== expected.length) {
       out.push(`${path}: array length ${Array.isArray(actual) ? actual.length : typeof actual} != ${expected.length}`)
-    } else expected.forEach((e, i) => diff(actual[i], e, tol, `${path}[${i}]`, out))
+    } else expected.forEach((e, i) => diff(actual[i], e, spec, `${path}[${i}]`, out))
   } else if (expected && typeof expected === 'object') {
     if (!actual || typeof actual !== 'object') out.push(`${path}: expected object, got ${actual}`)
     else {
@@ -46,7 +57,7 @@ export function diff(actual: unknown, expected: unknown, tol = DEFAULT_TOLERANCE
       for (const k of new Set([...Object.keys(a), ...Object.keys(e)])) {
         if (!(k in e)) out.push(`${path}.${k}: unexpected key`)
         else if (!(k in a)) out.push(`${path}.${k}: missing key`)
-        else diff(a[k], e[k], tol, `${path}.${k}`, out)
+        else diff(a[k], e[k], spec, `${path}.${k}`, out)
       }
     }
   } else if (actual !== expected) {
