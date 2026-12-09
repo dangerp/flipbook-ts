@@ -1,0 +1,39 @@
+#!/bin/sh
+# Runs the whole characterization test suite (see test/README.md).
+#
+#   bin/test                      run everything (Vue 3 oracle on 3 browsers + Vue 2 oracle on Chromium)
+#   bin/test specs/zoom.spec.ts   any arguments are passed through to `playwright test`
+#   IMPL=port bin/test            run against the port instead of the legacy Vue build
+#   UPDATE_GOLDEN=1 bin/test      re-record goldens (reference config only: legacy Vue 3, Chromium)
+set -e
+cd "$(dirname "$0")/.."
+ROOT=$PWD
+
+# Node: use whatever is on PATH, else the newest nvm-managed 22.x.
+if ! command -v node >/dev/null 2>&1; then
+  if [ -s "$HOME/.nvm/nvm.sh" ]; then
+    . "$HOME/.nvm/nvm.sh" >/dev/null 2>&1
+    nvm use 22 >/dev/null 2>&1 || true
+  fi
+fi
+command -v node >/dev/null 2>&1 || { echo "bin/test: node not found" >&2; exit 1; }
+command -v pnpm >/dev/null 2>&1 || { echo "bin/test: pnpm not found" >&2; exit 1; }
+
+IMPL="${IMPL:-legacy-vue3}"
+export IMPL
+PNPM_FLAGS="--ignore-scripts --config.auto-install-peers=false"
+
+case "$IMPL" in
+  legacy-*)
+    # The oracle is built from the untouched library sources by the repo's own `pnpm dist`.
+    [ -d node_modules ] || pnpm i $PNPM_FLAGS --config.lockfile=false
+    pnpm --config.verify-deps-before-run=false dist >/dev/null
+    ;;
+esac
+
+cd "$ROOT/test"
+[ -d node_modules ] || pnpm i $PNPM_FLAGS --frozen-lockfile
+export PLAYWRIGHT_BROWSERS_PATH="$ROOT/test/.browsers"
+[ -d .browsers ] || npx playwright install chromium firefox webkit
+
+exec npx playwright test "$@"
