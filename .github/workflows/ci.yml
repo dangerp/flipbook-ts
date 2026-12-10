@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with: { node-version-file: ".nvmrc", cache: yarn }
+      - name: Install dependencies
+        run: yarn install --immutable
+      - name: Run yarn check
+        run: yarn check
+
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+          cache-dependency-path: |
+            yarn.lock
+            examples/integrations/yarn.lock
+      - run: yarn install --immutable
+      - run: yarn build
+      # React, Vue and Svelte components, type-checked against the built library.
+      - run: yarn install --immutable
+        working-directory: examples/integrations
+      - run: yarn check
+        working-directory: examples/integrations
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: yarn
+          cache-dependency-path: |
+            yarn.lock
+            test/yarn.lock
+
+      - name: Install dependencies
+        run: yarn install --immutable
+        working-directory: test
+      - name: Install Playwright browsers
+        run: yarn playwright install --with-deps chromium firefox webkit
+        working-directory: test
+      - name: Run the characterization suite (Chromium, Firefox, WebKit) against the built library.
+        run: bin/test

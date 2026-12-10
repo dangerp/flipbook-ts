@@ -1,0 +1,32 @@
+#!/bin/sh
+# Builds the library and runs the whole browser test suite (see test/README.md).
+#
+#   bin/test                      run everything (Chromium, Firefox, WebKit)
+#   bin/test specs/zoom.spec.ts   any arguments are passed through to `playwright test`
+#   bin/test --project=chromium   one browser
+#   UPDATE_GOLDEN=1 bin/test --project=chromium specs/rendering.golden.spec.ts
+#                                 re-record numeric goldens (frozen references: only on purpose)
+set -e
+cd "$(dirname "$0")/.."
+ROOT=$PWD
+
+# Node: use whatever is on PATH, else the newest nvm-managed 22.x.
+if ! command -v node >/dev/null 2>&1; then
+  if [ -s "$HOME/.nvm/nvm.sh" ]; then
+    . "$HOME/.nvm/nvm.sh" >/dev/null 2>&1
+    nvm use 22 >/dev/null 2>&1 || true
+  fi
+fi
+command -v node >/dev/null 2>&1 || { echo "bin/test: node not found" >&2; exit 1; }
+command -v yarn >/dev/null 2>&1 || { echo "bin/test: yarn not found (run: corepack enable)" >&2; exit 1; }
+
+# The library is built into dist/ (served to the tests at /dist/).
+yarn install --immutable >/dev/null
+yarn build >/dev/null
+
+cd "$ROOT/test"
+yarn install --immutable >/dev/null
+export PLAYWRIGHT_BROWSERS_PATH="$ROOT/test/.browsers"
+[ -d .browsers ] || yarn playwright install chromium firefox webkit
+
+exec yarn playwright test "$@"

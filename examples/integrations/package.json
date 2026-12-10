@@ -1,0 +1,26 @@
+{
+  "name": "flipbook-integration-examples",
+  "private": true,
+  "type": "module",
+  "description": "Copy-paste integrations of @dangerp/flipbook-typescript, type-checked against the built library.",
+  "packageManager": "yarn@4.18.1",
+  "scripts": {
+    "check": "yarn check:react && yarn check:vue && yarn check:svelte",
+    "check:react": "tsc -p react/tsconfig.json",
+    "check:vue": "vue-tsc --noEmit -p vue/tsconfig.json",
+    "check:svelte": "svelte-check --tsconfig svelte/tsconfig.json --threshold warning"
+  },
+  "dependencies": {
+    "@dangerp/flipbook-typescript": "portal:../.."
+  },
+  "devDependencies": {
+    "@tsconfig/svelte": "^5.0.0",
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "svelte": "^5.0.0",
+    "svelte-check": "^4.0.0",
+    "typescript": "~5.9.3",
+    "vue": "^3.5.0",
+    "vue-tsc": "^3.0.0"
+  }
+}

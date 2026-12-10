@@ -1,299 +1,136 @@
-# flipbook-vue
+# @dangerp/flipbook-typescript
 
-[![npm version](https://badge.fury.io/js/flipbook-vue.svg)](https://badge.fury.io/js/flipbook-vue)
-![demo](https://github.com/ts1/flipbook-vue/workflows/demo/badge.svg)
+A framework-free 3D page-flip book (flip animation, zoom, drag/swipe, lighting) written in TypeScript.
+A port of [flipbook-vue](https://github.com/ts1/flipbook-vue) by Takeshi Sone (MIT): same options, same events,
+same DOM and CSS classes, and the same behavior (see [Behavior parity](#behavior-parity)), without Vue.
 
-`flipbook-vue` is a Vue component that displays images in 3D page flip effect.
+Not published to npm: it is installed from a GitHub release tarball.
 
-Demo page is [here](https://ts1.github.io/flipbook-vue/).
+## Install
 
-## Installation
+Releases are tagged `vX.Y.Z` and carry `dangerp-flipbook-typescript-X.Y.Z.tgz`. With Yarn (Berry) or any npm client:
 
-Install as a module:
-
-```
-npm i -S flipbook-vue
-```
-
-or
-
-```
-yarn add flipbook-vue
+```sh
+yarn add @dangerp/flipbook-typescript@https://github.com/dangerp/flipbook-vue/releases/download/v0.1.0/dangerp-flipbook-typescript-0.1.0.tgz
 ```
 
-or
-
-```
-pnpm add flipbook-vue
-```
-
-Or include in html:
-
-```html
-<script src="https://unpkg.com/flipbook-vue"></script>
-```
-
-> **BREAKING CHANGE**: This form now provides Vue 3 version.
-> If you are using Vue 2.x, use `"https://unpkg.com/flipbook-vue/dist/vue2/flipbook.min.js"` (preferred) or `"https://unpkg.com/flipbook-vue@0"`.
+The URL ends up in `package.json` and Yarn pins a checksum in `yarn.lock`, so a remote build only downloads and
+unpacks it (`yarn install --immutable`); the library is never built on your server. To upgrade, run the same
+command with the new version. A plain `<script>` global (`Flipbook`) is in the tarball too:
+`node_modules/@dangerp/flipbook-typescript/dist/flipbook.iife.js`.
 
 ## Usage
 
-```html
-<template>
-  <flipbook class="flipbook" :pages="['array', 'of', 'image', 'URLs']"></flipbook>
-</template>
+```ts
+import { Flipbook } from '@dangerp/flipbook-typescript'
 
-<style>
-.flipbook {
-  width: 90vw;
-  height: 90vh;
-}
-</style>
+const book = new Flipbook(containerEl, { pages: ['1.jpg', '2.jpg', '3.jpg', '4.jpg'] })
+book.on('flip-right-end', (page) => {})
+book.on('change', (state) => {})   // page, numPages, canFlipLeft/Right, canZoomIn/Out
+book.setOptions({ startPage: 3 })
+book.flipRight(); book.zoomIn(); book.resize(); book.destroy()
 ```
 
-If installed as a module, with Vue 3.x,
-
-```html
-<script>
-import Flipbook from 'flipbook-vue'
-export default {
-  components: { Flipbook }
-}
-</script>
-```
-
-To use with Vue 2.x,
-```js
-import Flipbook from 'flipbook-vue/vue2'
-```
-
-## Props
-
-### `pages`
-
-Array of image URLs. Required.
-All images should have the same aspect ratio.
-
-If the first element is `null`, the next element is displayed alone (as the cover page).
-
-All other props are optional.
-
-### `pagesHiRes`
-
-Array of high resolution versions of image URLs.
-They are used when zoomed.
-
-### `flipDuration`
-
-Duration of page flipping animation in milliseconds.
-Defaults to 1000.
-
-### `zoomDuration`
-
-Duration of zoom in/out animation in milliseconds.
-Defaults to 500.
-
-### `zooms`
-
-Array of possible magnifications.
-`null` is equivalent to `[1]` (no zoom).
-Defaults to `[1, 2, 4]`. _NOTE_ : Do **NOT** pass an empty array.
-
-### `ambient`
-
-Intensity of ambient light in 0 to 1.
-Smaller value gives more shades.
-Defaults to 0.4.
-
-### `gloss`
-
-Intensity of specular light in 0 to 1.
-Higher value gives more gloss.
-Defaults to 0.6.
-
-### `perspective`
-
-Z-axis distance in pixels between the screen and the viewer.
-Higher value gives less effect.
-Defaults to 2400.
-
-### `nPolygons`
-
-How many rectangles a single page is horizontally split into.
-Higher value gives higher quality rendering in exchange for performance.
-Defaults to 10.
-
-### `singlePage`
-
-Force single page mode regardless of viewport size.
-Defaults to false.
-
-### `forwardDirection`
-
-Reading direction.
-If your document is right-to-left, set this `"left"`.
-Default is `"right"`.
-
-### `centering`
-
-Enable centering of the cover pages.
-Default is `true`.
-
-### `startPage`
-
-Page number (>= 1) to open.
-Default is `null`.
-
-### `loadingImage`
-
-URL of an image that is displayed while page is loading.
-By default internal animated SVG is used.
-
-### `clickToZoom`
-
-Zoom in or out on click or tap. Default is `true`.
-
-### `dragToFlip`
-
-Flip page by dragging/swiping. Default is `true`.
-
-### `wheel`
-
-When set to `'zoom'`, mouse wheel events zoom in/out the page.
-Default is `'scroll'`, wheel events and touch pad scroll gestures scroll the zoomed page.
-
-## Events
-
-### `flip-left-start`
-
-Fired when flip to left animation starts. Argument is page number before flip.
-
-### `flip-left-end`
-
-Fired when flip to left animation ends. Argument is page number after flip.
-
-### `flip-right-start`
-
-Fired when flip to right animation starts. Argument is page number before flip.
-
-### `flip-right-end`
-
-Fired when flip to right animation ends. Argument is page number after flip.
-
-### `zoom-start`
-
-Fired when zoom-in/out animation starts.
-Argument is magnification after zoom.
-
-### `zoom-end`
-
-Fired when zoom-in/out animation ends.
-Argument is magnification after zoom.
-
-## Slot props
-
-This component exposes some properties and methods as slot properties.
-Example usage:
-
-```html
-<flipbook :pages="pages" v-slot="flipbook">
-  <button @click="flipbook.flipLeft">Previous Page</button>
-  <button @click="flipbook.flipRight">Next Page</button>
-</flipbook>
-```
-
-For more practical usage, refer to [`src/App.vue`](https://github.com/ts1/flipbook-vue/blob/master/src/App.vue) (the demo page source).
-
-These properties and methods can also be referred through `$refs` to the `flipbook` component.
-
-### `canFlipLeft`
-
-True if it can flip to previous page. _NOTE_: Can return false if currently being animated.
-
-### `canFlipRight`
-
-True if it can flip to next page. _NOTE_: Can return false if currently being animated.
-
-### `canZoomIn`
-
-True if it can zoom in.
-
-### `canZoomOut`
-
-True if it can zoom out.
-
-### `page`
-
-Current page number (1 to `numPages`).
-
-### `numPages`
-
-Total number of pages.
-
-### `flipLeft()`
-
-Method to flip to previous page.
-
-### `flipRight()`
-
-Method to flip to next page.
-
-### `zoomIn()`
-
-Method to zoom in.
-
-### `zoomOut()`
-
-Method to zoom out.
-
-## CSS API
-
-You may need to specify the size of view port in your style sheet, directly to
-`<flipbook>` element, or to `.viewport` sub-element of flipbook.
-
-If the size is horizontally long and `singlePage` prop is `false` (default), it displays two pages spread, suitable for desktop browsers.
-If it's vertically long, it displays single pages, suitable for smartphones.
-
-There are some internal classes.
-
-### `.viewport`
-
-A `<div>` element that contains everything but `<slot>`.
-`<slot>` is placed above `.viewport`.
-
-### `.bounding-box`
-
-Approximate bounding box of the displayed images.
-Suitable to give `box-shadow`.
-
-## Browser support
-
-Supports modern browsers and IE 11.
+The **container's size is the book's size**; give it a width and height. If it is wider than tall (and `singlePage`
+is false) two pages are shown, otherwise one. The instance listens to window `resize`; call `resize()` when only
+the container changes.
+
+## For AI agents
+
+The package ships `llms.txt` (the whole API on one page, with gotchas) and `skills/flipbook-integration/SKILL.md`
+(an agent skill: step-by-step integration plus React, Vue and Svelte patterns), both under
+`node_modules/@dangerp/flipbook-typescript/`. Copy the skill folder into your project's skills directory
+(for example `.claude/skills/`) to have it picked up automatically. Types are self-contained
+(`dist/index.d.ts`, every option documented with its default).
+
+Copy-paste examples for plain HTML, React, Vue 3 and Svelte 5 (also usable from Next.js, Nuxt and SvelteKit) are in
+[`examples/integrations`](examples/integrations) and are type-checked in CI.
+
+## Options
+
+Pass them to the constructor, or change them later with `setOptions` (`undefined` restores the default).
+
+| Option | Default | |
+| --- | --- | --- |
+| `pages` | (required) | Array of image URLs, all with the same aspect ratio. A leading `null` shows the next page alone as the cover. |
+| `pagesHiRes` | `[]` | High-resolution versions of `pages`, used when zoomed. Indexed exactly like `pages`: if `pages` starts with a `null` cover, start `pagesHiRes` with `null` (or `''`) as well, otherwise every hi-res image is one page off. A `null`, empty or missing entry uses the normal image. |
+| `flipDuration` | `1000` | Page flip animation, ms. |
+| `zoomDuration` | `500` | Zoom animation, ms. |
+| `zooms` | `[1, 2, 4]` | Possible magnifications. `null` means no zoom. Do not pass an empty array. |
+| `ambient` | `0.4` | Ambient light 0 to 1; smaller gives more shade. |
+| `gloss` | `0.6` | Specular light 0 to 1; higher is glossier. |
+| `perspective` | `2400` | Distance in pixels between screen and viewer; higher gives less effect. |
+| `nPolygons` | `10` | Slices per page; higher is smoother but slower. |
+| `singlePage` | `false` | Force single page mode (applied on the next resize). |
+| `forwardDirection` | `'right'` | Reading direction; `'left'` for right-to-left documents. |
+| `centering` | `true` | Center cover pages. |
+| `startPage` | `null` | Page number (1 or more) to open; changing it navigates. |
+| `loadingImage` | built-in SVG | Image shown while a page loads. |
+| `clickToZoom` | `true` | Zoom on click or tap. |
+| `dragToFlip` | `true` | Flip by dragging or swiping. |
+| `swipeMin` | `3` | Pixels of movement before a drag starts a flip (and below which a click is a click). |
+| `wheel` | `'scroll'` | `'zoom'`: the wheel zooms; otherwise it scrolls the zoomed page. |
+
+Invalid options log a `[flipbook]` warning and are otherwise used as given.
+
+## Events and methods
+
+`book.on(name, listener)` returns an unsubscribe function.
+
+| Event | Argument |
+| --- | --- |
+| `flip-left-start` / `flip-right-start` | page number before the flip |
+| `flip-left-end` / `flip-right-end` | page number after the flip |
+| `zoom-start` / `zoom-end` | magnification after the zoom |
+| `change` | the new state (below); not fired for the initial state |
+
+`book.state` is `{ page, numPages, canFlipLeft, canFlipRight, canZoomIn, canZoomOut }`
+(`canFlip*` is false while a flip is animating). Methods: `flipLeft()`, `flipRight()`, `zoomIn(at?)`,
+`zoomOut(at?)` (`at` is `{ pageX, pageY }` to keep fixed), `setOptions()`, `resize()`, `destroy()`.
+
+## CSS
+
+The library injects its own stylesheet (scoped under `.flipbook`) and the root element fills the container.
+Classes you may want to style: `.viewport` (everything), `.bounding-box` (approximate bounds of the displayed
+pages, handy for `box-shadow`), `.page`, `.polygon`, `.lighting`, `.click-to-flip`.
+
+## Behavior parity
+
+The original component's behavior is pinned by a browser test suite (`test/`): hundreds of exact numeric
+snapshots of every polygon matrix and lighting gradient, pixel baselines, and behavior specs, recorded from
+the original Vue implementation and run on Chromium, Firefox and WebKit. Quirks of the original are
+reproduced on purpose (tests named `characterization: ...`). Differences: no Vue, the root fills its container,
+`destroy()` also removes the window resize listener, `setOptions`/`change`, and the ES2020 build (no IE 11).
 
 ## Development
 
-To start development server with demo pages:
-
-```
-cd examples/demo
-pnpm i
-pnpm serve
-```
-
-To package for npm:
-
-```
-pnpm dist
+```sh
+yarn install
+yarn check        # typecheck, layering rules, unit tests, build, type-check of the built .d.ts, package lint (publint, are-the-types-wrong)
+yarn mutation     # StrykerJS on core/behavior/runtime with the unit tests (fails below 85%)
+yarn demo         # builds, then serves a hand-test page at http://127.0.0.1:47320/ (DEMO_PORT to change)
+bin/test          # the browser suite (Chromium, Firefox, WebKit); see test/README.md
 ```
 
-## Credits
+`src/` is layered, dependencies point down only (enforced by `yarn deps`):
 
-- vivekKodira: README correction
-- siderisng: `dragToFlip`
-- MaikoTan: TypeScript support
+| Dir | Contents |
+| --- | --- |
+| `src/core` | pure code: options, page model, layout, geometry (polygons), lighting, zoom math, easing, matrix, emitter, environment interfaces |
+| `src/runtime` | `Store`/`Runtime` interfaces and the microtask scheduler (swappable; the contract tests in `scheduler.test.ts` define what an implementation must do) |
+| `src/behavior` | flip, zoom, input, page navigation, watchers; talks to the outside only through `core/env` |
+| `src/dom` | renderer, image loader, styles |
+| `src/facade` | the `Flipbook` class |
 
-## License
+`src/test-support` has helpers for unit tests (a fake clock, animation frames and viewport).
 
-MIT
+### Making a release
 
-Copyright © 2019-2023 Takeshi Sone.
+1. Bump `version` in `package.json` and commit.
+2. `git tag v<version> && git push origin v<version>`: the `release` workflow runs the checks, packs, and attaches
+   the tarball. Or locally: `yarn pack`, then upload the `.tgz` to a GitHub release.
+
+## Credits and license
+
+MIT. Copyright (c) Takeshi Sone and flipbook-vue contributors (the original component, whose credits include
+vivekKodira, siderisng and MaikoTan), and (c) 2026 dangerp.

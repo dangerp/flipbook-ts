@@ -1,0 +1,417 @@
+{
+  "mounted": true,
+  "viewport": {
+    "classes": [
+      "drag-to-scroll",
+      "viewport"
+    ],
+    "style": {
+      "cursor": "grabbing"
+    },
+    "scrollLeft": 0,
+    "scrollTop": 0,
+    "clientWidth": 600,
+    "clientHeight": 600
+  },
+  "container": {
+    "transform": "scale(1)"
+  },
+  "clickToFlip": {
+    "left": {
+      "cursor": "auto"
+    },
+    "right": {
+      "cursor": "auto"
+    }
+  },
+  "centerWrap": {
+    "transform": "translateX(0px)"
+  },
+  "fixedPages": [
+    {
+      "classes": [
+        "fixed",
+        "page"
+      ],
+      "src": "/fixtures/pages/page-02.svg",
+      "style": {
+        "width": "400px",
+        "height": "600px",
+        "left": "100px",
+        "top": "0px"
+      }
+    }
+  ],
+  "polygonsWrap": {
+    "opacity": "1"
+  },
+  "polygons": [
+    {
+      "classes": [
+        "polygon"
+      ],
+      "style": {
+        "background-image": "url(\"/fixtures/pages/page-01.svg\")",
+        "background-size": "400px 600px",
+        "background-position": "0% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(-0.983798, 0, -0.0941083, 3.92e-05, 0, 1, 0, 0, 0.218554, 0, -0.995562, 0.0004148, 667.098, 0, 277.782, 0.884257)",
+        "z-index": "278"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+      }
+    },
+    {
+      "classes": [
+        "polygon"
+      ],
+      "style": {
+        "background-image": "url(\"/fixtures/pages/page-01.svg\")",
+        "background-size": "400px 600px",
+        "background-position": "11.1111% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(-0.92542, 0, -0.278991, 0.0001162, 0, 1, 0, 0, 0.399028, 0, -0.960294, 0.0004001, 627.804, 0, 274.023, 0.885824)",
+        "z-index": "239"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.016) 75%, rgba(255, 255, 255, 0.07))"
+      }
+    },
+    {
+      "classes": [
+        "polygon"
+      ],
+      "style": {
+        "background-image": "url(\"/fixtures/pages/page-01.svg\")",
+        "background-size": "400px 600px",
+        "background-position": "22.2222% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(-0.834258, 0, -0.45399, 0.0001891, 0, 1, 0, 0, 0.565366, 0, -0.891007, 0.0003712, 590.842, 0, 262.88, 0.890467)",
+        "z-index": "199"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.224) 25%, rgba(255, 255, 255, 0.455) 50%, rgba(255, 255, 255, 0.6) 75%, rgba(255, 255, 255, 0.5))"
+      }
+    },
+    {
+      "classes": [
+        "polygon"
+      ],
+      "style": {
+        "background-image": "url(\"/fixtures/pages/page-01.svg\")",
+        "background-size": "400px 600px",
+        "background-position": "33.3333% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(-0.713542, 0, -0.612907, 0.0002553, 0, 1, 0, 0, 0.711676, 0, -0.790155, 0.0003292, 557.521, 0, 244.747, 0.898022)",
+        "z-index": "159"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.27) 25%, rgba(255, 255, 255, 0.094) 50%, rgba(255, 255, 255, 0.02) 75%, rgba(255, 255, 255, 0.004))"
+      }
+    },
+    {
+      "classes": [
+        "polygon"
+      ],
+      "style": {
+        "background-image": "url(\"/fixtures/pages/page-01.svg\")",
+        "background-size": "400px 600px",
+        "background-position": "44.4444% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(-0.567548, 0, -0.750111, 0.0003125, 0, 1, 0, 0, 0.832775, 0, -0.661312, 0.0002755, 529.022, 0, 220.267, 0.908222)",
+        "z-index": "122"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgba(0, 0, 0, 0.996) 50%, rgba(0, 0, 0, 0.976) 75%, rgba(0, 0, 0, 0.953)), linear-gradient(to right, rgba(255, 255, 255, 0.004), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+      }
+    },
+    {
+      "classes": [
+        "polygon"
+      ],
+      "style": {
+        "background-image": "url(\"/fixtures/pages/page-01.svg\")",
+        "background-size": "400px 600px",
+        "background-position": "55.5556% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(-0.401449, 0, -0.860742, 0.0003586, 0, 1, 0, 0, 0.924372, 0, -0.509041, 0.0002121, 506.353, 0, 190.307, 0.920705)",
+        "z-index": "87"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.953), rgba(0, 0, 0, 0.93) 25%, rgba(0, 0, 0, 0.906) 50%, rgba(0, 0, 0, 0.882) 75%, rgba(0, 0, 0, 0.855)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+      }
+    },
+    {
+      "classes": [
+        "polygon"
+      ],
+      "style": {
+        "background-image": "url(\"/fixtures/pages/page-01.svg\")",
+        "background-size": "400px 600px",
+        "background-position": "66.6667% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(-0.221128, 0, -0.940881, 0.000392, 0, 1, 0, 0, 0.983223, 0, -0.338738, 0.0001411, 490.319, 0, 155.929, 0.93503)",
+        "z-index": "58"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.855), rgba(0, 0, 0, 0.83) 25%, rgba(0, 0, 0, 0.804) 50%, rgba(0, 0, 0, 0.776) 75%, rgba(0, 0, 0, 0.75)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+      }
+    },
+    {
+      "classes": [
+        "polygon"
+      ],
+      "style": {
+        "background-image": "url(\"/fixtures/pages/page-01.svg\")",
+        "background-size": "400px 600px",
+        "background-position": "77.7778% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(-0.0329734, 0, -0.987688, 0.0004115, 0, 1, 0, 0, 1.00724, 0, -0.156434, 6.51e-05, 481.487, 0, 118.349, 0.950688)",
+        "z-index": "33"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.72) 25%, rgba(0, 0, 0, 0.694) 50%, rgba(0, 0, 0, 0.667) 75%, rgba(0, 0, 0, 0.64)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+      }
+    },
+    {
+      "classes": [
+        "polygon"
+      ],
+      "style": {
+        "background-image": "url(\"/fixtures/pages/page-01.svg\")",
+        "background-size": "400px 600px",
+        "background-position": "88.8889% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(0.156349, 0, -0.999507, 0.0004164, 0, 1, 0, 0, 0.99558, 0, 0.0314107, -1.3e-05, 480.17, 0, 78.9, 0.967125)",
+        "z-index": "15"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.64), rgba(0, 0, 0, 0.608) 25%, rgba(0, 0, 0, 0.58) 50%, rgba(0, 0, 0, 0.553) 75%, rgba(0, 0, 0, 0.525)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+      }
+    },
+    {
+      "classes": [
+        "polygon"
+      ],
+      "style": {
+        "background-image": "url(\"/fixtures/pages/page-01.svg\")",
+        "background-size": "400px 600px",
+        "background-position": "100% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(0.340133, 0, -0.975917, 0.0004066, 0, 1, 0, 0, 0.948649, 0, 0.218143, -9.08e-05, 486.415, 0, 38.9789, 0.983759)",
+        "z-index": "4"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.525), rgba(0, 0, 0, 0.498) 25%, rgba(0, 0, 0, 0.47) 50%, rgba(0, 0, 0, 0.443) 75%, rgba(0, 0, 0, 0.416)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+      }
+    },
+    {
+      "classes": [
+        "blank",
+        "polygon"
+      ],
+      "style": {
+        "background-size": "400px 600px",
+        "background-position": "0% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(-0.340133, 0, 0.975917, -0.0004066, 0, 1, 0, 0, -0.948649, 0, -0.218143, 9.08e-05, 300, 0, 0, 1)",
+        "z-index": "0"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.784), rgba(0, 0, 0, 0.757) 25%, rgba(0, 0, 0, 0.73) 50%, rgba(0, 0, 0, 0.7) 75%, rgba(0, 0, 0, 0.675)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+      }
+    },
+    {
+      "classes": [
+        "blank",
+        "polygon"
+      ],
+      "style": {
+        "background-size": "400px 600px",
+        "background-position": "11.1111% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(-0.156349, 0, 0.999507, -0.0004164, 0, 1, 0, 0, -0.99558, 0, -0.0314107, 1.3e-05, 286.415, 0, 38.9789, 0.983759)",
+        "z-index": "4"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.675), rgba(0, 0, 0, 0.647) 25%, rgba(0, 0, 0, 0.62) 50%, rgba(0, 0, 0, 0.592) 75%, rgba(0, 0, 0, 0.56)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+      }
+    },
+    {
+      "classes": [
+        "blank",
+        "polygon"
+      ],
+      "style": {
+        "background-size": "400px 600px",
+        "background-position": "22.2222% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(0.0329734, 0, 0.987688, -0.0004115, 0, 1, 0, 0, -1.00724, 0, 0.156434, -6.51e-05, 280.17, 0, 78.9, 0.967125)",
+        "z-index": "15"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.533) 25%, rgba(0, 0, 0, 0.506) 50%, rgba(0, 0, 0, 0.48) 75%, rgba(0, 0, 0, 0.45)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+      }
+    },
+    {
+      "classes": [
+        "blank",
+        "polygon"
+      ],
+      "style": {
+        "background-size": "400px 600px",
+        "background-position": "33.3333% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(0.221128, 0, 0.940881, -0.000392, 0, 1, 0, 0, -0.983223, 0, 0.338738, -0.0001411, 281.487, 0, 118.349, 0.950688)",
+        "z-index": "33"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.424) 25%, rgba(0, 0, 0, 0.396) 50%, rgba(0, 0, 0, 0.37) 75%, rgba(0, 0, 0, 0.345)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+      }
+    },
+    {
+      "classes": [
+        "blank",
+        "polygon"
+      ],
+      "style": {
+        "background-size": "400px 600px",
+        "background-position": "44.4444% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(0.401449, 0, 0.860742, -0.0003586, 0, 1, 0, 0, -0.924372, 0, 0.509041, -0.0002121, 290.319, 0, 155.929, 0.93503)",
+        "z-index": "58"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.345), rgba(0, 0, 0, 0.318) 25%, rgba(0, 0, 0, 0.294) 50%, rgba(0, 0, 0, 0.27) 75%, rgba(0, 0, 0, 0.247)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+      }
+    },
+    {
+      "classes": [
+        "blank",
+        "polygon"
+      ],
+      "style": {
+        "background-size": "400px 600px",
+        "background-position": "55.5556% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(0.567548, 0, 0.750111, -0.0003125, 0, 1, 0, 0, -0.832775, 0, 0.661312, -0.0002755, 306.353, 0, 190.307, 0.920705)",
+        "z-index": "87"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.247), rgba(0, 0, 0, 0.224) 25%, rgba(0, 0, 0, 0.204) 50%, rgba(0, 0, 0, 0.184) 75%, rgba(0, 0, 0, 0.16)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0.004))"
+      }
+    },
+    {
+      "classes": [
+        "blank",
+        "polygon"
+      ],
+      "style": {
+        "background-size": "400px 600px",
+        "background-position": "66.6667% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(0.713542, 0, 0.612907, -0.0002553, 0, 1, 0, 0, -0.711676, 0, 0.790155, -0.0003292, 329.022, 0, 220.267, 0.908222)",
+        "z-index": "122"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.145) 25%, rgba(0, 0, 0, 0.125) 50%, rgba(0, 0, 0, 0.11) 75%, rgba(0, 0, 0, 0.094)), linear-gradient(to right, rgba(255, 255, 255, 0.004), rgba(255, 255, 255, 0.02) 25%, rgba(255, 255, 255, 0.094) 50%, rgba(255, 255, 255, 0.27) 75%, rgba(255, 255, 255, 0.5))"
+      }
+    },
+    {
+      "classes": [
+        "blank",
+        "polygon"
+      ],
+      "style": {
+        "background-size": "400px 600px",
+        "background-position": "77.7778% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(0.834258, 0, 0.45399, -0.0001891, 0, 1, 0, 0, -0.565366, 0, 0.891007, -0.0003712, 357.521, 0, 244.747, 0.898022)",
+        "z-index": "159"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.094), rgba(0, 0, 0, 0.08) 25%, rgba(0, 0, 0, 0.067) 50%, rgba(0, 0, 0, 0.055) 75%, rgba(0, 0, 0, 0.043)), linear-gradient(to right, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.6) 25%, rgba(255, 255, 255, 0.455) 50%, rgba(255, 255, 255, 0.224) 75%, rgba(255, 255, 255, 0.07))"
+      }
+    },
+    {
+      "classes": [
+        "blank",
+        "polygon"
+      ],
+      "style": {
+        "background-size": "400px 600px",
+        "background-position": "88.8889% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(0.92542, 0, 0.278991, -0.0001162, 0, 1, 0, 0, -0.399028, 0, 0.960294, -0.0004001, 390.842, 0, 262.88, 0.890467)",
+        "z-index": "199"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.043), rgba(0, 0, 0, 0.03) 25%, rgba(0, 0, 0, 0.024) 50%, rgba(0, 0, 0, 0.016) 75%, rgba(0, 0, 0, 0.01)), linear-gradient(to right, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.016) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+      }
+    },
+    {
+      "classes": [
+        "blank",
+        "polygon"
+      ],
+      "style": {
+        "background-size": "400px 600px",
+        "background-position": "100% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(0.983798, 0, 0.0941083, -3.92e-05, 0, 1, 0, 0, -0.218554, 0, 0.995562, -0.0004148, 427.804, 0, 274.023, 0.885824)",
+        "z-index": "239"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.01), rgba(0, 0, 0, 0.008) 25%, rgba(0, 0, 0, 0.004) 50%, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+      }
+    }
+  ],
+  "boundingBox": {
+    "left": "100px",
+    "top": "0px",
+    "width": "400px",
+    "height": "600px",
+    "cursor": "grabbing"
+  }
+}

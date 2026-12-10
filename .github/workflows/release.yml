@@ -1,38 +1,33 @@
-name: npm publish
+name: release
 
+# Push a tag like `v0.1.0` (must match package.json "version") to build the package tarball and attach it to
+# a GitHub release, together with llms.txt (stable URL: .../releases/latest/download/llms.txt). Consumers install that tarball URL; nothing is published to npm.
 on:
   push:
-    tags: 'v*'
+    tags: ['v*']
+
+permissions:
+  contents: write
 
 jobs:
-  publish-npm:
+  release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - run: corepack enable
+      - uses: actions/setup-node@v4
         with:
-          node-version: 16
-          registry-url: https://registry.npmjs.org/
-
-      - uses: pnpm/action-setup@v2.0.1
-        with:
-          version: 7
-
-      - name: Get pnpm store directory
-        id: pnpm-cache
+          node-version: 22
+          cache: yarn
+      - run: yarn install --immutable
+      - name: Tag matches package version
         run: |
-          echo "::set-output name=pnpm_cache_dir::$(pnpm store path)"
-
-      - uses: actions/cache@v3
-        name: Setup pnpm cache
-        with:
-          path: ${{ steps.pnpm-cache.outputs.pnpm_cache_dir }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
-
-      - run: pnpm i
-      - run: npm run dist
-      - run: npm publish
+          v="$(node -p "require('./package.json').version")"
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != package version $v"; exit 1; }
+      - run: yarn check
+      - name: Pack
+        run: mkdir -p "$RUNNER_TEMP/pack" && yarn pack --out "$RUNNER_TEMP/pack/dangerp-flipbook-typescript-$(node -p "require('./package.json').version").tgz"
+      - name: Create release
         env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_AUTH_TOKEN}}
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/pack/*.tgz llms.txt --title "$GITHUB_REF_NAME" --generate-notes

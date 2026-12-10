@@ -1,0 +1,5 @@
+{
+  "extends": "@tsconfig/svelte/tsconfig.json",
+  "compilerOptions": { "noEmit": true, "types": [], "skipLibCheck": true, "lib": ["ES2020", "DOM"] },
+  "include": ["./*.svelte", "./*.ts"]
+}
