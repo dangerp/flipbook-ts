@@ -1,5 +1,5 @@
 // Prints the CHANGELOG.md section of one version (for the GitHub release description).
-//   node scripts/changelog-section.mjs 0.1.2
+//   node scripts/changelog-section.mjs 0.2.0
 // Exits with an error when the version has no section, so a release cannot go out without release notes.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";

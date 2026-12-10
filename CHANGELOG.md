@@ -7,7 +7,7 @@ adds fixes and backwards-compatible features. Each release's section is also its
 
 Latest copy of this file: https://github.com/dangerp/flipbook-ts/releases/latest/download/CHANGELOG.md
 
-## [0.1.2] - 2026-12-10
+## [0.2.0] - 2026-12-10
 
 ### Upgrade notes
 
@@ -18,7 +18,7 @@ Latest copy of this file: https://github.com/dangerp/flipbook-ts/releases/latest
   `.announcer` live region. Code that selects the root's children by position, or styles `.flipbook > *`, may be
   affected.
 - The repository moved from `dangerp/flipbook-vue` to `dangerp/flipbook-ts`. Old GitHub URLs redirect, but update the
-  install URL: `https://github.com/dangerp/flipbook-ts/releases/download/v0.1.2/dangerp-flipbook-typescript-0.1.2.tgz`.
+  install URL: `https://github.com/dangerp/flipbook-ts/releases/download/v0.2.0/dangerp-flipbook-typescript-0.2.0.tgz`.
 
 ### Added
 
