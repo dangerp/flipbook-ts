@@ -11,7 +11,7 @@ Not published to npm: it is installed from a GitHub release tarball.
 Releases are tagged `vX.Y.Z` and carry `dangerp-flipbook-typescript-X.Y.Z.tgz`. With Yarn (Berry) or any npm client:
 
 ```sh
-yarn add @dangerp/flipbook-typescript@https://github.com/dangerp/flipbook-vue/releases/download/v0.1.0/dangerp-flipbook-typescript-0.1.0.tgz
+yarn add @dangerp/flipbook-typescript@https://github.com/dangerp/flipbook-ts/releases/download/v0.1.1/dangerp-flipbook-typescript-0.1.1.tgz
 ```
 
 The URL ends up in `package.json` and Yarn pins a checksum in `yarn.lock`, so a remote build only downloads and
@@ -133,4 +133,4 @@ bin/test          # the browser suite (Chromium, Firefox, WebKit); see test/READ
 ## Credits and license
 
 MIT. Copyright (c) Takeshi Sone and flipbook-vue contributors (the original component, whose credits include
-vivekKodira, siderisng and MaikoTan), and (c) 2026 dangerp.
+vivekKodira, siderisng and MaikoTan), and (c) 2026 Justin Powers.
