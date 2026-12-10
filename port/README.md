@@ -25,6 +25,15 @@ Options, defaults and events match the legacy component. The container's size is
 
 `src/test-support` holds helpers for unit tests (a fake clock/frame/viewport environment).
 
+## Try it by hand
+
+```sh
+cd port && pnpm demo      # builds, then serves http://127.0.0.1:47320/ (DEMO_PORT=... to change)
+```
+
+The demo page (`examples/demo/`) has buttons for the public methods, live controls for every option, a
+container-size slider, and an event/`change` log. `window.fb` is the instance for console experiments.
+
 ## Commands
 
 `pnpm check` (typecheck + layering + unit tests), `pnpm build`, and from the repo root `IMPL=port bin/test`

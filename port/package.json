@@ -11,7 +11,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "deps": "depcruise src --config .dependency-cruiser.cjs",
-    "check": "tsc --noEmit && depcruise src --config .dependency-cruiser.cjs && vitest run"
+    "check": "tsc --noEmit && depcruise src --config .dependency-cruiser.cjs && vitest run",
+    "demo": "vite build && vite build --mode iife && node examples/demo/serve.mjs"
   },
   "dependencies": {
     "rematrix": "0.7.2"

@@ -1,5 +1,10 @@
 /** The component CSS (legacy: scoped SFC styles), scoped to descendants of `.flipbook` instead. */
 export const CSS = `
+/* The root fills its container (the legacy root was unstyled; apps sized it themselves). */
+.flipbook {
+  width: 100%;
+  height: 100%;
+}
 .flipbook .viewport {
   -webkit-overflow-scrolling: touch;
   width: 100%;
