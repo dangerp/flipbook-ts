@@ -91,13 +91,12 @@ test('setOptions changes only what is given; undefined restores the default', as
     ;(window as any).fb = new window.Flipbook(document.getElementById('host')!, { pages: P, singlePage: true }) // eslint-disable-line
   }, P)
   const fb = (fn: string) => page.evaluate(fn)
-  await page.waitForTimeout(300)
   expect(await fb('fb.state.numPages')).toBe(8)
   await page.evaluate(() => (window as any).fb.setOptions({ flipDuration: 50 })) // eslint-disable-line
   await page.evaluate(() => (window as any).fb.flipRight()) // eslint-disable-line
-  await page.waitForTimeout(400)
-  // singlePage survived the partial update: one page shown, page advanced by one
-  expect(await fb('fb.state.page')).toBe(2)
+  // singlePage survived the partial update: one page shown, page advanced by one. The flip waits for the next
+  // page's image to load, so poll instead of sleeping (a fixed sleep is too short on a slow machine).
+  await expect.poll(() => fb('fb.state.page')).toBe(2)
   expect(await page.locator('img.page.fixed').count()).toBe(1)
 })
 
