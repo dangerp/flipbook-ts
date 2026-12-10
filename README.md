@@ -2,7 +2,7 @@
 
 A framework-free 3D page-flip book (flip animation, zoom, drag/swipe, lighting) written in TypeScript.
 A port of [flipbook-vue](https://github.com/ts1/flipbook-vue) by Takeshi Sone (MIT): same options, same events,
-same DOM and CSS classes, and the same behavior (see [Behavior parity](#behavior-parity)), without Vue.
+same DOM and CSS classes, and the same flip, zoom and drag behavior (see [Origins](#origins)), without Vue.
 
 Not published to npm: it is installed from a GitHub release tarball.
 
@@ -103,13 +103,12 @@ The library injects its own stylesheet (scoped under `.flipbook`) and the root e
 Classes you may want to style: `.viewport` (everything), `.bounding-box` (approximate bounds of the displayed
 pages, handy for `box-shadow`), `.page`, `.polygon`, `.lighting`, `.click-to-flip`.
 
-## Behavior parity
+## Origins
 
-The original component's behavior is pinned by a browser test suite (`test/`): hundreds of exact numeric
-snapshots of every polygon matrix and lighting gradient, pixel baselines, and behavior specs, recorded from
-the original Vue implementation and run on Chromium, Firefox and WebKit. Quirks of the original are
-reproduced on purpose (tests named `characterization: ...`). Differences: no Vue, the root fills its container,
-`destroy()` also removes the window resize listener, `setOptions`/`change`, and the ES2020 build (no IE 11).
+The library started as a port of the Vue component, checked against it with a large browser test suite, and then
+diverged on purpose (no Vue, the root fills its container, `destroy()`, `setOptions`/`change`, accessibility,
+reduced-motion support, ES2020 only, no IE 11). The polygon geometry is still checked against polygons recorded
+from the original component (`src/core/geometry-golden`).
 
 ## Development
 
@@ -118,7 +117,7 @@ yarn install
 yarn check        # typecheck, layering rules, unit tests, build, type-check of the built .d.ts, package lint (publint, are-the-types-wrong)
 yarn mutation     # StrykerJS on core/behavior/runtime with the unit tests (fails below 85%)
 yarn demo         # builds, then serves a hand-test page at http://127.0.0.1:47320/ (DEMO_PORT to change)
-bin/test          # the browser suite (Chromium, Firefox, WebKit); see test/README.md
+bin/test          # browser smoke tests (Chromium, Firefox, WebKit, about 20 s); see test/README.md
 ```
 
 `src/` is layered, dependencies point down only (enforced by `yarn deps`):

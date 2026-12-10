@@ -1,23 +1,15 @@
 /**
- * Golden-backed unit test: the mid-flip polygons recorded from the legacy component (in a real browser,
- * see test/__golden__/rendering.golden) must be reproduced by the pure geometry code, without any DOM.
+ * Golden-backed unit test: the mid-flip polygons recorded from the original Vue component in a real browser
+ * (geometry-golden/, frozen) must be reproduced by the pure geometry code, without any DOM.
  */
 import { existsSync, readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { model } from '../test-support/model'
 import type { Direction } from './types'
 import { polygonData } from './geometry'
 
-/** Walk up from here (works in the repo and in Stryker's sandbox copy) to find the recorded goldens. */
-function findGoldens(): string {
-  for (let d = __dirname; dirname(d) !== d; d = dirname(d)) {
-    const candidate = join(d, 'test/__golden__/rendering.golden')
-    if (existsSync(candidate)) return candidate
-  }
-  return ''
-}
-const DIR = findGoldens()
+const DIR = join(__dirname, 'geometry-golden')
 const LANDSCAPE = { viewWidth: 800, viewHeight: 600, displayedPages: 2 }
 const PORTRAIT = { viewWidth: 400, viewHeight: 600, displayedPages: 1 }
 
@@ -45,7 +37,7 @@ const close = (a: number[], b: number[], abs: number, rel = 0): void => {
   a.forEach((x, i) => expect(Math.abs(x - b[i]!)).toBeLessThanOrEqual(Math.max(abs, rel * Math.abs(b[i]!))))
 }
 
-describe.skipIf(!DIR)('polygons match the recorded legacy goldens', () => {
+describe('polygons match the polygons recorded from the original component', () => {
   for (const [name, size, forwardDirection, direction] of modes) {
     for (const [suffix, progress] of progresses) {
       const file = join(DIR, `${name}-at-${suffix}.json`)

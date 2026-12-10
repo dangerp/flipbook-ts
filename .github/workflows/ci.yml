@@ -38,7 +38,7 @@ jobs:
             examples/integrations/yarn.lock
       - run: yarn install --immutable
       - run: yarn build
-      # React, Vue and Svelte components, type-checked against the built library.
+      # React, Vue and Svelte components, type-checked against the built library
       - run: yarn install --immutable
         working-directory: examples/integrations
       - run: yarn check
@@ -66,5 +66,5 @@ jobs:
       - name: Install Playwright browsers
         run: yarn playwright install --with-deps chromium firefox webkit
         working-directory: test
-      - name: Run the characterization suite (Chromium, Firefox, WebKit) against the built library.
+      - name: Browser smoke tests (Chromium, Firefox, WebKit) against the built library
         run: bin/test
