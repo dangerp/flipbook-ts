@@ -7,6 +7,10 @@
     "type": "git",
     "url": "git+https://github.com/dangerp/flipbook-ts.git"
   },
+  "homepage": "https://github.com/dangerp/flipbook-ts#readme",
+  "bugs": {
+    "url": "https://github.com/dangerp/flipbook-ts/issues"
+  },
   "keywords": [
     "flipbook",
     "page-flip",
