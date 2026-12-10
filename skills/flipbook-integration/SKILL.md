@@ -55,6 +55,10 @@ Next/Nuxt/SvelteKit: import is SSR-safe, but construct only inside client-only l
 
 Always pass a meaningful `label` (for example the document title). Consider `keyboard: true` for readers that have no other controls. Animations already respect `prefers-reduced-motion` (`motion: 'auto'`).
 
+## Upgrading
+
+Before changing the pinned version, read `CHANGELOG.md` (in the package, or at https://github.com/dangerp/flipbook-ts/releases/latest/download/CHANGELOG.md): the sections between the installed and the target version, "Upgrade notes" first.
+
 ## Pitfalls
 
 - `pagesHiRes` must line up index-for-index with `pages`. If `pages` starts with `null` (cover), `pagesHiRes` needs a `null` or `''` in slot 0 too; dropping it makes zoomed pages show their neighbour's image. Entries that are `null`, `''` or missing fall back to the normal image.

@@ -108,6 +108,12 @@ The library injects its own stylesheet (scoped under `.flipbook`) and the root e
 Classes you may want to style: `.viewport` (everything), `.bounding-box` (approximate bounds of the displayed
 pages, handy for `box-shadow`), `.page`, `.polygon`, `.lighting`, `.click-to-flip`.
 
+## Changelog
+
+[`CHANGELOG.md`](CHANGELOG.md) lists what changed in each version, with upgrade notes first. It is shipped in the package and attached to every
+release (`https://github.com/dangerp/flipbook-ts/releases/latest/download/CHANGELOG.md`); each GitHub release description is
+its section.
+
 ## Origins
 
 The library started as a port of the Vue component, checked against it with a large browser test suite, and then

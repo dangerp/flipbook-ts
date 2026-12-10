@@ -1,6 +1,6 @@
 {
   "name": "@dangerp/flipbook-typescript",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Framework-free 3D page-flip book in TypeScript. A port of flipbook-vue by ts1.",
   "license": "MIT",
   "repository": {
@@ -65,6 +65,7 @@
     "dist",
     "README.md",
     "llms.txt",
+    "CHANGELOG.md",
     "skills",
     "!test/**",
     "!examples/**"
