@@ -1,28 +1,35 @@
 /**
  * The seam behind which the state/scheduling strategy can be swapped (microtask scheduler today,
  * possibly signals later). Everything above this layer depends on these interfaces only.
- * A runtime contract test suite (runtime/contract.ts, Phase 2) defines what an implementation must do.
+ * `runtime/contract.ts` defines (as executable tests) what an implementation must do.
  */
 export interface Store<S> {
+  /** Current snapshot. Writes are visible here immediately; a new object is returned after every write. */
   get(): Readonly<S>
-  /** Merge a patch. Observable effects (watchers, render) are deferred to the next flush. */
+  /** Merge a patch. Watchers and render are deferred to the next flush. */
   set(patch: Partial<S>): void
-  /** Group several writes; same observable behavior as separate writes, kept for readability/perf. */
-  batch(fn: () => void): void
+}
+
+export interface WatchOptions<V> {
+  /** Ascending order of execution within a flush (default 0; ties keep registration order). */
+  order?: number
+  /** Change detection (default `Object.is`). */
+  equals?: (a: V, b: V) => boolean
 }
 
 export interface Runtime<S> {
   readonly store: Store<S>
   /**
-   * Declarative watcher: after a flush in which `select(state)` changed, call `run(next, prev)`.
-   * Watchers run in ascending `order` (then registration order), repeatedly until nothing changes,
-   * and always before the render of that flush.
+   * Declarative watcher: during a flush, when `select(state)` differs from its value at the previous
+   * check, call `run(next, prev)`. Watchers are checked in order, repeatedly, until a full pass runs none
+   * (so a watcher may write state that other watchers react to). The initial value is read at registration,
+   * so nothing fires for the initial state.
    */
-  watch<V>(select: (s: Readonly<S>) => V, run: (next: V, prev: V) => void, opts?: { order?: number }): void
-  /** Register the single render callback; called at most once per flush, after watchers settled. */
+  watch<V>(select: (s: Readonly<S>) => V, run: (next: V, prev: V) => void, opts?: WatchOptions<V>): void
+  /** The single render callback: at most once per flush, after watchers settled, only if state was written. */
   onFlush(render: (s: Readonly<S>) => void): void
-  /** Run the pending flush now (used by tests and destroy()). */
+  /** Run the pending flush right now (no-op when nothing is pending). */
   flushSync(): void
-  /** Cancel anything scheduled and release references. */
+  /** Cancel anything scheduled; later writes are applied but never flushed. */
   destroy(): void
 }

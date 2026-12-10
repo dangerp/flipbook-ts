@@ -1,5 +1,7 @@
-import spinner from '../assets/spinner.svg?inline'
+import spinnerSvg from '../assets/spinner.svg?raw'
 import type { FlipbookOptions, ResolvedOptions } from './types'
+
+const spinner = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(spinnerSvg)))
 
 /** Defaults identical to the legacy component's prop defaults. Functions so arrays are never shared. */
 const defaults: { [K in keyof ResolvedOptions]: () => ResolvedOptions[K] } = {
@@ -87,4 +89,15 @@ export function validateOptions(input: Partial<FlipbookOptions>, { required = tr
     problems.push(`option "startPage" should be a number or null, got ${kindOf(start)}`)
   }
   return problems
+}
+
+/** Like Vue props: only the given names; `undefined` resets a name to its default. */
+export function resolvePartial(input: Partial<FlipbookOptions>): Partial<ResolvedOptions> {
+  const out: Record<string, unknown> = {}
+  for (const name of OPTION_NAMES) {
+    if (!Object.prototype.hasOwnProperty.call(input, name)) continue
+    const given = (input as Record<string, unknown>)[name]
+    out[name] = given === undefined ? defaults[name]() : given
+  }
+  return out as Partial<ResolvedOptions>
 }

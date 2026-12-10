@@ -1,44 +1,144 @@
+import { createInputHandlers } from '../behavior/input'
+import { flipLeft, flipRight } from '../behavior/flip'
+import { onResize, goToPage } from '../behavior/page-nav'
+import { registerWatchers } from '../behavior/watchers'
+import { zoomIn, zoomOut } from '../behavior/zoom'
+import type { Ctx } from '../behavior/ctx'
 import { Emitter, type Unsubscribe } from '../core/emitter'
-import { resolveOptions, validateOptions } from '../core/options'
-import type { FlipbookEvents, FlipbookOptions, FlipbookState, ResolvedOptions, ZoomAt } from '../core/types'
+import { initialData, type Model } from '../core/model'
+import { resolveOptions, resolvePartial, validateOptions } from '../core/options'
+import {
+  canFlipLeft,
+  canFlipRight,
+  canZoomIn,
+  canZoomOut,
+  numPages,
+  pageNumber,
+  zoomsList,
+} from '../core/page-model'
+import type { FlipbookEvents, FlipbookOptions, FlipbookState, ZoomAt } from '../core/types'
+import { createImageLoader } from '../dom/image-loader'
+import { createRenderer, type Renderer } from '../dom/renderer'
+import { ensureStyles } from '../dom/styles'
+import { MicrotaskRuntime } from '../runtime/scheduler'
+
+function stateOf(m: Readonly<Model>): FlipbookState {
+  return {
+    page: pageNumber(m),
+    numPages: numPages(m),
+    canFlipLeft: canFlipLeft(m),
+    canFlipRight: canFlipRight(m),
+    canZoomIn: canZoomIn(m),
+    canZoomOut: canZoomOut(m),
+  }
+}
 
 /**
- * Phase 0 skeleton: creates the root element and wires options/events. Behavior arrives phase by phase
- * (see tmp/docs/port-strategy.md); until then the integration suite fails as expected.
+ * Framework-free flipbook. Create it inside a sized container element:
+ * `new Flipbook(el, { pages: [...] })`. The container's size is the book's size.
  */
 export class Flipbook {
+  /** The element this instance created inside the container. */
   readonly root: HTMLElement
-  private options: ResolvedOptions
+  private readonly rt: MicrotaskRuntime<Model>
   private readonly emitter = new Emitter<FlipbookEvents>()
+  private readonly ctx: Ctx
+  private readonly renderer: Renderer
+  private readonly win: Window & typeof globalThis
+  private readonly onWindowResize: () => void
+  private destroyed = false
 
   constructor(container: HTMLElement, options: FlipbookOptions) {
     for (const problem of validateOptions(options)) console.warn(`[flipbook] ${problem}`)
-    this.options = resolveOptions(options)
-    this.root = container.ownerDocument.createElement('div')
+    const doc = container.ownerDocument
+    const win = doc.defaultView as Window & typeof globalThis
+    this.win = win
+    ensureStyles(doc)
+
+    const ie = typeof navigator !== 'undefined' && /Trident/.test(navigator.userAgent)
+    const rt = (this.rt = new MicrotaskRuntime<Model>({ ...resolveOptions(options), ...initialData(ie) }))
+
+    this.root = doc.createElement('div')
+    this.root.className = 'flipbook'
     container.appendChild(this.root)
+
+    const images = createImageLoader(rt, win)
+    let renderer: Renderer | null = null
+    const ctx: Ctx = {
+      rt,
+      emit: (name, ...args) => this.emitter.emit(name, ...args),
+      env: {
+        now: () => Date.now(),
+        raf: (cb) =>
+          win.requestAnimationFrame(() => {
+            if (!this.destroyed) cb()
+          }),
+        viewport: () => renderer?.viewport ?? null,
+        images,
+      },
+    }
+    this.ctx = ctx
+    const handlers = createInputHandlers(ctx)
+    this.renderer = renderer = createRenderer(this.root, handlers, images)
+    rt.onFlush((m) => this.renderer.render(m))
+    registerWatchers(ctx)
+    rt.watch(
+      (m) => Object.values(stateOf(m)).join(),
+      () => this.emitter.emit('change', this.state),
+      { order: 1000 },
+    )
+
+    // legacy order: first render, then `mounted`
+    this.renderer.render(rt.store.get())
+    this.onWindowResize = () => onResize(ctx)
+    win.addEventListener('resize', this.onWindowResize, { passive: true })
+    onResize(ctx)
+    rt.store.set({ zoom: zoomsList(rt.store.get())[0]! })
+    goToPage(ctx, rt.store.get().startPage)
   }
 
+  /** Current page, page count and what is possible now (the legacy slot props that are values). */
   get state(): FlipbookState {
-    return { page: 0, numPages: 0, canFlipLeft: false, canFlipRight: false, canZoomIn: false, canZoomOut: false }
+    return stateOf(this.rt.store.get())
   }
 
+  /** Change options after creation, like re-rendering with new props. `undefined` restores a default. */
   setOptions(partial: Partial<FlipbookOptions>): void {
     for (const problem of validateOptions(partial, { required: false })) console.warn(`[flipbook] ${problem}`)
-    this.options = resolveOptions({ ...this.options, ...partial })
+    this.rt.store.set(resolvePartial(partial))
   }
 
   on<K extends keyof FlipbookEvents>(name: K, listener: (...args: FlipbookEvents[K]) => void): Unsubscribe {
     return this.emitter.on(name, listener)
   }
 
-  flipLeft(): void {}
-  flipRight(): void {}
-  zoomIn(_at?: ZoomAt): void {}
-  zoomOut(_at?: ZoomAt): void {}
-  resize(): void {}
+  flipLeft(): void {
+    flipLeft(this.ctx)
+  }
+  flipRight(): void {
+    flipRight(this.ctx)
+  }
+  zoomIn(at?: ZoomAt): void {
+    zoomIn(this.ctx, at ?? null)
+  }
+  zoomOut(at?: ZoomAt): void {
+    zoomOut(this.ctx, at ?? null)
+  }
 
+  /** Re-measure the container (the instance also listens to window resizes). */
+  resize(): void {
+    onResize(this.ctx)
+  }
+
+  /** Remove the DOM and listeners; pending animations stop. The instance is unusable afterwards. */
   destroy(): void {
+    if (this.destroyed) return
+    this.destroyed = true
+    this.win.removeEventListener('resize', this.onWindowResize)
+    this.rt.destroy()
     this.emitter.clear()
+    this.renderer.destroy()
     this.root.remove()
   }
 }
+
