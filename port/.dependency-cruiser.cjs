@@ -38,7 +38,8 @@ module.exports = {
       name: 'no-dev-deps-in-src',
       severity: 'error',
       from: { path: '^src/', pathNot: '\\.test\\.ts$' },
-      to: { dependencyTypes: ['npm-dev'] },
+      // rematrix is a devDependency on purpose: it is bundled into dist (consumers install nothing)
+      to: { dependencyTypes: ['npm-dev'], pathNot: 'node_modules/rematrix' },
     },
   ],
   options: {
