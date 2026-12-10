@@ -10,5 +10,10 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["node"]
   },
-  "include": ["helpers", "specs", "driver/contract.d.ts", "playwright.config.ts"]
+  "include": [
+    "helpers",
+    "specs",
+    "driver/contract.d.ts",
+    "playwright.config.ts"
+  ]
 }

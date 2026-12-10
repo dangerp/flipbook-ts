@@ -70,15 +70,15 @@ export const CSS = `
   width: 100%;
   height: 100%;
 }
-`
+`;
 
-const STYLE_ID = 'flipbook-styles'
+const STYLE_ID = "flipbook-styles";
 
 /** Add the stylesheet once per document. */
 export function ensureStyles(doc: Document): void {
-  if (doc.getElementById(STYLE_ID)) return
-  const style = doc.createElement('style')
-  style.id = STYLE_ID
-  style.textContent = CSS
-  ;(doc.head ?? doc.documentElement).appendChild(style)
+  if (doc.getElementById(STYLE_ID)) return;
+  const style = doc.createElement("style");
+  style.id = STYLE_ID;
+  style.textContent = CSS;
+  (doc.head ?? doc.documentElement).appendChild(style);
 }

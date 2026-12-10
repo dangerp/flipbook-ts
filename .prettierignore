@@ -1,0 +1,20 @@
+# generated, vendored or frozen
+node_modules
+.yarn
+dist
+coverage
+.stryker-tmp
+reports
+test-results
+test/.browsers
+yarn.lock
+# recorded from the original component; never reformat
+src/core/geometry-golden
+test/__golden__
+test/__screenshots__
+# generated page images
+test/fixtures/pages
+# no Svelte plugin
+*.svelte
+# local scratch notes
+tmp

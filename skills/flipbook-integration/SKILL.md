@@ -23,24 +23,25 @@ Full, type-checked components for React, Vue 3, Svelte 5 and plain HTML are in t
 Plain TypeScript:
 
 ```ts
-const book = new Flipbook(el, { pages })
-const off = book.on('change', render)
+const book = new Flipbook(el, { pages });
+const off = book.on("change", render);
 // teardown
-off(); book.destroy()
+off();
+book.destroy();
 ```
 
 React:
 
 ```tsx
 function Book({ pages }: { pages: string[] }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const book = useRef<Flipbook>()
+  const ref = useRef<HTMLDivElement>(null);
+  const book = useRef<Flipbook>();
   useEffect(() => {
-    book.current = new Flipbook(ref.current!, { pages })
-    return () => book.current?.destroy()
-  }, [])                                   // create once
-  useEffect(() => book.current?.setOptions({ pages }), [pages]) // then update
-  return <div ref={ref} style={{ width: '90vw', height: '90vh' }} />
+    book.current = new Flipbook(ref.current!, { pages });
+    return () => book.current?.destroy();
+  }, []); // create once
+  useEffect(() => book.current?.setOptions({ pages }), [pages]); // then update
+  return <div ref={ref} style={{ width: "90vw", height: "90vh" }} />;
 }
 ```
 
