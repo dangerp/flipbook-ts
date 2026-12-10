@@ -4,15 +4,8 @@ import type { HarnessState, RecordedEvent, ZoomAt } from '../driver/contract'
 import { collectSnapshot } from './snapshot'
 import { DEFAULT_TOLERANCE, diff, readGolden, writeGolden, type ToleranceSpec } from './compare'
 
-export type Impl = 'legacy-vue3' | 'legacy-vue2' | 'port' | 'custom'
-
-const HARNESS_URL: Record<Impl, string> = {
-  'legacy-vue3': '/impl/legacy-vue/vue3.html',
-  'legacy-vue2': '/impl/legacy-vue/vue2.html',
-  port: '/impl/port/index.html',
-  // IMPL=custom HARNESS_URL=/extra/my-harness.html FLIPBOOK_EXTRA_ROOT=<dir> bin/test
-  custom: process.env.HARNESS_URL || '/extra/index.html',
-}
+/** The page that mounts the component and exposes `window.__harness` (see driver/contract.d.ts). */
+const HARNESS_URL = '/impl/harness.html'
 
 export type Props = Record<string, unknown>
 export type Snapshot = ReturnType<typeof collectSnapshot>
@@ -42,7 +35,6 @@ export class FlipbookHandle {
 
   constructor(
     readonly page: Page,
-    readonly impl: Impl,
     private info: TestInfo,
   ) {
     this.host = page.locator('#host')
@@ -65,7 +57,7 @@ export class FlipbookHandle {
         Object.defineProperty(Navigator.prototype, 'userAgent', { get: () => u, configurable: true })
       }, ua)
     }
-    await this.page.goto(HARNESS_URL[this.impl])
+    await this.page.goto(HARNESS_URL)
     // The fake clock runs in real time until paused; pause well beyond any plausible page-load time.
     await this.page.clock.pauseAt(60_000)
     await this.page.evaluate(([w, h]) => {
@@ -257,15 +249,16 @@ export class FlipbookHandle {
   // ---- goldens -----------------------------------------------------------------------
 
   /**
-   * Compare a value against its committed golden (recorded from the legacy Vue 3 build in
-   * Chromium). Set UPDATE_GOLDEN=1 to (re)record; only allowed for that reference config.
+   * Compare a value against its committed golden (recorded from the original Vue
+   * implementation in Chromium, and frozen). Set UPDATE_GOLDEN=1 to re-record in Chromium, only when a
+   * behavior change is intended and agreed.
    */
   async golden(name: string, value: unknown, tol: ToleranceSpec = DEFAULT_TOLERANCE, fromSpec?: string) {
     const specFile = fromSpec ?? this.info.file.split('/').pop()!.replace(/\.spec\.ts$/, '')
     const file = join(this.info.config.rootDir, '..', '__golden__', specFile, `${slug(name)}.json`)
     const data = JSON.parse(JSON.stringify(value))
     if (process.env.UPDATE_GOLDEN) {
-      if (fromSpec || this.impl !== 'legacy-vue3' || this.info.project.name !== 'chromium') {
+      if (fromSpec || this.info.project.name !== 'chromium') {
         // other configs just verify against what the reference config records
       } else {
         writeGolden(file, data)
@@ -282,10 +275,9 @@ export class FlipbookHandle {
   }
 }
 
-export const test = base.extend<{ impl: Impl; fb: FlipbookHandle }>({
-  impl: ['legacy-vue3', { option: true }],
-  fb: async ({ page, impl }, use, testInfo) => {
-    const handle = new FlipbookHandle(page, impl, testInfo)
+export const test = base.extend<{ fb: FlipbookHandle }>({
+  fb: async ({ page }, use, testInfo) => {
+    const handle = new FlipbookHandle(page, testInfo)
     const errors = handle.errors
     page.on('pageerror', (e) => errors.push(String(e)))
     await use(handle)

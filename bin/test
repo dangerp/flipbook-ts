@@ -1,10 +1,11 @@
 #!/bin/sh
-# Runs the whole characterization test suite (see test/README.md).
+# Builds the library and runs the whole browser test suite (see test/README.md).
 #
-#   bin/test                      run everything (Vue 3 oracle on 3 browsers + Vue 2 oracle on Chromium)
+#   bin/test                      run everything (Chromium, Firefox, WebKit)
 #   bin/test specs/zoom.spec.ts   any arguments are passed through to `playwright test`
-#   IMPL=port bin/test            run against the port instead of the legacy Vue build
-#   UPDATE_GOLDEN=1 bin/test      re-record goldens (reference config only: legacy Vue 3, Chromium)
+#   bin/test --project=chromium   one browser
+#   UPDATE_GOLDEN=1 bin/test --project=chromium specs/rendering.golden.spec.ts
+#                                 re-record numeric goldens (frozen references: only on purpose)
 set -e
 cd "$(dirname "$0")/.."
 ROOT=$PWD
@@ -19,21 +20,11 @@ fi
 command -v node >/dev/null 2>&1 || { echo "bin/test: node not found" >&2; exit 1; }
 command -v pnpm >/dev/null 2>&1 || { echo "bin/test: pnpm not found" >&2; exit 1; }
 
-IMPL="${IMPL:-legacy-vue3}"
-export IMPL
 PNPM_FLAGS="--ignore-scripts --config.auto-install-peers=false"
 
-case "$IMPL" in
-  legacy-*)
-    # The oracle is built from the untouched library sources by the repo's own `pnpm dist`.
-    [ -d node_modules ] || pnpm i $PNPM_FLAGS --config.lockfile=false
-    pnpm --config.verify-deps-before-run=false dist >/dev/null
-    ;;
-  port)
-    # The port is built from port/ (own package) into port/dist, served at /port-dist/.
-    (cd "$ROOT/port" && { [ -d node_modules ] || pnpm i $PNPM_FLAGS --frozen-lockfile; } && pnpm build >/dev/null)
-    ;;
-esac
+# The library is built into dist/ (served to the tests at /dist/).
+[ -d node_modules ] || pnpm i $PNPM_FLAGS --frozen-lockfile
+pnpm build >/dev/null
 
 cd "$ROOT/test"
 [ -d node_modules ] || pnpm i $PNPM_FLAGS --frozen-lockfile

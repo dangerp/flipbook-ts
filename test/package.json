@@ -1,7 +1,7 @@
 {
-  "name": "flipbook-vue-tests",
+  "name": "flipbook-tests",
   "private": true,
-  "description": "Framework-independent characterization test suite. Vue is used ONLY by test/driver/legacy-vue (the oracle) and is removed with it after the port.",
+  "description": "Browser (Playwright) test suite for @dangerp/flipbook-typescript. Framework independent: it talks to the library only through driver/harness.html and the public DOM/CSS.",
   "scripts": {
     "test": "playwright test",
     "typecheck": "tsc --noEmit"
@@ -9,8 +9,6 @@
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^22.0.0",
-    "typescript": "^5.9.0",
-    "vue": "3.2.45",
-    "vue2": "npm:vue@2.7.16"
+    "typescript": "^5.9.0"
   }
 }

@@ -1,21 +1,15 @@
 import { defineConfig, devices } from '@playwright/test'
-import type { Impl } from './helpers/fixtures'
 
 const PORT = Number(process.env.FLIPBOOK_TEST_PORT || 47311)
-const impl = (process.env.IMPL || 'legacy-vue3') as Impl
 
 // Numeric/visual layers are recorded from Chromium; other engines run the behavior specs only.
 const behaviorOnly = /\.(golden|visual)\.spec\.ts$/
 
 const projects = [
-  { name: 'chromium', use: { ...devices['Desktop Chrome'], impl } },
-  { name: 'firefox', testIgnore: behaviorOnly, use: { ...devices['Desktop Firefox'], impl } },
-  { name: 'webkit', testIgnore: behaviorOnly, use: { ...devices['Desktop Safari'], impl } },
+  { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+  { name: 'firefox', testIgnore: behaviorOnly, use: { ...devices['Desktop Firefox'] } },
+  { name: 'webkit', testIgnore: behaviorOnly, use: { ...devices['Desktop Safari'] } },
 ]
-// Second oracle: the Vue 2 build must satisfy the very same specs and goldens.
-if (impl === 'legacy-vue3') {
-  projects.push({ name: 'chromium-vue2', use: { ...devices['Desktop Chrome'], impl: 'legacy-vue2' as Impl } })
-}
 
 export default defineConfig({
   testDir: './specs',
@@ -36,7 +30,7 @@ export default defineConfig({
     command: 'node server/server.mjs',
     port: PORT,
     reuseExistingServer: false,
-    env: { FLIPBOOK_TEST_PORT: String(PORT), ...(process.env.FLIPBOOK_DIST ? { FLIPBOOK_DIST: process.env.FLIPBOOK_DIST } : {}), ...(process.env.FLIPBOOK_EXTRA_ROOT ? { FLIPBOOK_EXTRA_ROOT: process.env.FLIPBOOK_EXTRA_ROOT } : {}) },
+    env: { FLIPBOOK_TEST_PORT: String(PORT) },
   },
   projects,
 })

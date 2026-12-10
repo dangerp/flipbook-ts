@@ -1,6 +1,6 @@
 /**
  * Implementation-independent DOM snapshot. Reads only the *public* DOM contract
- * (class names + inline styles), so it works for the legacy Vue build and the port.
+ * (class names + inline styles), so it works for any implementation.
  * Runs inside the page: must stay self-contained (no outer references).
  */
 export function collectSnapshot() {

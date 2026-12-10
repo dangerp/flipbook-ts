@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "types": [] },
-  "include": ["test/consumer.ts"]
+  "include": ["type-tests/consumer.ts"]
 }

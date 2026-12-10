@@ -1,33 +1,27 @@
-# Characterization test suite
+# Browser test suite
 
-Purpose: pin down the behaviour of the original Vue component so that a port (framework-free,
-TypeScript) can be proven functionally identical. The suite is **framework independent**: it
-drives a component only through a tiny page-side contract (`driver/contract.d.ts`) plus the
-public DOM/CSS surface. The only Vue in this directory is `driver/legacy-vue/` (the oracle),
-which is deleted after the port is accepted.
+Pins down the behavior of the page-flip component in real browsers. It was written against the original Vue
+component, to prove the TypeScript port identical, and is **framework independent**: it drives the library only
+through a tiny page-side contract (`driver/contract.d.ts`, implemented by `driver/harness.html`) plus the public
+DOM/CSS surface.
 
 ## Running
 
 ```sh
-bin/test                         # everything: Vue 3 oracle on Chromium/Firefox/WebKit + Vue 2 oracle on Chromium
+bin/test                         # builds the library, runs everything on Chromium, Firefox and WebKit
 bin/test specs/zoom.spec.ts      # arguments go to `playwright test`
 bin/test --project=chromium      # one browser
-IMPL=port bin/test               # run the same suite against the port (see "Testing the port")
 UPDATE_GOLDEN=1 bin/test --project=chromium specs/rendering.golden.spec.ts   # re-record numeric goldens
 bin/test --project=chromium specs/visual.visual.spec.ts --update-snapshots=all   # re-record pixel goldens
-MUT_DIR=<scratch dir> bin/mutation   # mutation check of the suite (slow)
 ```
 
-First run installs dependencies and browsers **inside the repo** (`test/node_modules`,
-`test/.browsers`, both git-ignored). The oracle is built from the untouched library sources
-with the repo's own `pnpm dist`. Node 22 (via nvm if `node` is not on PATH) and pnpm are required.
+First run installs dependencies and browsers **inside the repo** (`test/node_modules`, `test/.browsers`, both
+git-ignored). Node 22 (via nvm if `node` is not on PATH) and pnpm are required.
 
-### Pinned oracle versions
-
-`vue@3.2.45` (the version the demo was locked to) and `vue@2.7.16`. **Do not bump Vue 3 casually:**
-with Vue 3.5.x the original component loops forever inside `flipStart` (computed properties with
-side effects, `makePolygonArray` mutating `minX`/`maxX`/`flip.opacity`), so it cannot serve as an
-oracle there. This is a finding about the legacy code, not about the tests.
+**The goldens are frozen references** recorded from the original Vue implementation (Vue 3.2.45 in Chromium; that
+original also passed the same suite on Vue 2.7). Re-record only when a behavior change is intended and agreed, in
+the same commit as the change. (With Vue 3.5 the original looped forever inside `flipStart`, because a computed
+property wrote the state it depended on; the TypeScript library computes that purely.)
 
 ## How it works
 
@@ -46,48 +40,27 @@ oracle there. This is a finding about the legacy code, not about the tests.
      IE paths (Trident user agent), CSS API (computed styles).
   2. *Numeric goldens* (`specs/*.golden.spec.ts`, `__golden__/`): the full public DOM (class names +
      inline styles: every polygon matrix, z-index, lighting gradient, size, margin, bounding box,
-     scroll position) at exact states, recorded from the **Vue 3 oracle in Chromium**. Compared
+     scroll position) at exact states, recorded from the **original Vue 3 component in Chromium**. Compared
      numerically; tolerances (`helpers/compare.ts`) are sized to the browser's own serialization
      precision (6 significant digits for `matrix3d`, 1/255 for `rgba` alpha).
   3. *Pixel goldens* (`specs/*.visual.spec.ts`, `__screenshots__/`): screenshots of the rendered
      component. Platform specific (recorded on macOS); re-record on a different OS.
-* **Second oracle.** The same specs and goldens also run against the Vue 2 build (`chromium-vue2`
-  project), which shows the suite is not tied to a Vue version.
 * Any uncaught page error fails a test (set `fb.allowErrors = true` to opt out).
 
 ## Characterization tests that record legacy quirks
 
 Tests named `characterization: ...` pin behaviour that looks accidental (e.g. `startPage` not being
-snapped to a spread boundary; dragged-flip completion time being `flipDuration * (1-p)^2`). The port must
+snapped to a spread boundary; dragged-flip completion time being `flipDuration * (1-p)^2`). The library must
 either reproduce these or the decision to change them must be made explicitly and the test edited
 in the same commit.
 
-## Testing the port
+## Testing another build
 
-Provide `driver/port/index.html` that exposes `window.__harness` (see `driver/contract.d.ts`) around the
-port's component, mounted in `#host`, with the same DOM structure and class names (`.viewport`,
-`.flipbook-container`, `.click-to-flip`, `.page.fixed`, `.polygon`, `.lighting`, `.bounding-box`),
-then `IMPL=port bin/test`. The server already serves `/impl/port/` from `driver/port/` and
-`/port-dist/` from `../port/dist/`.
+The suite only needs `driver/harness.html` (which loads `/dist/flipbook.iife.js` and exposes `window.__harness`).
+To run it against a different build of the library, build it into this repo's `dist/` (or change the harness
+page), then `bin/test`.
 
-### Testing any other build (a candidate, a pull request, a different Vue version)
+## Port-only specs
 
-```sh
-IMPL=custom HARNESS_URL=/extra/harness.html FLIPBOOK_EXTRA_ROOT=<dir with the build + harness page> bin/test --project=chromium
-```
-
-`FLIPBOOK_EXTRA_ROOT` is served at `/extra/`; the harness page must implement `window.__harness`
-(copy `driver/legacy-vue/vue3.html` and change the script tags).
-
-## Layout
-
-```
-driver/contract.d.ts      the implementation-neutral harness contract
-driver/legacy-vue/        oracle harness pages (Vue 3 / Vue 2)  <- delete after the port
-fixtures/                 SVG page images + generator
-helpers/                  fixtures.ts (FlipbookHandle), snapshot.ts, compare.ts, scenarios.ts
-server/server.mjs         dependency-free static server
-specs/                    *.spec.ts behaviour, *.golden.spec.ts numeric, *.visual.spec.ts pixels
-mutation/                 mutation-check runner and mutant list
-__golden__/ __screenshots__/   recorded expectations
-```
+`specs/lifecycle.spec.ts` covers behavior the original never guaranteed (clean `destroy()`, two instances on a
+page, partial `setOptions`, `change` events, option warnings) and calls the library's own API directly.

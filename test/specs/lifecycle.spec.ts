@@ -1,7 +1,7 @@
 /**
- * Behavior the legacy Vue component never guaranteed (or got wrong) and the port does:
- * clean destroy, independent instances, partial setOptions, `change` events.
- * Port-only: skipped for the legacy oracles.
+ * Behavior the original Vue component never guaranteed (or got wrong) and this library does:
+ * clean destroy, independent instances, partial setOptions, `change` events, option warnings.
+ * These use the library's own API (`new Flipbook(...)`) directly instead of the neutral harness contract.
  */
 import { test, expect } from '../helpers/fixtures'
 import { pages } from '../helpers/fixtures'
@@ -12,9 +12,8 @@ declare global {
   }
 }
 
-test.beforeEach(async ({ page, impl }) => {
-  test.skip(impl !== 'port', 'port-only behavior')
-  await page.goto('/impl/port/index.html')
+test.beforeEach(async ({ page }) => {
+  await page.goto('/impl/harness.html')
 })
 
 const P = pages(8)

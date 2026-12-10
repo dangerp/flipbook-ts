@@ -1,6 +1,6 @@
 /**
- * The CSS API: computed styles of the documented classes. The legacy build ships these as
- * scoped component CSS; a port must provide equivalent rules.
+ * The CSS API: computed styles of the documented classes. The library injects these as a
+ * stylesheet scoped under `.flipbook`.
  */
 import { test, expect, pages } from '../helpers/fixtures'
 import { LANDSCAPE, PORTRAIT, dragFlip } from '../helpers/scenarios'

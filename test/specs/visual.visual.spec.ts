@@ -1,5 +1,5 @@
 /**
- * Pixel comparisons of the rendered component (Chromium). Recorded from the legacy build on
+ * Pixel comparisons of the rendered component (Chromium). Recorded from the original Vue build on
  * the developer's OS/browser; re-record with `bin/test --update-snapshots` when the
  * rendering environment changes (they are platform-specific by nature).
  */

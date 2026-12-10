@@ -1,8 +1,8 @@
 /**
  * Golden-master rendering specs. Every snapshot is the full public DOM (class names + inline
  * styles) of the component: polygon matrices, z-indexes, lighting gradients, sizes, margins,
- * bounding box, centering. Recorded from the legacy Vue 3 build in Chromium
- * (UPDATE_GOLDEN=1 bin/test); every other implementation must reproduce them numerically.
+ * bounding box, centering. Recorded from the original Vue 3 build in Chromium and
+ * frozen; the TypeScript library reproduces them numerically (UPDATE_GOLDEN=1 re-records, only on purpose).
  */
 import { test, pages, pagesWithCover } from '../helpers/fixtures'
 import { LANDSCAPE, PORTRAIT, dragFlip, openAt } from '../helpers/scenarios'

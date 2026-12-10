@@ -29,5 +29,17 @@
   ],
   "vitest": {
     "related": false
-  }
+  },
+  "ignorePatterns": [
+    "/test/specs",
+    "/test/helpers",
+    "/test/fixtures",
+    "/test/__screenshots__",
+    "/test/.browsers",
+    "/test/node_modules",
+    "/tmp",
+    "/examples",
+    "/dist",
+    "/coverage"
+  ]
 }

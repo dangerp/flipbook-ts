@@ -10,7 +10,7 @@ const here = dirname(fileURLToPath(import.meta.url))
 const port = Number(process.env.DEMO_PORT || 47320)
 const roots = [
   ['/dist/', join(here, '..', '..', 'dist')],
-  ['/pages/', join(here, '..', '..', '..', 'test', 'fixtures', 'pages')], // sample page images
+  ['/pages/', join(here, '..', '..', 'test', 'fixtures', 'pages')], // sample page images
   ['/', here],
 ]
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.map': 'application/json', '.svg': 'image/svg+xml', '.css': 'text/css' }

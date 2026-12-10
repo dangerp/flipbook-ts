@@ -1,8 +1,6 @@
 // Dependency-free static server for the test harness.
-//   /impl/<name>/...   -> test/driver/<name>/...   (harness pages for each implementation)
-//   /dist/...          -> <repo>/dist/...          (legacy builds)
-//   /vendor/vue3.js    -> vue 3 global build       (legacy harness only)
-//   /vendor/vue2.js    -> vue 2 global build       (legacy harness only)
+//   /impl/...          -> test/driver/...          (harness page)
+//   /dist/...          -> <repo>/dist/...          (the built library)
 //   /fixtures/...      -> test/fixtures/...        (?delay=<ms> delays the response)
 import http from 'node:http'
 import { readFile } from 'node:fs/promises'
@@ -26,20 +24,11 @@ const types = {
 
 const roots = [
   ['/impl/', join(testRoot, 'driver')],
-  // FLIPBOOK_DIST lets the mutation runner point at a build of a *scratch copy* of the sources
-  ['/dist/', process.env.FLIPBOOK_DIST || join(repoRoot, 'dist')],
+  ['/dist/', join(repoRoot, 'dist')],
   ['/fixtures/', join(testRoot, 'fixtures')],
-  // FLIPBOOK_EXTRA_ROOT: any extra directory (e.g. a candidate build + its own harness page), served at /extra/
-  ...(process.env.FLIPBOOK_EXTRA_ROOT ? [['/extra/', process.env.FLIPBOOK_EXTRA_ROOT]] : []),
-  ['/port-dist/', join(testRoot, '..', 'port', 'dist')],
 ]
-const vendor = {
-  '/vendor/vue3.js': join(testRoot, 'node_modules/vue/dist/vue.global.prod.js'),
-  '/vendor/vue2.js': join(testRoot, 'node_modules/vue2/dist/vue.min.js'),
-}
 
 function resolve(pathname) {
-  if (vendor[pathname]) return vendor[pathname]
   for (const [prefix, dir] of roots) {
     if (pathname.startsWith(prefix)) {
       const rel = normalize(pathname.slice(prefix.length))

@@ -1,52 +1,68 @@
 # AGENTS.md
 
-Guidance for AI agents working in this repo. For user-facing docs (props, events, slot props) see `README.md`.
+Guidance for AI agents working in this repo. User-facing docs (options, events, install) are in `README.md`.
 
 ## What this is
 
-`flipbook-vue` is an npm package: a single Vue component that renders images as a 3D page-flip book (flip animation, zoom, drag/swipe, lighting). It supports **Vue 3 (default) and Vue 2.6.10+** and IE 11. Current version: see `package.json` (1.0.0-beta.x). Upstream author: ts1 (`github:ts1/flipbook-vue`).
+`@dangerp/flipbook-typescript`: a framework-free 3D page-flip book in TypeScript, a port of `flipbook-vue` by ts1
+(the original Vue + CoffeeScript source was removed in the "Replace the Vue/CoffeeScript implementation" commit;
+find it in the parent of that commit). Distributed as a GitHub release tarball, not on npm.
+
+The goal of the port is **identical behavior**. The browser suite in `test/` is the definition of identical:
+its numeric goldens and pixel baselines were recorded from the original Vue component and are frozen.
 
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
-| `src/Flipbook.vue` | The entire component (~960 lines): template, **CoffeeScript** script (`<script lang="coffee">`), scoped CSS |
-| `src/matrix.coffee` | Small `Matrix` wrapper over `rematrix` (the only runtime dependency) used for 3D transforms |
-| `src/wrapper.coffee` | Entry for browser/IIFE builds: registers `flipbook` globally on Vue 2, or sets `window.Flipbook` on Vue 3 |
-| `src/spinner.svg` | Default loading image (inlined via `@rollup/plugin-url`) |
-| `types/flipbook.d.ts` | Hand-written TypeScript declarations. **Must be updated by hand** when props, methods or slot scope change |
-| `rollup.config.js` | Builds 6 bundles: ESM + CJS + IIFE (plain and minified) for both Vue 3 (`dist/`) and Vue 2 (`dist/vue2/`) |
-| `examples/demo` | Vue CLI (Vue 3) demo app, deployed to GitHub Pages. The best place to try changes (`App.vue` is the demo source) |
-| `examples/vue{2,3}{module,browser}` | Minimal usage examples. The `*browser` ones commit a built `flipbook.min.js` |
-| `.github/workflows` | `demo.yml` (deploy demo on push to `master`), `release.yml` (publish to npm on `v*` tag) |
+| `src/core` | Pure code (no DOM, no state): options, page model, layout, geometry, lighting, zoom math, easing, matrix, emitter, `env.ts` interfaces |
+| `src/runtime` | `Store`/`Runtime` interfaces and the microtask scheduler. Swappable; `scheduler.test.ts` holds the contract any implementation must pass |
+| `src/behavior` | Flip, zoom, input, page navigation, watchers. Only talks to the outside via `core/env` interfaces |
+| `src/dom` | Renderer, image loader, styles |
+| `src/facade` | The `Flipbook` class that wires everything |
+| `src/test-support` | Unit-test helpers (fake clock/frames/viewport); not shipped |
+| `test/` | Playwright browser suite (own package, own lockfile); see `test/README.md` |
+| `examples/demo` | Hand-test page (`pnpm demo`) |
+| `type-tests/consumer.ts` | Type-checks the built `.d.ts` the way an application uses it |
+
+Dependencies point down only (`facade` > `dom`, `behavior` > `runtime` > `core`); `pnpm deps` enforces it.
 
 ## Commands
 
-Package manager is **pnpm** (CI uses pnpm 7, Node 16).
+Package manager is **pnpm** (Node 22; nvm if `node` is not on PATH).
 
 ```sh
-pnpm i                      # install root dev deps
-pnpm dist                   # rollup build -> dist/ (gitignored)
-cd examples/demo && pnpm i && pnpm serve   # demo dev server (links the package via link:../..)
+pnpm install
+pnpm check        # tsc, layering (dependency-cruiser), vitest unit tests, build, type-check of dist/*.d.ts
+pnpm test         # unit tests only
+pnpm mutation     # StrykerJS, unit tests only; fails below 85% (currently ~89%)
+pnpm demo         # build + serve the hand-test page on http://127.0.0.1:47320/
+bin/test          # build + the browser suite (Chromium, Firefox, WebKit, ~1.5 min). Args go to playwright
 ```
 
-There is **no test suite, linter, or `bin/` scripts** in this repo. Verify changes by running `pnpm dist` (must succeed for both Vue 3 and Vue 2 targets) and exercising the demo manually. If asked to add tests, ask the user first.
+CI (`.github/workflows/ci.yml`) runs `pnpm check` and `bin/test`. Pushing a tag `vX.Y.Z` (matching
+`package.json`) makes `release.yml` attach the package tarball to a GitHub release. Don't bump versions or tag
+unless asked.
 
 ## Things to know before editing
 
-- **The source language is CoffeeScript 2**, not JS/TS. Indentation-significant; mind implicit returns and `->` vs `=>` (bound `this`). Do not convert files to JS unless asked.
-- **One source, two Vue targets.** The same `Flipbook.vue` is compiled with `rollup-plugin-vue` (Vue 3) and `rollup-plugin-vue2` (Vue 2). Keep code compatible with both: no Vue-3-only APIs, and the template must stay valid in both. Note the component uses the Vue 2 hook name `beforeDestroy`.
-- The build is transpiled with **buble** for IE 11, so avoid syntax/features buble can't handle in the emitted JS, and be cautious about browser APIs that IE lacks (the component already has `IE`/pointer/touch/mouse event branches, see `onPointerDown`, `onTouchStart`, `onMouseDown`).
-- Rendering model: a page is split into `nPolygons` vertical slices, each with its own CSS 3D matrix and lighting gradient (`makePolygonArray`, `computeLighting`). Flip animation lives in `flipStart` / `flipAuto` / `flipRevert` and uses `flip.progress` (0..1) with ease helpers at the top of the script.
-- Page model: `pages` is an array of URLs; a leading `null` means a lone cover page. `currentPage`/`firstPage`/`secondPage` are 0-based internally, while the public `page` slot prop is 1-based. In 2-page mode `currentPage` is kept even (`&= ~1`). `fixFirstPage` handles the `null` cover in single-page mode.
-- Zoom: `zooms` array and `zoomIndex`; `pagesHiRes` images are swapped in when `zoom > 1`. Scrolling while zoomed uses `scrollLeft`/`scrollTop` plus `*Limited` computed values.
-- Public API surface is documented in three places that must stay in sync: the `props` block in `Flipbook.vue`, `README.md`, and `types/flipbook.d.ts`. (Existing drift: `swipeMin` is in the types but not the README; the README's link to `src/App.vue` actually lives at `examples/demo/src/App.vue`.)
-- `dist/` is gitignored and built in CI. Don't commit it. Don't hand-edit the committed `examples/vue*browser/flipbook.min.js` files; regenerate them from a build only if the user asks.
-- Version bumps are their own commits (e.g. `1.0.0-beta.4`) and releases are triggered by pushing a `v*` tag. Don't bump versions or tag unless asked.
+- **Parity first.** Do not change behavior casually. Many odd behaviors are intentional copies of the original;
+  tests named `characterization: ...` pin them. Changing one means editing the test in the same commit and saying why.
+  Goldens are re-recorded (`UPDATE_GOLDEN=1`) only for an intended, agreed change.
+- **Pure core, effects at the edges.** Computed values are functions of a state snapshot (`Model`); writes go
+  through `rt.store.set`, effects (DOM, timers, images) through `Env`/renderer. Watchers (legacy `watch:` block)
+  live in `behavior/watchers.ts`, declared as data in the original order. Never write state from a derived function
+  (that is the bug that made the original hang under Vue 3.5).
+- **Timing matters.** Writes are visible immediately; watchers and render run once, in a microtask flush, watchers
+  first. Several pinned quirks depend on that (see the stale `centerOffset` read in `goToPage`).
+- **Public API surface** is `src/index.ts`, `core/types.ts` (options, events, state), the README tables and the
+  CSS class names / DOM structure the test snapshot reads. Keep them in sync.
+- `rematrix` is bundled into `dist` (a devDependency on purpose), so the package has no runtime dependencies.
+- Build targets ES2020 (no IE 11); the Trident user-agent code paths from the original are kept and tested.
+- No unit-test-only escape hatches in shipped code; unit tests live next to the code as `*.test.ts`.
 
 ## Conventions
 
-- Follow the existing style: 2-space indent, no semicolons, single quotes, small focused methods.
-- Keep changes minimal and backwards compatible; this is a published library.
-- Don't edit anything in `node_modules/` or vendored deps; use their public API or wrap them.
-- Commit messages are short, imperative, and sentence case (e.g. `Fix scroll when dragToFlip is false`, `Update README`).
+- 2-space indent, no semicolons, single quotes, strict TypeScript. Small focused modules (soft cap ~200 lines).
+- Commit messages: short, imperative, sentence case. Branches created by agents start with `agent_`.
+- Add or update unit tests with every change; run `pnpm check` and `bin/test` before committing behavior changes.

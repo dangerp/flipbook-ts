@@ -1,7 +1,7 @@
 /**
  * The implementation-neutral contract every harness page must provide.
  * The test suite talks ONLY to this contract plus the DOM / public CSS classes,
- * so the same specs run against the legacy Vue build and against the port.
+ * so the same specs can run against any implementation (originally the Vue component, now the TypeScript one).
  *
  * Harness page requirements:
  *  - contains `<div id="host">` (the suite sizes it; it is `position: relative`)

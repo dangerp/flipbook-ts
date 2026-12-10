@@ -1,77 +1,53 @@
 {
-  "name": "flipbook-vue",
-  "version": "1.0.0-beta.4",
+  "name": "@dangerp/flipbook-typescript",
+  "version": "0.1.0",
+  "description": "Framework-free 3D page-flip book in TypeScript. A port of flipbook-vue by ts1.",
   "license": "MIT",
-  "description": "3D page flip effect for Vue.js",
-  "homepage": "https://ts1.github.io/flipbook-vue/",
-  "author": "Takeshi Sone <takeshi.sone@gmail.com> (https://github.com/ts1)",
-  "repository": "github:ts1/flipbook-vue",
-  "keywords": [
-    "vue",
-    "flipbook",
-    "component",
-    "book",
-    "page",
-    "flip",
-    "turn",
-    "3d",
-    "coffeescript",
-    "coffeescript2"
-  ],
-  "module": "dist/flipbook.mjs",
-  "main": "dist/flipbook.cjs.js",
-  "types": "types/flipbook.d.ts",
-  "unpkg": "dist/flipbook.min.js",
-  "exports": {
-    ".": {
-      "import": "./dist/flipbook.mjs",
-      "require": "./dist/flipbook.cjs.js",
-      "browser": "./dist/flipbook.min.js",
-      "types": "./types/flipbook.d.ts"
-    },
-    "./vue2": {
-      "import": "./dist/vue2/flipbook.mjs",
-      "require": "./dist/vue2/flipbook.cjs.js",
-      "browser": "./dist/vue2/flipbook.min.js"
-    }
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dangerp/flipbook-vue.git"
   },
+  "keywords": [
+    "flipbook",
+    "page-flip",
+    "book",
+    "typescript"
+  ],
+  "type": "module",
+  "main": "./dist/flipbook.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
-    "dist": "rollup -c rollup.config.js"
+    "build": "vite build && vite build --mode iife && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "deps": "depcruise src --config .dependency-cruiser.cjs",
+    "check": "tsc --noEmit && depcruise src --config .dependency-cruiser.cjs && vitest run && pnpm build && pnpm check:dist",
+    "demo": "vite build && vite build --mode iife && node examples/demo/serve.mjs",
+    "check:dist": "tsc -p tsconfig.consumer.json",
+    "mutation": "stryker run",
+    "prepack": "pnpm run build"
   },
   "devDependencies": {
-    "@rollup/plugin-buble": "^0.21.3",
-    "@rollup/plugin-commonjs": "^22.0.2",
-    "@rollup/plugin-node-resolve": "^13.3.0",
-    "@rollup/plugin-url": "^7.0.0",
-    "@vue/compiler-sfc": "^3.2.37",
-    "autoprefixer": "^10.4.8",
-    "coffeescript": "^2.7.0",
-    "postcss": "^8.4.16",
-    "rollup": "^2.77.3",
-    "rollup-plugin-coffee-script": "^2.0.0",
-    "rollup-plugin-styles": "^4.0.0",
-    "rollup-plugin-terser": "^7.0.0",
-    "rollup-plugin-vue": "^6.0.0",
-    "rollup-plugin-vue2": "npm:rollup-plugin-vue@^5.0.0",
-    "vue-template-compiler": "^2.7.8"
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@types/node": "^22.0.0",
+    "dependency-cruiser": "^18.9.1",
+    "rematrix": "0.7.2",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
-  "peerDependencies": {
-    "vue": ">=2.6.10"
+  "module": "./dist/flipbook.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/flipbook.js"
+    },
+    "./iife": "./dist/flipbook.iife.js"
   },
-  "postcss": {
-    "plugins": {
-      "autoprefixer": {}
-    }
-  },
-  "browserslist": [
-    "> 0.25%",
-    "not dead"
-  ],
   "files": [
     "dist",
-    "types"
+    "README.md"
   ],
-  "dependencies": {
-    "rematrix": "^0.7.2"
-  }
+  "sideEffects": false
 }
