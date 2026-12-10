@@ -38,6 +38,7 @@ Package manager is **Yarn Berry** (pinned in `packageManager`; run `corepack ena
 yarn install
 yarn check        # tsc, layering (dependency-cruiser), vitest unit tests, build, type-check of dist/*.d.ts
 yarn test         # unit tests only
+yarn format       # Prettier, whole repo (settings in .prettierrc.json)
 yarn mutation     # StrykerJS, unit tests only; fails below 85% (currently ~89%)
 yarn demo         # build + serve the hand-test page on http://127.0.0.1:47320/
 bin/test          # build + browser smoke tests (Chromium, Firefox, WebKit, ~20 s). Args go to playwright
@@ -74,3 +75,6 @@ unless asked.
 - 2-space indent, no semicolons, single quotes, strict TypeScript. Small focused modules (soft cap ~200 lines).
 - Commit messages: short, imperative, sentence case. Branches created by agents start with `agent_`.
 - Add or update unit tests with every change; run `yarn check` and `bin/test` before committing behavior changes.
+- **Run `yarn format` before committing.** `yarn check` ends with a non-failing warning listing files that need
+  Prettier; do not leave any. Keep pure reformatting (whole files or the repo) in its own commit, separate from
+  logic or tooling changes, so reviews and `git blame` stay readable.

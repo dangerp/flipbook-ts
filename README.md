@@ -115,6 +115,7 @@ from the original component (`src/core/geometry-golden`).
 ```sh
 yarn install
 yarn check        # typecheck, layering rules, unit tests, build, type-check of the built .d.ts, package lint (publint, are-the-types-wrong)
+yarn format       # Prettier on the whole repo; `yarn check` only warns about unformatted files
 yarn mutation     # StrykerJS on core/behavior/runtime with the unit tests (fails below 85%)
 yarn demo         # builds, then serves a hand-test page at http://127.0.0.1:47320/ (DEMO_PORT to change)
 bin/test          # browser smoke tests (Chromium, Firefox, WebKit, about 20 s); see test/README.md

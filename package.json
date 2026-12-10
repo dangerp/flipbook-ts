@@ -25,13 +25,15 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "deps": "depcruise src --config .dependency-cruiser.cjs",
-    "check": "tsc --noEmit && depcruise src --config .dependency-cruiser.cjs && vitest run && yarn build && yarn check:dist && yarn check:package",
+    "check": "tsc --noEmit && depcruise src --config .dependency-cruiser.cjs && vitest run && yarn build && yarn check:dist && yarn check:package && yarn format:check",
     "demo": "vite build && vite build --mode iife && node examples/demo/serve.mjs",
     "check:dist": "tsc -p tsconfig.consumer.json",
     "mutation": "stryker run",
     "prepack": "yarn build",
     "check:package": "publint && attw --pack . --profile esm-only",
-    "build:types": "dts-bundle-generator --silent --project tsconfig.build.json --no-check -o dist/index.d.ts src/index.ts && dts-bundle-generator --silent --project tsconfig.build.json --no-check -o dist/iife.d.ts src/iife.ts"
+    "build:types": "dts-bundle-generator --silent --project tsconfig.build.json --no-check -o dist/index.d.ts src/index.ts && dts-bundle-generator --silent --project tsconfig.build.json --no-check -o dist/iife.d.ts src/iife.ts",
+    "format": "prettier --write .",
+    "format:check": "node scripts/format-check.mjs"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
@@ -40,6 +42,7 @@
     "@types/node": "^22.0.0",
     "dependency-cruiser": "^18.9.1",
     "dts-bundle-generator": "^10.0.0",
+    "prettier": "3.10.2",
     "publint": "^0.3.25",
     "rematrix": "0.7.2",
     "typescript": "~5.9.3",
