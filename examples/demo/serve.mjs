@@ -1,5 +1,5 @@
 // Dependency-free static server for the hand-test demo.
-//   node examples/demo/serve.mjs            (after `pnpm build`)   -> http://127.0.0.1:47320/
+//   node examples/demo/serve.mjs            (after `yarn build`)   -> http://127.0.0.1:47320/
 //   DEMO_PORT=48000 node examples/demo/serve.mjs
 import http from 'node:http'
 import { readFile } from 'node:fs/promises'

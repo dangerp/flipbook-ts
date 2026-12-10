@@ -22,7 +22,13 @@ yarn-error.log*
 *.sln
 *.sw?
 
-.pnpm-debug.log
+# Yarn (Berry): releases come from Corepack (packageManager), nothing but the lockfile is committed
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions
+.pnp.*
 
 # scratch notes and experiments (not committed)
 /tmp

@@ -22,25 +22,25 @@ its numeric goldens and pixel baselines were recorded from the original Vue comp
 | `src/facade` | The `Flipbook` class that wires everything |
 | `src/test-support` | Unit-test helpers (fake clock/frames/viewport); not shipped |
 | `test/` | Playwright browser suite (own package, own lockfile); see `test/README.md` |
-| `examples/demo` | Hand-test page (`pnpm demo`) |
+| `examples/demo` | Hand-test page (`yarn demo`) |
 | `type-tests/consumer.ts` | Type-checks the built `.d.ts` the way an application uses it |
 
-Dependencies point down only (`facade` > `dom`, `behavior` > `runtime` > `core`); `pnpm deps` enforces it.
+Dependencies point down only (`facade` > `dom`, `behavior` > `runtime` > `core`); `yarn deps` enforces it.
 
 ## Commands
 
-Package manager is **pnpm** (Node 22; nvm if `node` is not on PATH).
+Package manager is **Yarn Berry** (pinned in `packageManager`; run `corepack enable` once; Node 22, nvm if `node` is not on PATH). `yarn.lock` is committed; CI uses `yarn install --immutable`. The `test/` directory is a separate Yarn project with its own lockfile.
 
 ```sh
-pnpm install
-pnpm check        # tsc, layering (dependency-cruiser), vitest unit tests, build, type-check of dist/*.d.ts
-pnpm test         # unit tests only
-pnpm mutation     # StrykerJS, unit tests only; fails below 85% (currently ~89%)
-pnpm demo         # build + serve the hand-test page on http://127.0.0.1:47320/
+yarn install
+yarn check        # tsc, layering (dependency-cruiser), vitest unit tests, build, type-check of dist/*.d.ts
+yarn test         # unit tests only
+yarn mutation     # StrykerJS, unit tests only; fails below 85% (currently ~89%)
+yarn demo         # build + serve the hand-test page on http://127.0.0.1:47320/
 bin/test          # build + the browser suite (Chromium, Firefox, WebKit, ~1.5 min). Args go to playwright
 ```
 
-CI (`.github/workflows/ci.yml`) runs `pnpm check` and `bin/test`. Pushing a tag `vX.Y.Z` (matching
+CI (`.github/workflows/ci.yml`) runs `yarn check` and `bin/test`. Pushing a tag `vX.Y.Z` (matching
 `package.json`) makes `release.yml` attach the package tarball to a GitHub release. Don't bump versions or tag
 unless asked.
 
@@ -57,7 +57,7 @@ unless asked.
   first. Several pinned quirks depend on that (see the stale `centerOffset` read in `goToPage`).
 - **Public API surface** is `src/index.ts`, `core/types.ts` (options, events, state), the README tables and the
   CSS class names / DOM structure the test snapshot reads. Keep them in sync.
-- `llms.txt` and `skills/flipbook-integration/SKILL.md` ship in the package for consuming agents: update them with any public API change. `dist/*.d.ts` are bundled by `dts-bundle-generator` (plain `tsc` output has extensionless imports that Node16 ESM consumers cannot resolve); `pnpm check` verifies the package with publint and attw.
+- `llms.txt` and `skills/flipbook-integration/SKILL.md` ship in the package for consuming agents: update them with any public API change. `dist/*.d.ts` are bundled by `dts-bundle-generator` (plain `tsc` output has extensionless imports that Node16 ESM consumers cannot resolve); `yarn check` verifies the package with publint and attw.
 - `rematrix` is bundled into `dist` (a devDependency on purpose), so the package has no runtime dependencies.
 - Build targets ES2020 (no IE 11); the Trident user-agent code paths from the original are kept and tested.
 - No unit-test-only escape hatches in shipped code; unit tests live next to the code as `*.test.ts`.
@@ -66,4 +66,4 @@ unless asked.
 
 - 2-space indent, no semicolons, single quotes, strict TypeScript. Small focused modules (soft cap ~200 lines).
 - Commit messages: short, imperative, sentence case. Branches created by agents start with `agent_`.
-- Add or update unit tests with every change; run `pnpm check` and `bin/test` before committing behavior changes.
+- Add or update unit tests with every change; run `yarn check` and `bin/test` before committing behavior changes.

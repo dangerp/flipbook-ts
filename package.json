@@ -17,15 +17,15 @@
   "main": "./dist/flipbook.js",
   "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "vite build && vite build --mode iife && pnpm build:types",
+    "build": "vite build && vite build --mode iife && yarn build:types",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "deps": "depcruise src --config .dependency-cruiser.cjs",
-    "check": "tsc --noEmit && depcruise src --config .dependency-cruiser.cjs && vitest run && pnpm build && pnpm check:dist && pnpm check:package",
+    "check": "tsc --noEmit && depcruise src --config .dependency-cruiser.cjs && vitest run && yarn build && yarn check:dist && yarn check:package",
     "demo": "vite build && vite build --mode iife && node examples/demo/serve.mjs",
     "check:dist": "tsc -p tsconfig.consumer.json",
     "mutation": "stryker run",
-    "prepack": "pnpm run build",
+    "prepack": "yarn build",
     "check:package": "publint && attw --pack . --profile esm-only",
     "build:types": "dts-bundle-generator --silent --project tsconfig.build.json --no-check -o dist/index.d.ts src/index.ts && dts-bundle-generator --silent --project tsconfig.build.json --no-check -o dist/iife.d.ts src/iife.ts"
   },
@@ -58,7 +58,12 @@
     "dist",
     "README.md",
     "llms.txt",
-    "skills"
+    "skills",
+    "!test/**"
   ],
-  "sideEffects": false
+  "sideEffects": false,
+  "packageManager": "yarn@4.18.1",
+  "engines": {
+    "node": ">=20"
+  }
 }

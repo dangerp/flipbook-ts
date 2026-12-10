@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: "**"
+    branches: [master, 'agent_*']
   pull_request:
 
 jobs:
@@ -10,30 +10,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
+      - run: corepack enable
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm check
+          cache: yarn
+      - run: yarn install --immutable
+      - run: yarn check
 
   browser:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
+      - run: corepack enable
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm install --frozen-lockfile
+          cache: yarn
+          cache-dependency-path: |
+            yarn.lock
+            test/yarn.lock
+      - run: yarn install --immutable
         working-directory: test
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: yarn playwright install --with-deps chromium firefox webkit
         working-directory: test
       # The characterization suite (Chromium, Firefox, WebKit) against the built library.
       - run: bin/test

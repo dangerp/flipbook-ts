@@ -14,21 +14,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
+      - run: corepack enable
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+          cache: yarn
+      - run: yarn install --immutable
       - name: Tag matches package version
         run: |
           v="$(node -p "require('./package.json').version")"
           test "v$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != package version $v"; exit 1; }
-      - run: pnpm check
+      - run: yarn check
       - name: Pack
-        run: pnpm pack --pack-destination "$RUNNER_TEMP/pack"
+        run: mkdir -p "$RUNNER_TEMP/pack" && yarn pack --out "$RUNNER_TEMP/pack/dangerp-flipbook-typescript-$(node -p "require('./package.json').version").tgz"
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}

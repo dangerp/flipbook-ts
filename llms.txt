@@ -2,7 +2,7 @@
 
 > Framework-free 3D page-flip book (flip animation, zoom, drag/swipe, lighting) in TypeScript. Zero runtime dependencies, ES2020, browser only (importing is SSR-safe; constructing needs a DOM). Works with any framework or none.
 
-Not on npm. Install from the GitHub release tarball (Yarn Berry / npm / pnpm):
+Not on npm. Install from the GitHub release tarball (Yarn Berry shown; npm and pnpm accept the same URL):
 `yarn add @dangerp/flipbook-typescript@https://github.com/dangerp/flipbook-vue/releases/download/v<version>/dangerp-flipbook-typescript-<version>.tgz`
 
 ## Minimal use

@@ -18,17 +18,15 @@ if ! command -v node >/dev/null 2>&1; then
   fi
 fi
 command -v node >/dev/null 2>&1 || { echo "bin/test: node not found" >&2; exit 1; }
-command -v pnpm >/dev/null 2>&1 || { echo "bin/test: pnpm not found" >&2; exit 1; }
-
-PNPM_FLAGS="--ignore-scripts --config.auto-install-peers=false"
+command -v yarn >/dev/null 2>&1 || { echo "bin/test: yarn not found (run: corepack enable)" >&2; exit 1; }
 
 # The library is built into dist/ (served to the tests at /dist/).
-[ -d node_modules ] || pnpm i $PNPM_FLAGS --frozen-lockfile
-pnpm build >/dev/null
+yarn install --immutable >/dev/null
+yarn build >/dev/null
 
 cd "$ROOT/test"
-[ -d node_modules ] || pnpm i $PNPM_FLAGS --frozen-lockfile
+yarn install --immutable >/dev/null
 export PLAYWRIGHT_BROWSERS_PATH="$ROOT/test/.browsers"
-[ -d .browsers ] || npx playwright install chromium firefox webkit
+[ -d .browsers ] || yarn playwright install chromium firefox webkit
 
-exec npx playwright test "$@"
+exec yarn playwright test "$@"

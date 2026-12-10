@@ -16,7 +16,7 @@ bin/test --project=chromium specs/visual.visual.spec.ts --update-snapshots=all  
 ```
 
 First run installs dependencies and browsers **inside the repo** (`test/node_modules`, `test/.browsers`, both
-git-ignored). Node 22 (via nvm if `node` is not on PATH) and pnpm are required.
+git-ignored). Node 22 (via nvm if `node` is not on PATH) and Yarn (via Corepack) are required.
 
 **The goldens are frozen references** recorded from the original Vue implementation (Vue 3.2.45 in Chromium; that
 original also passed the same suite on Vue 2.7). Re-record only when a behavior change is intended and agreed, in

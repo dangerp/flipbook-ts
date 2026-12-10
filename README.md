@@ -102,14 +102,14 @@ reproduced on purpose (tests named `characterization: ...`). Differences: no Vue
 ## Development
 
 ```sh
-pnpm install
-pnpm check        # typecheck, layering rules, unit tests, build, type-check of the built .d.ts, package lint (publint, are-the-types-wrong)
-pnpm mutation     # StrykerJS on core/behavior/runtime with the unit tests (fails below 85%)
-pnpm demo         # builds, then serves a hand-test page at http://127.0.0.1:47320/ (DEMO_PORT to change)
+yarn install
+yarn check        # typecheck, layering rules, unit tests, build, type-check of the built .d.ts, package lint (publint, are-the-types-wrong)
+yarn mutation     # StrykerJS on core/behavior/runtime with the unit tests (fails below 85%)
+yarn demo         # builds, then serves a hand-test page at http://127.0.0.1:47320/ (DEMO_PORT to change)
 bin/test          # the browser suite (Chromium, Firefox, WebKit); see test/README.md
 ```
 
-`src/` is layered, dependencies point down only (enforced by `pnpm deps`):
+`src/` is layered, dependencies point down only (enforced by `yarn deps`):
 
 | Dir | Contents |
 | --- | --- |
@@ -125,7 +125,7 @@ bin/test          # the browser suite (Chromium, Firefox, WebKit); see test/READ
 
 1. Bump `version` in `package.json` and commit.
 2. `git tag v<version> && git push origin v<version>`: the `release` workflow runs the checks, packs, and attaches
-   the tarball. Or locally: `pnpm pack`, then upload the `.tgz` to a GitHub release.
+   the tarball. Or locally: `yarn pack`, then upload the `.tgz` to a GitHub release.
 
 ## Credits and license
 
