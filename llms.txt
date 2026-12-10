@@ -41,5 +41,6 @@ Options (all optional except `pages`): `pages`, `pagesHiRes` (indexed exactly li
 
 ## Docs
 
+- [Integration examples](https://github.com/dangerp/flipbook-vue/tree/master/examples/integrations): plain HTML, React, Vue 3, Svelte 5 components (type-checked in CI)
 - [README](README.md): install, options table, events, CSS
 - [Integration skill](skills/flipbook-integration/SKILL.md): step-by-step recipe for agents, with React/Vue/Svelte patterns

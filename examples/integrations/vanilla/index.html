@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipbook: plain HTML</title>
+<style>
+  body { margin: 0; font: 14px system-ui, sans-serif; }
+  /* The book fills its container, so the container needs a size. */
+  #book { width: 90vw; height: 80vh; margin: 1rem auto; }
+</style>
+</head>
+<body>
+<div id="book"></div>
+<p>
+  <button id="prev">Previous</button> <button id="next">Next</button> <button id="zoom">Zoom in</button>
+  <span id="info"></span>
+</p>
+
+<!-- In a real site: node_modules/@dangerp/flipbook-typescript/dist/flipbook.iife.js (global: Flipbook). -->
+<script src="../../../dist/flipbook.iife.js"></script>
+<script>
+  var pages = ['../../../test/fixtures/pages/page-01.svg', '../../../test/fixtures/pages/page-02.svg',
+               '../../../test/fixtures/pages/page-03.svg', '../../../test/fixtures/pages/page-04.svg']
+  var book = new Flipbook(document.getElementById('book'), { pages: pages })
+
+  function render(s) {
+    document.getElementById('info').textContent = 'Page ' + s.page + ' of ' + s.numPages
+    document.getElementById('prev').disabled = !s.canFlipLeft
+    document.getElementById('next').disabled = !s.canFlipRight
+    document.getElementById('zoom').disabled = !s.canZoomIn
+  }
+  render(book.state) // 'change' is not fired for the initial state
+  book.on('change', render)
+  document.getElementById('prev').onclick = function () { book.flipLeft() }
+  document.getElementById('next').onclick = function () { book.flipRight() }
+  document.getElementById('zoom').onclick = function () { book.zoomIn() }
+</script>
+</body>
+</html>

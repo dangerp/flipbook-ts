@@ -24,6 +24,26 @@ jobs:
       - name: Run yarn check
         run: yarn check
 
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+          cache-dependency-path: |
+            yarn.lock
+            examples/integrations/yarn.lock
+      - run: yarn install --immutable
+      - run: yarn build
+      # React, Vue and Svelte components, type-checked against the built library.
+      - run: yarn install --immutable
+        working-directory: examples/integrations
+      - run: yarn check
+        working-directory: examples/integrations
+
   browser:
     runs-on: ubuntu-latest
     steps:

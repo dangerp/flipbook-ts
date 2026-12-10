@@ -59,7 +59,8 @@
     "README.md",
     "llms.txt",
     "skills",
-    "!test/**"
+    "!test/**",
+    "!examples/**"
   ],
   "sideEffects": false,
   "packageManager": "yarn@4.18.1",

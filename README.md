@@ -43,6 +43,9 @@ The package ships `llms.txt` (the whole API on one page, with gotchas) and `skil
 (for example `.claude/skills/`) to have it picked up automatically. Types are self-contained
 (`dist/index.d.ts`, every option documented with its default).
 
+Copy-paste examples for plain HTML, React, Vue 3 and Svelte 5 (also usable from Next.js, Nuxt and SvelteKit) are in
+[`examples/integrations`](examples/integrations) and are type-checked in CI.
+
 ## Options
 
 Pass them to the constructor, or change them later with `setOptions` (`undefined` restores the default).

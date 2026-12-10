@@ -18,6 +18,8 @@ Read `llms.txt` in the package (`node_modules/@dangerp/flipbook-typescript/llms.
 
 ## Patterns
 
+Full, type-checked components for React, Vue 3, Svelte 5 and plain HTML are in the repository under `examples/integrations/` (https://github.com/dangerp/flipbook-vue/tree/master/examples/integrations); prefer copying those. The short versions:
+
 Plain TypeScript:
 
 ```ts

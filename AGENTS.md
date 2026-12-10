@@ -23,6 +23,7 @@ its numeric goldens and pixel baselines were recorded from the original Vue comp
 | `src/test-support` | Unit-test helpers (fake clock/frames/viewport); not shipped |
 | `test/` | Playwright browser suite (own package, own lockfile); see `test/README.md` |
 | `examples/demo` | Hand-test page (`yarn demo`) |
+| `examples/integrations` | Type-checked React / Vue / Svelte components and a plain HTML page (own Yarn project; `yarn check` there, after `yarn build`) |
 | `type-tests/consumer.ts` | Type-checks the built `.d.ts` the way an application uses it |
 
 Dependencies point down only (`facade` > `dom`, `behavior` > `runtime` > `core`); `yarn deps` enforces it.
@@ -46,6 +47,7 @@ unless asked.
 
 ## Things to know before editing
 
+- Public API changes also need the examples in `examples/integrations` updated (CI type-checks them).
 - **Parity first.** Do not change behavior casually. Many odd behaviors are intentional copies of the original;
   tests named `characterization: ...` pin them. Changing one means editing the test in the same commit and saying why.
   Goldens are re-recorded (`UPDATE_GOLDEN=1`) only for an intended, agreed change.
