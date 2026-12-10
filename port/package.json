@@ -1,8 +1,19 @@
 {
-  "name": "flipbook-port",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Framework-free TypeScript port of flipbook-vue (work in progress). Name and publishing are undecided.",
+  "name": "@dangerp/flipbook-typescript",
+  "version": "0.1.0",
+  "description": "Framework-free 3D page-flip book (TypeScript). A port of flipbook-vue by ts1.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dangerp/flipbook-vue.git",
+    "directory": "port"
+  },
+  "keywords": [
+    "flipbook",
+    "page-flip",
+    "book",
+    "typescript"
+  ],
   "type": "module",
   "main": "./dist/flipbook.js",
   "types": "./dist/index.d.ts",
@@ -14,7 +25,8 @@
     "check": "tsc --noEmit && depcruise src --config .dependency-cruiser.cjs && vitest run && pnpm build && pnpm check:dist",
     "demo": "vite build && vite build --mode iife && node examples/demo/serve.mjs",
     "check:dist": "tsc -p tsconfig.consumer.json",
-    "mutation": "stryker run"
+    "mutation": "stryker run",
+    "prepack": "pnpm run build"
   },
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",

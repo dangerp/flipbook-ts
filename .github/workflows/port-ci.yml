@@ -1,0 +1,44 @@
+name: port CI
+
+on:
+  push:
+    branches: [master, 'agent_*']
+    paths: ['port/**', 'test/**', 'bin/test', '.github/workflows/port-*.yml']
+  pull_request:
+    paths: ['port/**', 'test/**', 'bin/test']
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: port
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: port/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pnpm install --frozen-lockfile
+        working-directory: test
+      - run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: test
+      # Runs the characterization suite (Chromium, Firefox, WebKit) against the port.
+      - run: IMPL=port bin/test

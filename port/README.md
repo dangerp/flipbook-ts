@@ -1,9 +1,31 @@
-# flipbook port (work in progress)
+# @dangerp/flipbook-typescript
 
-Framework-free TypeScript port of flipbook-vue. Name and publishing are undecided.
+Framework-free TypeScript port of [flipbook-vue](https://github.com/ts1/flipbook-vue) (MIT, by ts1).
+Not published to npm: it is installed from a GitHub release tarball.
+
+## Install
+
+Releases are tagged `port-vX.Y.Z` and carry `dangerp-flipbook-typescript-X.Y.Z.tgz`. With Yarn (Berry) or any npm client:
+
+```sh
+yarn add @dangerp/flipbook-typescript@https://github.com/dangerp/flipbook-vue/releases/download/port-v0.1.0/dangerp-flipbook-typescript-0.1.0.tgz
+```
+
+The URL ends up in `package.json`, and Yarn pins a checksum in `yarn.lock`, so a remote build only downloads
+and unpacks it (`yarn install --immutable`); the library is never built on your server. To upgrade, run the
+same command with the new version. A plain `<script src=".../flipbook.iife.js">` global (`Flipbook`) is in the
+tarball too (`node_modules/@dangerp/flipbook-typescript/dist/flipbook.iife.js`).
+
+### Making a release
+
+1. Bump `version` in `port/package.json` and commit.
+2. `git tag port-v<version> && git push origin port-v<version>` (the `port release` workflow runs the checks,
+   packs, and attaches the tarball), or locally `cd port && pnpm pack` and upload the `.tgz` to a release.
+
+## Usage
 
 ```ts
-import { Flipbook } from './src'
+import { Flipbook } from '@dangerp/flipbook-typescript'
 const fb = new Flipbook(containerEl, { pages: ['1.jpg', '2.jpg', ...] })
 fb.on('flip-right-end', (page) => {})
 fb.on('change', (state) => {})        // page, numPages, canFlipLeft/Right, canZoomIn/Out
