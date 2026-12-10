@@ -1,0 +1,26 @@
+{
+  "name": "flipbook-port",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Framework-free TypeScript port of flipbook-vue (work in progress). Name and publishing are undecided.",
+  "type": "module",
+  "main": "./dist/flipbook.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "vite build && vite build --mode iife && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "deps": "depcruise src --config .dependency-cruiser.cjs",
+    "check": "tsc --noEmit && depcruise src --config .dependency-cruiser.cjs && vitest run"
+  },
+  "dependencies": {
+    "rematrix": "0.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "dependency-cruiser": "^18.9.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

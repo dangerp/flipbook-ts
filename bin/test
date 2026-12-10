@@ -29,6 +29,10 @@ case "$IMPL" in
     [ -d node_modules ] || pnpm i $PNPM_FLAGS --config.lockfile=false
     pnpm --config.verify-deps-before-run=false dist >/dev/null
     ;;
+  port)
+    # The port is built from port/ (own package) into port/dist, served at /port-dist/.
+    (cd "$ROOT/port" && { [ -d node_modules ] || pnpm i $PNPM_FLAGS --frozen-lockfile; } && pnpm build >/dev/null)
+    ;;
 esac
 
 cd "$ROOT/test"
