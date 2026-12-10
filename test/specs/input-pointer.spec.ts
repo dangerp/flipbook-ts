@@ -158,6 +158,57 @@ test.describe('drag to flip (real mouse -> pointer events)', () => {
   })
 })
 
+test.describe('thresholds and single-page reverts', () => {
+  test('swipeMin boundary: moving exactly swipeMin px starts a flip and is not a click', async ({ fb }) => {
+    await fb.open({ pages: pages(8) }, LANDSCAPE)
+    await fb.mouseDrag([600, 300], [597, 300], { steps: 1, release: false })
+    await fb.advance(48)
+    expect(await fb.polygons.count()).toBe(20)
+    await fb.page.mouse.up()
+    await fb.advance(800)
+    expect(await fb.events()).toEqual([]) // reverted (3/400 < 1/4) and no zoom
+    expect(await fb.state()).toMatchObject({ page: 1, canFlipRight: true })
+  })
+
+  test('one pixel short of swipeMin is only a click', async ({ fb }) => {
+    await fb.open({ pages: pages(8) }, LANDSCAPE)
+    await fb.mouseDrag([600, 300], [598, 300], { steps: 1 })
+    await fb.advance(800)
+    expect(names(await fb.events())).toEqual(['zoom-start', 'zoom-end'])
+    expect(await fb.polygons.count()).toBe(0)
+  })
+
+  test('single-page: reverting a forward drag restores the flags', async ({ fb }) => {
+    await fb.open({ pages: pages(8) }, PORTRAIT)
+    await dragFlip(fb, 'right', 0.2, { startX: 300 })
+    await fb.page.mouse.up()
+    await fb.advance(800)
+    expect(await fb.events()).toEqual([])
+    expect(await fb.state()).toMatchObject({ page: 1, canFlipLeft: false, canFlipRight: true })
+    expect(await fb.polygons.count()).toBe(0)
+  })
+
+  test('single-page: reverting a backward drag restores the flags', async ({ fb }) => {
+    await fb.open({ pages: pages(8) }, PORTRAIT)
+    await fb.flip('right')
+    await dragFlip(fb, 'left', 0.2, { startX: 100 })
+    await fb.page.mouse.up()
+    await fb.advance(800)
+    expect(await fb.state()).toMatchObject({ page: 2, canFlipLeft: true, canFlipRight: true })
+    expect(await fb.polygons.count()).toBe(0)
+    expect(await fb.fixedSrcs()).toEqual(['/fixtures/pages/page-02.svg'])
+  })
+
+  test('single-page: completing a backward drag', async ({ fb }) => {
+    await fb.open({ pages: pages(8) }, PORTRAIT)
+    await fb.flip('right')
+    await dragFlip(fb, 'left', 0.6, { startX: 100 })
+    await fb.page.mouse.up()
+    await fb.advance(800)
+    expect(await fb.state()).toMatchObject({ page: 1, canFlipLeft: false })
+  })
+})
+
 test.describe('click (small movement) to zoom', () => {
   test('click cycles through the zooms: 1 -> 2 -> 4 -> 1', async ({ fb }) => {
     await fb.open({ pages: pages(8) }, LANDSCAPE)

@@ -205,6 +205,14 @@ test.describe('pages prop changes', () => {
     expect(await fb.fixedSrcs()).toEqual(['/fixtures/pages/page-03.svg'])
   })
 
+  test('pages filled later with null cover and startPage = 2', async ({ fb }) => {
+    await fb.open({ pages: [], startPage: 2 }, { ...PORTRAIT, settle: false })
+    await fb.setProps({ pages: pagesWithCover(6) })
+    await fb.settle()
+    expect(await fb.state()).toMatchObject({ numPages: 6, page: 2 })
+    expect(await fb.fixedSrcs()).toEqual(['/fixtures/pages/page-02.svg'])
+  })
+
   test('characterization: shrinking pages below the current page does not crash and shows nothing', async ({ fb }) => {
     await fb.open({ pages: pages(8), startPage: 7 }, PORTRAIT)
     await fb.setProps({ pages: pages(3) })

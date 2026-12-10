@@ -58,7 +58,7 @@ test.describe('static layouts', () => {
 })
 
 test.describe('mid-flip geometry and lighting (drag-driven, exact progress)', () => {
-  const progresses = [0.01, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9, 1]
+  const progresses = [0.01, 0.1, 0.25, 0.4, 0.5, 0.6, 0.65, 0.75, 0.9, 1]
   const modes: [string, object, { width: number; height: number }, number, 'left' | 'right'][] = [
     ['2p right from first', {}, LANDSCAPE, 0, 'right'],
     ['2p left from middle', {}, LANDSCAPE, 1, 'left'],

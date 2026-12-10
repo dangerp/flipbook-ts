@@ -100,6 +100,19 @@ test.describe('touch events (Chromium only: other desktop engines have no Touch 
     expect(await fb.events()).toEqual([])
   })
 
+  test('after touch, a real mouse press leaves the cursor idle (pointer handlers are inert)', async ({ fb }) => {
+    await fb.open({ pages: pages(8) }, LANDSCAPE)
+    await fb.dispatchTouch('touchstart', 600, 100)
+    await fb.dispatchTouch('touchmove', 600, 150) // 50px vertical: neither a flip nor a tap
+    await fb.dispatchTouch('touchend', 600, 150)
+    expect(await fb.cursor()).toBe('zoom-in')
+    await fb.page.mouse.move(600, 300)
+    await fb.page.mouse.down()
+    await fb.tick()
+    expect(await fb.cursor()).toBe('zoom-in')
+    await fb.page.mouse.up()
+  })
+
   test('single-page mode swipe', async ({ fb }) => {
     await fb.open({ pages: pages(8) }, PORTRAIT)
     await fb.dispatchTouch('touchstart', 300, 300)

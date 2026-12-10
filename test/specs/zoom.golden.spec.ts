@@ -33,6 +33,8 @@ test.describe('zoomed resting states', () => {
     ['2x wide viewport clamp right', {}, WIDE, { pageX: 1000, pageY: 600 }, 1],
     ['single page 2x', {}, PORTRAIT, undefined, 1],
     ['1.2x smaller than viewport is centered', { zooms: [1, 1.2] }, { width: 1200, height: 800 }, undefined, 1],
+    ['1.2x smaller than viewport, focal top-left', { zooms: [1, 1.2] }, { width: 1200, height: 800 }, { pageX: 0, pageY: 0 }, 1],
+    ['1.2x smaller than viewport, focal bottom-right', { zooms: [1, 1.2] }, { width: 1200, height: 800 }, { pageX: 1200, pageY: 800 }, 1],
     ['initial zoom 1.5', { zooms: [1.5, 3] }, LANDSCAPE, undefined, 0],
   ]
   for (const [name, props, size, focal, steps] of cases) {

@@ -1,46 +1,368 @@
 [
-  {"id":"ease-power","file":"Flipbook.vue","find":"easeIn = (x) -> Math.pow(x, 2)","replace":"easeIn = (x) -> Math.pow(x, 3)"},
-  {"id":"canGoBack-off-by-one","file":"Flipbook.vue","find":"not @flip.direction and @currentPage >= @displayedPages and","replace":"not @flip.direction and @currentPage > @displayedPages and"},
-  {"id":"canGoForward-off-by-one","file":"Flipbook.vue","find":"not @flip.direction and @currentPage < @pages.length - @displayedPages","replace":"not @flip.direction and @currentPage <= @pages.length - @displayedPages"},
-  {"id":"numPages-null-cover","file":"Flipbook.vue","find":"numPages: -> if @pages[0] == null then @pages.length - 1 else @pages.length","replace":"numPages: -> @pages.length"},
-  {"id":"page-null-cover-max","file":"Flipbook.vue","find":"Math.max 1, @currentPage","replace":"Math.max 0, @currentPage"},
-  {"id":"pageScale-no-cap","file":"Flipbook.vue","find":"if scale < 1 then scale else 1","replace":"scale"},
-  {"id":"polygon-overlap","file":"Flipbook.vue","find":"w = Math.ceil(w + 1 / @zoom)","replace":"w = Math.ceil(w)"},
-  {"id":"gloss-angle","file":"Flipbook.vue","find":"DEG = 30","replace":"DEG = 31"},
-  {"id":"gloss-power","file":"Flipbook.vue","find":"POW = 200","replace":"POW = 100"},
-  {"id":"blackness","file":"Flipbook.vue","find":"blackness = 1 - @ambient","replace":"blackness = @ambient"},
-  {"id":"page-rotation-scale","file":"Flipbook.vue","find":"pageRotation = -(progress - 0.5) * 2 * 180","replace":"pageRotation = -(progress - 0.5) * 2 * 170"},
-  {"id":"back-face-rotation","file":"Flipbook.vue","find":"pageRotation += 180 if face == 'back'","replace":"pageRotation -= 180 if face == 'back'"},
-  {"id":"theta-first-half","file":"Flipbook.vue","find":"theta = progress * 2 * Math.PI","replace":"theta = progress * 1.9 * Math.PI"},
-  {"id":"back-z-sign","file":"Flipbook.vue","find":"z = -z if face == 'back'","replace":"z = z if face == 'back'"},
-  {"id":"rotate-halving","file":"Flipbook.vue","find":"rotate = dRadian / 2 / Math.PI * 180","replace":"rotate = dRadian / 3 / Math.PI * 180"},
-  {"id":"flipAuto-no-easing","file":"Flipbook.vue","find":"@flip.progress = if ease then easeInOut ratio else ratio","replace":"@flip.progress = ratio"},
-  {"id":"swipe-threshold","file":"Flipbook.vue","find":"if @flip.progress > 1/4","replace":"if @flip.progress > 1/3"},
-  {"id":"swipe-progress-scale","file":"Flipbook.vue","find":"@flip.progress = x / @pageWidth","replace":"@flip.progress = x / (@pageWidth * 1.1)"},
-  {"id":"wheel-threshold","file":"Flipbook.vue","find":"if ev.deltaY >= 100","replace":"if ev.deltaY >= 50"},
-  {"id":"ie-instant-zoom","file":"Flipbook.vue","find":"ratio = 1 if ratio > 1 or @IE","replace":"ratio = 1 if ratio > 1"},
-  {"id":"zoom-focal-sign","file":"Flipbook.vue","find":"endX = containerFixedX / start * end - fixedX","replace":"endX = containerFixedX / start * end + fixedX"},
-  {"id":"scroll-center-small","file":"Flipbook.vue","find":"(@boundingLeft + @centerOffsetSmoothed) * @zoom - (@viewWidth - w) / 2\n      else\n        (@boundingLeft + @centerOffsetSmoothed) * @zoom\n","replace":"(@boundingLeft + @centerOffsetSmoothed) * @zoom - (@viewWidth - w) / 3\n      else\n        (@boundingLeft + @centerOffsetSmoothed) * @zoom\n"},
-  {"id":"center-ease-rate","file":"Flipbook.vue","find":"rate = 0.1","replace":"rate = 0.2"},
-  {"id":"cursor-zoom-swap","file":"Flipbook.vue","find":"else if @clickToZoom and @canZoomIn\n        'zoom-in'","replace":"else if @clickToZoom and @canZoomIn\n        'zoom-out'"},
-  {"id":"resize-even-snap","file":"Flipbook.vue","find":"@currentPage &= ~1 if @displayedPages == 2","replace":"@currentPage = @currentPage if @displayedPages == 2"},
-  {"id":"preload-range","file":"Flipbook.vue","find":"for i in [@currentPage - 3 .. @currentPage + 3]","replace":"for i in [@currentPage - 3 .. @currentPage + 2]"},
-  {"id":"goToPage-index","file":"Flipbook.vue","find":"@currentPage = p - 1","replace":"@currentPage = p"},
-  {"id":"revert-direction","file":"Flipbook.vue","find":"if @displayedPages == 1 and @flip.direction != @forwardDirection\n            @flip.direction = null","replace":"if @displayedPages == 1 and @flip.direction == @forwardDirection\n            @flip.direction = null"},
-  {"id":"fade-start","file":"Flipbook.vue","find":"if @displayedPages == 1 and progress > .7","replace":"if @displayedPages == 1 and progress > .6"},
-  {"id":"cover-centering","file":"Flipbook.vue","find":"            @viewWidth / 2\n        if x < @minX then x else @minX","replace":"            @viewWidth / 3\n        if x < @minX then x else @minX"},
-  {"id":"flip-end-arg","file":"Flipbook.vue","find":"@$emit \"flip-#{@flip.direction}-end\", @page","replace":"@$emit \"flip-#{@flip.direction}-end\", @currentPage"},
-  {"id":"leftPage-logic","file":"Flipbook.vue","find":"if @forwardDirection == 'right' or @displayedPages == 1","replace":"if @forwardDirection == 'right' and @displayedPages == 1"},
-  {"id":"swipeMin-default","file":"Flipbook.vue","find":"swipeMin:\n      type: Number\n      default: 3","replace":"swipeMin:\n      type: Number\n      default: 5"},
-  {"id":"specular-points","file":"Flipbook.vue","find":"lightingPoints = [-0.5, -0.25, 0, 0.25, 0.5]","replace":"lightingPoints = [-0.5, -0.25, 0, 0.25, 0.45]"},
-  {"id":"bgPos-denominator","file":"Flipbook.vue","find":"bgPos = \"#{i / (@nPolygons - 1) * 100}% 0px\"","replace":"bgPos = \"#{i / @nPolygons * 100}% 0px\""},
-  {"id":"right-click","file":"Flipbook.vue","find":"return if ev.which and ev.which != 1 # Ignore right-click\n      @swipeStart ev\n    onMouseMove","replace":"@swipeStart ev\n    onMouseMove"},
-  {"id":"dragScroll-sign","file":"Flipbook.vue","find":"@scrollLeft = @startScrollLeft - x","replace":"@scrollLeft = @startScrollLeft + x"},
-  {"id":"touch-precedence","file":"Flipbook.vue","find":"return if @hasTouchEvents\n      return if ev.which and ev.which != 1 # Ignore right-click\n      @swipeStart ev\n      try","replace":"return if ev.which and ev.which != 1 # Ignore right-click\n      @swipeStart ev\n      try"},
-  {"id":"hires-only-after-zoom","file":"Flipbook.vue","find":"if hiRes and @zoom > 1 and not @zooming\n        url = @pagesHiRes[page]","replace":"if hiRes and @zoom > 1\n        url = @pagesHiRes[page]"},
-  {"id":"matrix-perspective","file":"matrix.coffee","find":"perspective: (d) -> @multiply perspective d","replace":"perspective: (d) -> @multiply perspective d * 1.01"},
-  {"id":"matrix-transformX","file":"matrix.coffee","find":"transformX: (x) -> (x * @m[0] + @m[12]) / (x * @m[3] + @m[15])","replace":"transformX: (x) -> (x * @m[0] + @m[12])"},
-  {"id":"startPage-watch","file":"Flipbook.vue","find":"if @startPage > 1 and after[0] == null","replace":"if @startPage > 2 and after[0] == null"},
-  {"id":"zoomAt-cycle","file":"Flipbook.vue","find":"@zoomIndex = (@zoomIndex + 1) % @zooms_.length","replace":"@zoomIndex = Math.min(@zoomIndex + 1, @zooms_.length - 1)"},
-  {"id":"singlePage-forward-left","file":"Flipbook.vue","find":"pageX = @pageWidth - @xMargin\n            else\n              originRight = true\n        else","replace":"pageX = @pageWidth + @xMargin\n            else\n              originRight = true\n        else"}
+ {
+  "id": "ease-power",
+  "file": "Flipbook.vue",
+  "find": "easeIn = (x) -> Math.pow(x, 2)",
+  "replace": "easeIn = (x) -> Math.pow(x, 3)"
+ },
+ {
+  "id": "canGoBack-off-by-one",
+  "file": "Flipbook.vue",
+  "find": "not @flip.direction and @currentPage >= @displayedPages and",
+  "replace": "not @flip.direction and @currentPage > @displayedPages and"
+ },
+ {
+  "id": "canGoForward-off-by-one",
+  "file": "Flipbook.vue",
+  "find": "not @flip.direction and @currentPage < @pages.length - @displayedPages",
+  "replace": "not @flip.direction and @currentPage <= @pages.length - @displayedPages"
+ },
+ {
+  "id": "numPages-null-cover",
+  "file": "Flipbook.vue",
+  "find": "numPages: -> if @pages[0] == null then @pages.length - 1 else @pages.length",
+  "replace": "numPages: -> @pages.length"
+ },
+ {
+  "id": "page-null-cover-max",
+  "file": "Flipbook.vue",
+  "find": "Math.max 1, @currentPage",
+  "replace": "Math.max 0, @currentPage"
+ },
+ {
+  "id": "pageScale-no-cap",
+  "file": "Flipbook.vue",
+  "find": "if scale < 1 then scale else 1",
+  "replace": "scale"
+ },
+ {
+  "id": "polygon-overlap",
+  "file": "Flipbook.vue",
+  "find": "w = Math.ceil(w + 1 / @zoom)",
+  "replace": "w = Math.ceil(w)"
+ },
+ {
+  "id": "gloss-angle",
+  "file": "Flipbook.vue",
+  "find": "DEG = 30",
+  "replace": "DEG = 31"
+ },
+ {
+  "id": "gloss-power",
+  "file": "Flipbook.vue",
+  "find": "POW = 200",
+  "replace": "POW = 100"
+ },
+ {
+  "id": "blackness",
+  "file": "Flipbook.vue",
+  "find": "blackness = 1 - @ambient",
+  "replace": "blackness = @ambient"
+ },
+ {
+  "id": "page-rotation-scale",
+  "file": "Flipbook.vue",
+  "find": "pageRotation = -(progress - 0.5) * 2 * 180",
+  "replace": "pageRotation = -(progress - 0.5) * 2 * 170"
+ },
+ {
+  "id": "back-face-rotation",
+  "file": "Flipbook.vue",
+  "find": "pageRotation += 180 if face == 'back'",
+  "replace": "pageRotation += 90 if face == 'back'"
+ },
+ {
+  "id": "theta-first-half",
+  "file": "Flipbook.vue",
+  "find": "theta = progress * 2 * Math.PI",
+  "replace": "theta = progress * 1.9 * Math.PI"
+ },
+ {
+  "id": "back-z-sign",
+  "file": "Flipbook.vue",
+  "find": "z = -z if face == 'back'",
+  "replace": "z = z if face == 'back'"
+ },
+ {
+  "id": "rotate-halving",
+  "file": "Flipbook.vue",
+  "find": "rotate = dRadian / 2 / Math.PI * 180",
+  "replace": "rotate = dRadian / 3 / Math.PI * 180"
+ },
+ {
+  "id": "flipAuto-no-easing",
+  "file": "Flipbook.vue",
+  "find": "@flip.progress = if ease then easeInOut ratio else ratio",
+  "replace": "@flip.progress = ratio"
+ },
+ {
+  "id": "swipe-threshold",
+  "file": "Flipbook.vue",
+  "find": "if @flip.progress > 1/4",
+  "replace": "if @flip.progress > 1/3"
+ },
+ {
+  "id": "swipe-progress-scale",
+  "file": "Flipbook.vue",
+  "find": "@flip.progress = x / @pageWidth",
+  "replace": "@flip.progress = x / (@pageWidth * 1.1)"
+ },
+ {
+  "id": "wheel-threshold",
+  "file": "Flipbook.vue",
+  "find": "if ev.deltaY >= 100",
+  "replace": "if ev.deltaY >= 50"
+ },
+ {
+  "id": "ie-instant-zoom",
+  "file": "Flipbook.vue",
+  "find": "ratio = 1 if ratio > 1 or @IE",
+  "replace": "ratio = 1 if ratio > 1"
+ },
+ {
+  "id": "zoom-focal-sign",
+  "file": "Flipbook.vue",
+  "find": "endX = containerFixedX / start * end - fixedX",
+  "replace": "endX = containerFixedX / start * end + fixedX"
+ },
+ {
+  "id": "scroll-center-small",
+  "file": "Flipbook.vue",
+  "find": "(@boundingLeft + @centerOffsetSmoothed) * @zoom - (@viewWidth - w) / 2\n      else\n        (@boundingLeft + @centerOffsetSmoothed) * @zoom\n",
+  "replace": "(@boundingLeft + @centerOffsetSmoothed) * @zoom - (@viewWidth - w) / 3\n      else\n        (@boundingLeft + @centerOffsetSmoothed) * @zoom\n"
+ },
+ {
+  "id": "center-ease-rate",
+  "file": "Flipbook.vue",
+  "find": "rate = 0.1",
+  "replace": "rate = 0.2"
+ },
+ {
+  "id": "cursor-zoom-swap",
+  "file": "Flipbook.vue",
+  "find": "else if @clickToZoom and @canZoomIn\n        'zoom-in'",
+  "replace": "else if @clickToZoom and @canZoomIn\n        'zoom-out'"
+ },
+ {
+  "id": "resize-even-snap",
+  "file": "Flipbook.vue",
+  "find": "@currentPage &= ~1 if @displayedPages == 2",
+  "replace": "@currentPage = @currentPage if @displayedPages == 2"
+ },
+ {
+  "id": "preload-range",
+  "file": "Flipbook.vue",
+  "find": "for i in [@currentPage - 3 .. @currentPage + 3]",
+  "replace": "for i in [@currentPage - 3 .. @currentPage + 2]"
+ },
+ {
+  "id": "goToPage-index",
+  "file": "Flipbook.vue",
+  "find": "@currentPage = p - 1",
+  "replace": "@currentPage = p"
+ },
+ {
+  "id": "revert-direction",
+  "file": "Flipbook.vue",
+  "find": "if @displayedPages == 1 and @flip.direction != @forwardDirection\n            @flip.direction = null",
+  "replace": "if @displayedPages == 1 and @flip.direction == @forwardDirection\n            @flip.direction = null"
+ },
+ {
+  "id": "fade-start",
+  "file": "Flipbook.vue",
+  "find": "if @displayedPages == 1 and progress > .7",
+  "replace": "if @displayedPages == 1 and progress > .6"
+ },
+ {
+  "id": "cover-centering",
+  "file": "Flipbook.vue",
+  "find": "            @viewWidth / 2\n        if x < @minX then x else @minX",
+  "replace": "            @viewWidth / 3\n        if x < @minX then x else @minX"
+ },
+ {
+  "id": "flip-end-arg",
+  "file": "Flipbook.vue",
+  "find": "@$emit \"flip-#{@flip.direction}-end\", @page",
+  "replace": "@$emit \"flip-#{@flip.direction}-end\", @currentPage"
+ },
+ {
+  "id": "leftPage-logic",
+  "file": "Flipbook.vue",
+  "find": "if @forwardDirection == 'right' or @displayedPages == 1",
+  "replace": "if @forwardDirection == 'right' and @displayedPages == 1"
+ },
+ {
+  "id": "swipeMin-default",
+  "file": "Flipbook.vue",
+  "find": "swipeMin:\n      type: Number\n      default: 3",
+  "replace": "swipeMin:\n      type: Number\n      default: 5"
+ },
+ {
+  "id": "specular-points",
+  "file": "Flipbook.vue",
+  "find": "lightingPoints = [-0.5, -0.25, 0, 0.25, 0.5]",
+  "replace": "lightingPoints = [-0.5, -0.25, 0, 0.25, 0.45]"
+ },
+ {
+  "id": "bgPos-denominator",
+  "file": "Flipbook.vue",
+  "find": "bgPos = \"#{i / (@nPolygons - 1) * 100}% 0px\"",
+  "replace": "bgPos = \"#{i / @nPolygons * 100}% 0px\""
+ },
+ {
+  "id": "right-click",
+  "file": "Flipbook.vue",
+  "find": "return if ev.which and ev.which != 1 # Ignore right-click\n      @swipeStart ev\n    onMouseMove",
+  "replace": "@swipeStart ev\n    onMouseMove"
+ },
+ {
+  "id": "dragScroll-sign",
+  "file": "Flipbook.vue",
+  "find": "@scrollLeft = @startScrollLeft - x",
+  "replace": "@scrollLeft = @startScrollLeft + x"
+ },
+ {
+  "id": "touch-precedence",
+  "file": "Flipbook.vue",
+  "find": "return if @hasTouchEvents\n      return if ev.which and ev.which != 1 # Ignore right-click\n      @swipeStart ev\n      try",
+  "replace": "return if ev.which and ev.which != 1 # Ignore right-click\n      @swipeStart ev\n      try"
+ },
+ {
+  "id": "hires-only-after-zoom",
+  "file": "Flipbook.vue",
+  "find": "if hiRes and @zoom > 1 and not @zooming\n        url = @pagesHiRes[page]",
+  "replace": "if hiRes and @zoom > 1\n        url = @pagesHiRes[page]"
+ },
+ {
+  "id": "matrix-perspective",
+  "file": "matrix.coffee",
+  "find": "perspective: (d) -> @multiply perspective d",
+  "replace": "perspective: (d) -> @multiply perspective d * 1.01"
+ },
+ {
+  "id": "matrix-transformX",
+  "file": "matrix.coffee",
+  "find": "transformX: (x) -> (x * @m[0] + @m[12]) / (x * @m[3] + @m[15])",
+  "replace": "transformX: (x) -> (x * @m[0] + @m[12])"
+ },
+ {
+  "id": "startPage-watch",
+  "file": "Flipbook.vue",
+  "find": "if @startPage > 1 and after[0] == null",
+  "replace": "if @startPage > 2 and after[0] == null"
+ },
+ {
+  "id": "zoomAt-cycle",
+  "file": "Flipbook.vue",
+  "find": "@zoomIndex = (@zoomIndex + 1) % @zooms_.length",
+  "replace": "@zoomIndex = Math.min(@zoomIndex + 1, @zooms_.length - 1)"
+ },
+ {
+  "id": "singlePage-forward-left",
+  "file": "Flipbook.vue",
+  "find": "          if direction == 'left'\n            if face == 'back'\n              pageX = @pageWidth - @xMargin",
+  "replace": "          if direction == 'left'\n            if face == 'back'\n              pageX = @pageWidth + @xMargin"
+ },
+ {
+  "id": "canZoomIn-le",
+  "file": "Flipbook.vue",
+  "find": "canZoomIn: -> not @zooming and @zoomIndex < @zooms_.length - 1",
+  "replace": "canZoomIn: -> not @zooming and @zoomIndex <= @zooms_.length - 1"
+ },
+ {
+  "id": "hires-preload-dropped",
+  "file": "Flipbook.vue",
+  "find": "if end > 1\n        @preloadImages true",
+  "replace": "if end > 1\n        @preloadImages false"
+ },
+ {
+  "id": "landscape-threshold",
+  "file": "Flipbook.vue",
+  "find": "if @viewWidth > @viewHeight and not @singlePage then 2 else 1",
+  "replace": "if @viewWidth >= @viewHeight and not @singlePage then 2 else 1"
+ },
+ {
+  "id": "back-image-index",
+  "file": "Flipbook.vue",
+  "find": "@flip.backImage = @pageUrl(@currentPage - @displayedPages + 1)",
+  "replace": "@flip.backImage = @pageUrl(@currentPage - @displayedPages)"
+ },
+ {
+  "id": "wheel-y-sign",
+  "file": "Flipbook.vue",
+  "find": "@scrollTop = @$refs.viewport.scrollTop + ev.deltaY",
+  "replace": "@scrollTop = @$refs.viewport.scrollTop - ev.deltaY"
+ },
+ {
+  "id": "yMargin-divisor",
+  "file": "Flipbook.vue",
+  "find": "yMargin: -> (@viewHeight - @pageHeight) / 2",
+  "replace": "yMargin: -> (@viewHeight - @pageHeight) / 3"
+ },
+ {
+  "id": "xMargin-divisor",
+  "file": "Flipbook.vue",
+  "find": "xMargin: -> (@viewWidth - @pageWidth * @displayedPages) / 2",
+  "replace": "xMargin: -> (@viewWidth - @pageWidth * @displayedPages) / 3"
+ },
+ {
+  "id": "click-boundary",
+  "file": "Flipbook.vue",
+  "find": "@zoomAt touch if @clickToZoom and @maxMove < @swipeMin",
+  "replace": "@zoomAt touch if @clickToZoom and @maxMove <= @swipeMin"
+ },
+ {
+  "id": "swipe-start-boundary",
+  "file": "Flipbook.vue",
+  "find": "if @flip.direction == null and @canFlipLeft and x >= @swipeMin",
+  "replace": "if @flip.direction == null and @canFlipLeft and x > @swipeMin"
+ },
+ {
+  "id": "flipAuto-remaining-duration",
+  "file": "Flipbook.vue",
+  "find": "duration = @flipDuration * (1 - @flip.progress)",
+  "replace": "duration = @flipDuration"
+ },
+ {
+  "id": "fixFirstPage-cover",
+  "file": "Flipbook.vue",
+  "find": "not @pageUrl(0)\n",
+  "replace": "@pageUrl(0)\n"
+ },
+ {
+  "id": "click-zone-cursor",
+  "file": "Flipbook.vue",
+  "find": ":style=\"{ cursor: canFlipLeft ? 'pointer' : 'auto' }\"",
+  "replace": ":style=\"{ cursor: canFlipLeft ? 'auto' : 'pointer' }\""
+ },
+ {
+  "id": "z-index-abs",
+  "file": "Flipbook.vue",
+  "find": "Math.abs(Math.round(z))",
+  "replace": "Math.round(z)"
+ },
+ {
+  "id": "dragToScroll-always",
+  "file": "Flipbook.vue",
+  "find": "dragToScroll: -> not @hasTouchEvents",
+  "replace": "dragToScroll: -> true"
+ },
+ {
+  "id": "zoom-ease",
+  "file": "Flipbook.vue",
+  "find": "ratio = easeInOut(ratio)\n        @zoom = start",
+  "replace": "ratio = ratio\n        @zoom = start"
+ },
+ {
+  "id": "scrollTop-center-small",
+  "file": "Flipbook.vue",
+  "find": "h = @pageHeight * @zoom\n      if h < @viewHeight\n        @yMargin * @zoom - (@viewHeight - h) / 2\n      else\n        @yMargin * @zoom\n",
+  "replace": "h = @pageHeight * @zoom\n      if h < @viewHeight\n        @yMargin * @zoom - (@viewHeight - h) / 3\n      else\n        @yMargin * @zoom\n"
+ },
+ {
+  "id": "bounding-right-1p",
+  "file": "Flipbook.vue",
+  "find": "@viewWidth - @xMargin\n      else\n        x =\n          if @pageUrl(@rightPage)",
+  "replace": "@viewWidth - @xMargin - 5\n      else\n        x =\n          if @pageUrl(@rightPage)"
+ }
 ]
