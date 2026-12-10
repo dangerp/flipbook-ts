@@ -170,6 +170,17 @@ test.describe('thresholds and single-page reverts', () => {
     expect(await fb.state()).toMatchObject({ page: 1, canFlipRight: true })
   })
 
+  test('swipeMin boundary, rightward: exactly swipeMin px starts a backward flip', async ({ fb }) => {
+    await fb.open({ pages: pages(8) }, LANDSCAPE)
+    await fb.flip('right')
+    await fb.mouseDrag([200, 300], [203, 300], { steps: 1, release: false })
+    await fb.advance(48)
+    expect(await fb.polygons.count()).toBe(20)
+    await fb.page.mouse.up()
+    await fb.advance(800)
+    expect(await fb.state()).toMatchObject({ page: 3, canFlipLeft: true })
+  })
+
   test('one pixel short of swipeMin is only a click', async ({ fb }) => {
     await fb.open({ pages: pages(8) }, LANDSCAPE)
     await fb.mouseDrag([600, 300], [598, 300], { steps: 1 })

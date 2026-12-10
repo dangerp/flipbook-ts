@@ -107,6 +107,27 @@ test.describe('mid-flip geometry and lighting (drag-driven, exact progress)', ()
   })
 })
 
+test.describe('single-page mode with side margins (viewport wider than the page)', () => {
+  // 600x600 viewport: single-page mode, 400px page, 100px margins either side
+  const SQUARE = { width: 600, height: 600 }
+  const modes: [string, object, number, 'left' | 'right', number][] = [
+    ['1p margins right', {}, 0, 'right', 450],
+    ['1p margins left', {}, 1, 'left', 150],
+    ['1p margins fwdleft left', { forwardDirection: 'left' }, 0, 'left', 150],
+    ['1p margins fwdleft right', { forwardDirection: 'left' }, 1, 'right', 450],
+  ]
+  for (const [label, props, pre, dir, startX] of modes) {
+    for (const p of [0.3, 0.6, 0.9]) {
+      test(`${label} @ ${p}`, async ({ fb }) => {
+        await fb.open({ pages: pages(10), ...props }, SQUARE)
+        for (let i = 0; i < pre; i++) await fb.flip((props as { forwardDirection?: string }).forwardDirection === 'left' ? 'left' : 'right')
+        await dragFlip(fb, dir, p, { startX })
+        await fb.expectSnapshot(`${label} at ${p}`)
+      })
+    }
+  }
+})
+
 test.describe('lighting and polygon parameters', () => {
   const sweeps: [string, object][] = [
     ['ambient 0', { ambient: 0 }],

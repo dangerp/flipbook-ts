@@ -129,7 +129,7 @@
   "id": "scroll-center-small",
   "file": "Flipbook.vue",
   "find": "(@boundingLeft + @centerOffsetSmoothed) * @zoom - (@viewWidth - w) / 2\n      else\n        (@boundingLeft + @centerOffsetSmoothed) * @zoom\n",
-  "replace": "(@boundingLeft + @centerOffsetSmoothed) * @zoom - (@viewWidth - w) / 3\n      else\n        (@boundingLeft + @centerOffsetSmoothed) * @zoom\n"
+  "replace": "(@boundingLeft + @centerOffsetSmoothed) * @zoom - (@viewWidth - w) * 2\n      else\n        (@boundingLeft + @centerOffsetSmoothed) * @zoom\n"
  },
  {
   "id": "center-ease-rate",
@@ -357,12 +357,18 @@
   "id": "scrollTop-center-small",
   "file": "Flipbook.vue",
   "find": "h = @pageHeight * @zoom\n      if h < @viewHeight\n        @yMargin * @zoom - (@viewHeight - h) / 2\n      else\n        @yMargin * @zoom\n",
-  "replace": "h = @pageHeight * @zoom\n      if h < @viewHeight\n        @yMargin * @zoom - (@viewHeight - h) / 3\n      else\n        @yMargin * @zoom\n"
+  "replace": "h = @pageHeight * @zoom\n      if h < @viewHeight\n        @yMargin * @zoom - (@viewHeight - h) * 2\n      else\n        @yMargin * @zoom\n"
  },
  {
   "id": "bounding-right-1p",
   "file": "Flipbook.vue",
   "find": "@viewWidth - @xMargin\n      else\n        x =\n          if @pageUrl(@rightPage)",
   "replace": "@viewWidth - @xMargin - 5\n      else\n        x =\n          if @pageUrl(@rightPage)"
+ },
+ {
+  "id": "swipe-start-boundary-left",
+  "file": "Flipbook.vue",
+  "find": "@canFlipRight and x <= -@swipeMin",
+  "replace": "@canFlipRight and x < -@swipeMin"
  }
 ]
