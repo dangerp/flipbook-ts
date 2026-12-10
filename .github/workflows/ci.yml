@@ -38,7 +38,7 @@ jobs:
             examples/integrations/yarn.lock
       - run: yarn install --immutable
       - run: yarn build
-      # React, Vue and Svelte components, type-checked against the built library.
+      # React, Vue and Svelte components, type-checked against the built library
       - run: yarn install --immutable
         working-directory: examples/integrations
       - run: yarn check
@@ -63,8 +63,28 @@ jobs:
       - name: Install dependencies
         run: yarn install --immutable
         working-directory: test
-      - name: Install Playwright browsers
+      # bin/test keeps the browsers in test/.browsers, so install into (and cache) that folder. The browser
+      # downloads are keyed by the Playwright version; the operating system packages they need are not part of
+      # the cache and are installed on every run.
+      - name: Get the Playwright version
+        id: playwright
+        run: echo "version=$(yarn playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+        working-directory: test
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: test/.browsers
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - name: Download Playwright browsers and install their system dependencies
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: yarn playwright install --with-deps chromium firefox webkit
         working-directory: test
-      - name: Run the characterization suite (Chromium, Firefox, WebKit) against the built library.
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/test/.browsers
+      - name: Install Playwright system dependencies (browsers restored from cache)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: yarn playwright install-deps chromium firefox webkit
+        working-directory: test
+      - name: Browser smoke tests (Chromium, Firefox, WebKit) against the built library
         run: bin/test

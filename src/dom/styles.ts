@@ -5,6 +5,17 @@ export const CSS = `
   width: 100%;
   height: 100%;
 }
+.flipbook .announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.flipbook {
+  position: relative;
+}
 .flipbook .viewport {
   -webkit-overflow-scrolling: touch;
   width: 100%;

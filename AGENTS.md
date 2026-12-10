@@ -8,8 +8,10 @@ Guidance for AI agents working in this repo. User-facing docs (options, events, 
 (the original Vue + CoffeeScript source was removed in the "Replace the Vue/CoffeeScript implementation" commit;
 find it in the parent of that commit). Distributed as a GitHub release tarball, not on npm.
 
-The goal of the port is **identical behavior**. The browser suite in `test/` is the definition of identical:
-its numeric goldens and pixel baselines were recorded from the original Vue component and are frozen.
+It started as a behavior-identical port, verified with a large browser suite recorded from the original Vue
+component. That suite has been cut back to smoke tests: the logic is covered by unit tests next to the code (and by
+mutation testing), and `src/core/geometry.golden.test.ts` still checks the flip polygons against ones recorded from
+the original (`src/core/geometry-golden/`, frozen).
 
 ## Layout
 
@@ -38,7 +40,7 @@ yarn check        # tsc, layering (dependency-cruiser), vitest unit tests, build
 yarn test         # unit tests only
 yarn mutation     # StrykerJS, unit tests only; fails below 85% (currently ~89%)
 yarn demo         # build + serve the hand-test page on http://127.0.0.1:47320/
-bin/test          # build + the browser suite (Chromium, Firefox, WebKit, ~1.5 min). Args go to playwright
+bin/test          # build + browser smoke tests (Chromium, Firefox, WebKit, ~20 s). Args go to playwright
 ```
 
 CI (`.github/workflows/ci.yml`) runs `yarn check` and `bin/test`. Pushing a tag `vX.Y.Z` (matching
@@ -48,9 +50,12 @@ unless asked.
 ## Things to know before editing
 
 - Public API changes also need the examples in `examples/integrations` updated (CI type-checks them).
-- **Parity first.** Do not change behavior casually. Many odd behaviors are intentional copies of the original;
-  tests named `characterization: ...` pin them. Changing one means editing the test in the same commit and saying why.
-  Goldens are re-recorded (`UPDATE_GOLDEN=1`) only for an intended, agreed change.
+- **Parity with the original is not a goal.** Fixes, features and behavior changes are welcome. Quirks inherited from
+  the original may be fixed; if a unit test pins one, change the test in the same commit and say why. Changing the
+  flip geometry means re-recording `src/core/geometry-golden/` (or retiring that test), so do it deliberately.
+- **Testing pyramid.** Put logic tests in unit tests next to the code (fast, mutation-tested). Browser tests
+  (`test/specs`) are for what only a real browser can show: layout, CSS 3D, pointer events, observers, media queries.
+  Keep them few.
 - **Pure core, effects at the edges.** Computed values are functions of a state snapshot (`Model`); writes go
   through `rt.store.set`, effects (DOM, timers, images) through `Env`/renderer. Watchers (legacy `watch:` block)
   live in `behavior/watchers.ts`, declared as data in the original order. Never write state from a derived function

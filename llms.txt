@@ -27,13 +27,15 @@ book.destroy() // always call when the element is removed / the component unmoun
 - `book.state: FlipbookState` (read-only snapshot). `canFlipLeft/Right` are false while a flip animates.
 - `book.setOptions(partial)`: change options later; `undefined` restores a default. Never recreate the instance for option changes.
 - `book.on(name, listener): Unsubscribe`. Events: `flip-left-start`, `flip-left-end`, `flip-right-start`, `flip-right-end` (arg: page number), `zoom-start`, `zoom-end` (arg: magnification), `change` (arg: `FlipbookState`; not fired for the initial state).
-- `flipLeft()`, `flipRight()`, `zoomIn(at?: {pageX, pageY})`, `zoomOut(at?)`, `resize()` (call when only the container changed size; window resizes are handled), `destroy()` (idempotent cleanup of DOM, listeners and animations; the instance is unusable afterwards).
+- `flipLeft()`, `flipRight()`, `zoomIn(at?: {pageX, pageY})`, `zoomOut(at?)` (`at` may be a mouse event; default keeps the centre fixed), `resize()` (re-measure on demand; window resizes and container size changes are noticed automatically), `destroy()` (idempotent cleanup of DOM, listeners and animations; the instance is unusable afterwards).
 - Exported types: `Flipbook`, `FlipbookOptions`, `FlipbookState`, `FlipbookEvents`, `Direction`, `ZoomAt`, `Unsubscribe`. Every option is documented with its default in `dist/index.d.ts`.
 
-Options (all optional except `pages`): `pages`, `pagesHiRes` (indexed exactly like `pages`: keep the placeholder `null`/`''` for a leading `null` cover, or hi-res images land one page off), `flipDuration`=1000, `zoomDuration`=500, `zooms`=[1,2,4] (`null` = no zoom, never `[]`), `perspective`=2400, `nPolygons`=10, `ambient`=0.4, `gloss`=0.6, `swipeMin`=3, `singlePage`=false, `forwardDirection`='right' ('left' for RTL), `centering`=true, `startPage`=null, `loadingImage`, `clickToZoom`=true, `dragToFlip`=true, `wheel`='scroll' ('zoom' makes the wheel zoom).
+Options (all optional except `pages`): `pages`, `pagesHiRes` (indexed exactly like `pages`: keep the placeholder `null`/`''` for a leading `null` cover, or hi-res images land one page off), `flipDuration`=1000, `zoomDuration`=500, `zooms`=[1,2,4] (`null` = no zoom, never `[]`), `perspective`=2400, `nPolygons`=10, `ambient`=0.4, `gloss`=0.6, `swipeMin`=3, `singlePage`=false, `forwardDirection`='right' ('left' for RTL), `centering`=true, `startPage`=null, `loadingImage`, `clickToZoom`=true, `dragToFlip`=true, `wheel`='scroll' ('zoom' makes the wheel zoom), `motion`='auto' ('auto' follows prefers-reduced-motion by skipping animations, 'full', 'reduced'), `label`='Book' (aria-label of the region; page changes are announced via a live region), `keyboard`=false (true: focusable, arrows flip, +/- zoom).
 
 ## Gotchas
 
+- A container with no size logs a `[flipbook] the container is 0x…` warning: give it a width and height.
+- `startPage` equal to the current page is a no-op (safe to drive from a URL).
 - Two pages are shown when the container is wider than tall (and `singlePage` is false), otherwise one.
 - The library injects its own scoped stylesheet; styleable classes: `.viewport`, `.bounding-box` (put `box-shadow` here), `.page`, `.polygon`, `.lighting`, `.click-to-flip`.
 - Do not mutate the arrays you passed in; pass new arrays to `setOptions` instead.

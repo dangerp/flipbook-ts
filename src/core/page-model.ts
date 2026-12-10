@@ -22,6 +22,19 @@ export function pageNumber(m: M<'pages' | 'currentPage'>): number {
   return m.pages[0] !== null ? m.currentPage + 1 : Math.max(1, m.currentPage)
 }
 
+/** What a screen reader is told after a flip: "Page 4 of 24" or "Pages 4 and 5 of 24". */
+export function pagesLabel(m: M<'pages' | 'currentPage' | 'displayedPages'>): string {
+  const offset = m.pages[0] === null ? 0 : 1
+  const total = numPages(m)
+  const shown: number[] = []
+  for (let i = m.currentPage; i < m.currentPage + m.displayedPages; i++) {
+    const number = i + offset
+    if (m.pages[i] && number >= 1 && number <= total) shown.push(number)
+  }
+  if (shown.length === 0) return `Page ${pageNumber(m)} of ${total}`
+  return shown.length === 1 ? `Page ${shown[0]} of ${total}` : `Pages ${shown[0]} and ${shown[1]} of ${total}`
+}
+
 export function zoomsList(m: M<'zooms'>): number[] {
   return m.zooms || [1]
 }

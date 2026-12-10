@@ -23,6 +23,9 @@ const defaults: { [K in keyof ResolvedOptions]: () => ResolvedOptions[K] } = {
   clickToZoom: () => true,
   dragToFlip: () => true,
   wheel: () => 'scroll',
+  motion: () => 'auto',
+  label: () => 'Book',
+  keyboard: () => false,
 }
 
 export const OPTION_NAMES = Object.keys(defaults) as (keyof ResolvedOptions)[]
@@ -57,6 +60,8 @@ const kinds: Partial<Record<keyof ResolvedOptions, Kind>> = {
   clickToZoom: 'boolean',
   dragToFlip: 'boolean',
   wheel: 'string',
+  label: 'string',
+  keyboard: 'boolean',
 }
 
 function kindOf(v: unknown): string {
@@ -79,6 +84,10 @@ export function validateOptions(input: Partial<FlipbookOptions>, { required = tr
   const fd = given.forwardDirection
   if (fd !== undefined && fd !== 'left' && fd !== 'right') {
     problems.push(`option "forwardDirection" should be "left" or "right", got ${JSON.stringify(fd)}`)
+  }
+  const motion = given.motion
+  if (motion !== undefined && motion !== 'auto' && motion !== 'full' && motion !== 'reduced') {
+    problems.push(`option "motion" should be "auto", "full" or "reduced", got ${JSON.stringify(motion)}`)
   }
   const zooms = given.zooms
   if (zooms !== undefined && zooms !== null && !Array.isArray(zooms)) {

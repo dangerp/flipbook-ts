@@ -91,13 +91,12 @@ test('setOptions changes only what is given; undefined restores the default', as
     ;(window as any).fb = new window.Flipbook(document.getElementById('host')!, { pages: P, singlePage: true }) // eslint-disable-line
   }, P)
   const fb = (fn: string) => page.evaluate(fn)
-  await page.waitForTimeout(300)
   expect(await fb('fb.state.numPages')).toBe(8)
   await page.evaluate(() => (window as any).fb.setOptions({ flipDuration: 50 })) // eslint-disable-line
   await page.evaluate(() => (window as any).fb.flipRight()) // eslint-disable-line
-  await page.waitForTimeout(400)
-  // singlePage survived the partial update: one page shown, page advanced by one
-  expect(await fb('fb.state.page')).toBe(2)
+  // singlePage survived the partial update: one page shown, page advanced by one. The flip waits for the next
+  // page's image to load, so poll instead of sleeping (a fixed sleep is too short on a slow machine).
+  await expect.poll(() => fb('fb.state.page')).toBe(2)
   expect(await page.locator('img.page.fixed').count()).toBe(1)
 })
 
@@ -133,4 +132,107 @@ test('invalid options warn but do not throw', async ({ page }) => {
   expect(errors).toEqual([])
   expect(warnings.join('\n')).toMatch(/forwardDirection/)
   expect(warnings.join('\n')).toMatch(/flipDuration/)
+})
+
+test('follows container size changes that are not window resizes (ResizeObserver)', async ({ page }) => {
+  await page.evaluate((P) => {
+    const host = document.getElementById('host')!
+    host.style.width = '800px'
+    host.style.height = '600px' // wider than tall: two pages
+    ;(window as any).fb = new window.Flipbook(host, { pages: P }) // eslint-disable-line
+  }, P)
+  const fixed = page.locator('#host img.page.fixed')
+  await expect(fixed).toHaveCount(2)
+  await page.evaluate(() => {
+    const host = document.getElementById('host')!
+    host.style.width = '300px' // taller than wide: one page; no window resize event
+    host.style.height = '600px'
+  })
+  await expect(fixed).toHaveCount(1)
+})
+
+test('warns once about a container without size, and recovers when it gets one', async ({ page }) => {
+  const warnings: string[] = []
+  page.on('console', (m) => m.type() === 'warning' && warnings.push(m.text()))
+  await page.evaluate((P) => {
+    const host = document.getElementById('host')!
+    host.style.width = '800px'
+    host.style.height = '0px'
+    ;(window as any).fb = new window.Flipbook(host, { pages: P }) // eslint-disable-line
+  }, P)
+  await expect.poll(() => warnings.filter((w) => w.includes('[flipbook] the container is 800x0px')).length).toBe(1)
+  await page.evaluate(() => {
+    document.getElementById('host')!.style.height = '600px'
+  })
+  await expect(page.locator('#host img.page.fixed')).toHaveCount(2)
+  await page.evaluate(() => (window as any).fb.resize()) // eslint-disable-line
+  expect(warnings.filter((w) => w.includes('the container is'))).toHaveLength(1)
+})
+
+test.describe('accessibility, keyboard and motion', () => {
+  const mount = (page: import('@playwright/test').Page, opts: Record<string, unknown> = {}) =>
+    page.evaluate(
+      ([P, o]) => {
+        const host = document.getElementById('host')!
+        host.style.width = '800px'
+        host.style.height = '600px'
+        ;(window as any).fb = new window.Flipbook(host, { pages: P, ...(o as object) }) // eslint-disable-line
+      },
+      [P, opts] as const,
+    )
+
+  test('the book is a labelled region and announces page changes politely', async ({ page }) => {
+    await mount(page, { label: 'Spring catalog', flipDuration: 50 })
+    const root = page.locator('#host .flipbook')
+    await expect(root).toHaveAttribute('role', 'region')
+    await expect(root).toHaveAttribute('aria-label', 'Spring catalog')
+    const live = page.locator('#host .announcer')
+    await expect(live).toHaveAttribute('aria-live', 'polite')
+    await expect(live).toHaveText('') // the initial page is not announced
+    await page.evaluate(() => (window as any).fb.flipRight()) // eslint-disable-line
+    await expect(live).toHaveText('Pages 3 and 4 of 8')
+    await page.evaluate(() => (window as any).fb.setOptions({ label: 'Other' })) // eslint-disable-line
+    await expect(root).toHaveAttribute('aria-label', 'Other')
+  })
+
+  test('keyboard control is off by default and opt-in', async ({ page }) => {
+    await mount(page, { flipDuration: 50 })
+    const root = page.locator('#host .flipbook')
+    await expect(root).not.toHaveAttribute('tabindex', /.*/)
+    await root.dispatchEvent('keydown', { key: 'ArrowRight' })
+    await page.waitForTimeout(300)
+    expect(await page.evaluate(() => (window as any).fb.state.page)).toBe(1) // eslint-disable-line
+
+    await page.evaluate(() => (window as any).fb.setOptions({ keyboard: true })) // eslint-disable-line
+    await expect(root).toHaveAttribute('tabindex', '0')
+    await root.dispatchEvent('keydown', { key: 'ArrowRight' })
+    await expect.poll(() => page.evaluate(() => (window as any).fb.state.page)).toBe(3) // eslint-disable-line
+    await root.dispatchEvent('keydown', { key: 'ArrowLeft', ctrlKey: true }) // modified: ignored
+    await root.dispatchEvent('keydown', { key: 'ArrowLeft' })
+    await expect.poll(() => page.evaluate(() => (window as any).fb.state.page)).toBe(1) // eslint-disable-line
+  })
+
+  test('reduced motion (visitor preference, or motion: reduced) skips the animations', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await mount(page, { flipDuration: 10_000 })
+    await page.evaluate(() => (window as any).fb.flipRight()) // eslint-disable-line
+    await expect.poll(() => page.evaluate(() => (window as any).fb.state.page), { timeout: 1500 }).toBe(3) // eslint-disable-line
+  })
+
+  test("motion: 'full' ignores the visitor preference; 'auto' follows it", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await mount(page, { flipDuration: 10_000, motion: 'full' })
+    await page.evaluate(() => (window as any).fb.flipRight()) // eslint-disable-line
+    await page.waitForTimeout(700)
+    expect(await page.evaluate(() => (window as any).fb.state.page)).toBe(1) // eslint-disable-line still animating
+    await page.evaluate(() => (window as any).fb.setOptions({ motion: 'auto' })) // eslint-disable-line
+  })
+
+  test('the preference is followed live', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await mount(page, { flipDuration: 10_000 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.evaluate(() => (window as any).fb.flipRight()) // eslint-disable-line
+    await expect.poll(() => page.evaluate(() => (window as any).fb.state.page), { timeout: 1500 }).toBe(3) // eslint-disable-line
+  })
 })

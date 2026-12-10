@@ -1,17 +1,12 @@
 import { test as base, expect, type Page, type Locator, type TestInfo } from '@playwright/test'
-import { join } from 'node:path'
 import type { HarnessState, RecordedEvent, ZoomAt } from '../driver/contract'
-import { collectSnapshot } from './snapshot'
-import { DEFAULT_TOLERANCE, diff, readGolden, writeGolden, type ToleranceSpec } from './compare'
 
 /** The page that mounts the component and exposes `window.__harness` (see driver/contract.d.ts). */
 const HARNESS_URL = '/impl/harness.html'
 
 export type Props = Record<string, unknown>
-export type Snapshot = ReturnType<typeof collectSnapshot>
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 /** Fixture page URLs. kind: page (400x600), hires (800x1200), wide (600x400). */
 export function pages(n: number, kind: 'page' | 'hires' | 'wide' = 'page', opts: { query?: string } = {}) {
@@ -140,27 +135,8 @@ export class FlipbookHandle {
   now() {
     return this.page.evaluate(() => Date.now())
   }
-  snapshot(): Promise<Snapshot> {
-    return this.page.evaluate(collectSnapshot)
-  }
-  /** Real DOM query helpers */
-  cursor() {
-    return this.boundingBox.evaluate((e) => (e as HTMLElement).style.cursor)
-  }
-  viewportCursor() {
-    return this.viewport.evaluate((e) => (e as HTMLElement).style.cursor)
-  }
-  classes(sel: string) {
-    return this.page.locator(sel).first().evaluate((e) => Array.from(e.classList))
-  }
   fixedSrcs() {
     return this.fixedPages.evaluateAll((els) => els.map((e) => (e.getAttribute('src') || '').replace(/^https?:\/\/[^/]+/, '')))
-  }
-  /** Distinct polygon background URLs, in DOM order. */
-  polygonImages() {
-    return this.polygons.evaluateAll((els) =>
-      els.map((e) => ((e as HTMLElement).style.backgroundImage.match(/url\("?(.*?)"?\)/)?.[1] ?? '').replace(/^https?:\/\/[^/]+/, '')),
-    )
   }
 
   // ---- pointer input -----------------------------------------------------------------
@@ -186,93 +162,6 @@ export class FlipbookHandle {
     await this.tick()
   }
 
-  /**
-   * Synthetic low-level events, for exercising the touch / legacy-mouse code paths that real
-   * desktop input cannot reach. `target` selects where the event is dispatched.
-   */
-  async dispatchTouch(type: 'touchstart' | 'touchmove' | 'touchend' | 'touchcancel', x: number, y: number, target = '.bounding-box'): Promise<boolean> {
-    const prevented = await this.page.evaluate(
-      ([type, x, y, target]) => {
-        const el = document.querySelector(`#host ${target}`)!
-        const touch = new Touch({ identifier: 1, target: el, clientX: x as number, clientY: y as number, pageX: x as number, pageY: y as number, screenX: x as number, screenY: y as number })
-        const ended = type === 'touchend' || type === 'touchcancel'
-        return !el.dispatchEvent(
-          new TouchEvent(type as string, {
-            bubbles: true,
-            cancelable: true,
-            touches: ended ? [] : [touch],
-            targetTouches: ended ? [] : [touch],
-            changedTouches: [touch],
-          }),
-        )
-      },
-      [type, x, y, target] as const,
-    )
-    await this.tick()
-    return prevented
-  }
-  /** Synthetic wheel event on the viewport. Returns true if the component called preventDefault(). */
-  async dispatchWheel(deltaX: number, deltaY: number, x = 400, y = 300): Promise<boolean> {
-    const prevented = await this.page.evaluate(
-      ([dx, dy, x, y]) => {
-        const el = document.querySelector('#host .viewport')!
-        return !el.dispatchEvent(new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaX: dx, deltaY: dy, clientX: x, clientY: y }))
-      },
-      [deltaX, deltaY, x, y] as const,
-    )
-    await this.tick()
-    return prevented
-  }
-  async dispatchMouse(type: 'mousedown' | 'mousemove' | 'mouseup', x: number, y: number, opts: { button?: number; target?: string } = {}) {
-    const { button = 0, target = '.bounding-box' } = opts
-    await this.page.evaluate(
-      ([type, x, y, button, target]) => {
-        const el = document.querySelector(`#host ${target}`)!
-        el.dispatchEvent(new MouseEvent(type as string, { bubbles: true, cancelable: true, clientX: x as number, clientY: y as number, button: button as number, buttons: type === 'mouseup' ? 0 : 1 }))
-      },
-      [type, x, y, button, target] as const,
-    )
-    await this.tick()
-  }
-  async dispatchPointer(type: 'pointerdown' | 'pointermove' | 'pointerup' | 'pointercancel', x: number, y: number, opts: { button?: number; target?: string } = {}) {
-    const { button = 0, target = '.bounding-box' } = opts
-    await this.page.evaluate(
-      ([type, x, y, button, target]) => {
-        const el = document.querySelector(`#host ${target}`)!
-        el.dispatchEvent(new PointerEvent(type as string, { bubbles: true, cancelable: true, clientX: x as number, clientY: y as number, button: button as number, buttons: type === 'pointerup' ? 0 : 1, pointerId: 7, pointerType: 'mouse', isPrimary: true }))
-      },
-      [type, x, y, button, target] as const,
-    )
-    await this.tick()
-  }
-
-  // ---- goldens -----------------------------------------------------------------------
-
-  /**
-   * Compare a value against its committed golden (recorded from the original Vue
-   * implementation in Chromium, and frozen). Set UPDATE_GOLDEN=1 to re-record in Chromium, only when a
-   * behavior change is intended and agreed.
-   */
-  async golden(name: string, value: unknown, tol: ToleranceSpec = DEFAULT_TOLERANCE, fromSpec?: string) {
-    const specFile = fromSpec ?? this.info.file.split('/').pop()!.replace(/\.spec\.ts$/, '')
-    const file = join(this.info.config.rootDir, '..', '__golden__', specFile, `${slug(name)}.json`)
-    const data = JSON.parse(JSON.stringify(value))
-    if (process.env.UPDATE_GOLDEN) {
-      if (fromSpec || this.info.project.name !== 'chromium') {
-        // other configs just verify against what the reference config records
-      } else {
-        writeGolden(file, data)
-        return
-      }
-    }
-    const expected = readGolden(file)
-    expect(expected, `missing golden ${file}; record with UPDATE_GOLDEN=1 ./bin/test`).not.toBeUndefined()
-    expect(diff(data, expected, tol), `golden mismatch: ${name}`).toEqual([])
-  }
-  /** snapshot() + golden() in one go. */
-  async expectSnapshot(name: string, tol?: ToleranceSpec, fromSpec?: string) {
-    await this.golden(name, await this.snapshot(), tol, fromSpec)
-  }
 }
 
 export const test = base.extend<{ fb: FlipbookHandle }>({

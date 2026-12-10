@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { model } from '../test-support/model'
 import {
   canFlipLeft, canFlipRight, canGoBack, canGoForward, canZoomIn, canZoomOut, leftPage, numPages,
-  pageNumber, pageUrl, pageUrlLoading, rightPage, showLeftPage, showRightPage,
+  pageNumber, pagesLabel, pageUrl, pageUrlLoading, rightPage, showLeftPage, showRightPage,
 } from './page-model'
 
 describe('numPages / pageNumber', () => {
@@ -91,5 +91,21 @@ describe('which pages are shown where', () => {
     expect(showRightPage(model())).toBe(true)
     expect(showRightPage(model({ displayedPages: 1 }))).toBe(false)
     expect(showLeftPage(model({ pages: [null, 'a'] }))).toBe(false)
+  })
+})
+
+describe('pagesLabel', () => {
+  it('names the pages a screen reader should hear about', () => {
+    expect(pagesLabel(model({ currentPage: 2 }))).toBe('Pages 3 and 4 of 6')
+    expect(pagesLabel(model({ currentPage: 0, displayedPages: 1 }))).toBe('Page 1 of 6')
+  })
+  it('counts the lone cover once and skips the null slot', () => {
+    const m = model({ pages: [null, 'a', 'b', 'c', 'd'], currentPage: 0 })
+    expect(pagesLabel(m)).toBe('Page 1 of 4')
+    expect(pagesLabel({ ...m, currentPage: 1 })).toBe('Pages 1 and 2 of 4')
+    expect(pagesLabel({ ...m, currentPage: 3 })).toBe('Pages 3 and 4 of 4')
+  })
+  it('names only the last page when the right side is empty', () => {
+    expect(pagesLabel(model({ pages: ['a', 'b', 'c'], currentPage: 2 }))).toBe('Page 3 of 3')
   })
 })
