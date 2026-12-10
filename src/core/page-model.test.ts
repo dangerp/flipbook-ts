@@ -30,6 +30,13 @@ describe('pageUrl', () => {
     expect(pageUrl({ ...m, zoom: 2, zooming: true }, 0, true)).toBe('p1')
     expect(pageUrl({ ...m, zoom: 2 }, 1, true)).toBe('p2')
   })
+  it('indexes pagesHiRes like pages, including a leading null cover slot; empty slots fall back', () => {
+    const m = { ...model({ pages: [null, 'p1', 'p2', 'p3'], pagesHiRes: [null, 'h1', '', 'h3'] }), zoom: 2 }
+    expect(pageUrl(m, 0, true)).toBeNull()
+    expect(pageUrl(m, 1, true)).toBe('h1')
+    expect(pageUrl(m, 2, true)).toBe('p2')
+    expect(pageUrl(m, 3, true)).toBe('h3')
+  })
   it('pageUrlLoading asks the loader, except for settled hi-res', () => {
     const loader = { load: (u: string) => 'L:' + u, prefetch: () => undefined }
     const m = model({ pagesHiRes: ['h1'] })

@@ -11,7 +11,7 @@ Read `llms.txt` in the package (`node_modules/@dangerp/flipbook-typescript/llms.
 
 1. **Install** (not on npm; use the release tarball URL, pinned to a version): `yarn add @dangerp/flipbook-typescript@<tarball URL>` (or `npm i` / `pnpm add` with the same URL). Ask the user for the URL if you do not know the repository.
 2. **Prepare a sized container.** The book fills its container, so give it an explicit width and height (e.g. `width: 90vw; height: 90vh`). A zero-height container renders nothing; this is the most common mistake.
-3. **Prepare page images**: same aspect ratio, one URL per page, optional `pagesHiRes` for zoom. A leading `null` shows the first real page alone as a cover.
+3. **Prepare page images**: same aspect ratio, one URL per page, optional `pagesHiRes` for zoom (same indexes as `pages`). A leading `null` shows the first real page alone as a cover.
 4. **Create it on the client only**, after the element exists, and destroy it on teardown.
 5. **Wire UI** (buttons, page counter) through `book.on('change', state => ...)` and the methods; never reach into the library's DOM.
 6. **Verify** in a browser: pages show, a drag flips a page, no `[flipbook]` console warnings. Type-check with `tsc --noEmit`.
@@ -50,6 +50,7 @@ Next/Nuxt/SvelteKit: import is SSR-safe, but construct only inside client-only l
 
 ## Pitfalls
 
+- `pagesHiRes` must line up index-for-index with `pages`. If `pages` starts with `null` (cover), `pagesHiRes` needs a `null` or `''` in slot 0 too; dropping it makes zoomed pages show their neighbour's image. Entries that are `null`, `''` or missing fall back to the normal image.
 - Recreating the instance on every render/prop change: use `setOptions`.
 - Forgetting `destroy()` (leaks a window resize listener and animations).
 - `zooms: []` is invalid; use `null` to disable zoom.

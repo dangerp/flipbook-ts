@@ -50,7 +50,7 @@ Pass them to the constructor, or change them later with `setOptions` (`undefined
 | Option | Default | |
 | --- | --- | --- |
 | `pages` | (required) | Array of image URLs, all with the same aspect ratio. A leading `null` shows the next page alone as the cover. |
-| `pagesHiRes` | `[]` | High-resolution versions of `pages`, used when zoomed. |
+| `pagesHiRes` | `[]` | High-resolution versions of `pages`, used when zoomed. Indexed exactly like `pages`: if `pages` starts with a `null` cover, start `pagesHiRes` with `null` (or `''`) as well, otherwise every hi-res image is one page off. A `null`, empty or missing entry uses the normal image. |
 | `flipDuration` | `1000` | Page flip animation, ms. |
 | `zoomDuration` | `500` | Zoom animation, ms. |
 | `zooms` | `[1, 2, 4]` | Possible magnifications. `null` means no zoom. Do not pass an empty array. |

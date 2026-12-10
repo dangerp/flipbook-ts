@@ -15,8 +15,13 @@ export interface FlipbookOptions {
    * alone as the cover.
    */
   pages: (string | null)[]
-  /** High resolution versions of `pages`, used when zoomed. Default `[]`. */
-  pagesHiRes?: string[]
+  /**
+   * High resolution versions of `pages`, used when zoomed. Default `[]`.
+   * Indexed exactly like `pages`: `pagesHiRes[i]` replaces `pages[i]`, so if `pages` starts with a `null`
+   * cover slot, `pagesHiRes` must start with a placeholder too (`null` or `''`). A missing, `null` or
+   * empty entry falls back to the normal image for that page.
+   */
+  pagesHiRes?: (string | null)[]
   /** Page flip animation, in milliseconds. Default `1000`. */
   flipDuration?: number
   /** Zoom animation, in milliseconds. Default `500`. */

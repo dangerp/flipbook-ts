@@ -15,3 +15,5 @@ book.destroy()
 void state
 // @ts-expect-error unknown event names are rejected
 book.on('flip-up', () => undefined)
+// a leading null cover slot is allowed in pagesHiRes, like in pages
+void new Flipbook(el, { pages: [null, 'a.jpg', 'b.jpg'], pagesHiRes: [null, 'a-hi.jpg', ''] })
