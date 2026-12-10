@@ -61,23 +61,40 @@ test.describe('preloading', () => {
 })
 
 test.describe('loading placeholder', () => {
+  /** Hold the requests for pages 5 and 6 until release() is called (deterministic, no timing). */
+  async function holdPages56(page: import('@playwright/test').Page) {
+    const held: import('@playwright/test').Route[] = []
+    await page.route(/page-0[56]\.svg/, (route) => {
+      held.push(route)
+    })
+    return {
+      count: () => held.length,
+      release: async () => {
+        for (const r of held.splice(0)) await r.continue()
+      },
+    }
+  }
+
   test('flipping toward a page that is still loading shows the loading image in the polygons', async ({ fb }) => {
-    // idx 4,5 (pages 5,6) are slow; they are requested when the first flip ends
-    await fb.open({ pages: slow(12, [4, 5]) }, LANDSCAPE)
+    const gate = await holdPages56(fb.page)
+    await fb.open({ pages: pages(12) }, LANDSCAPE)
     await fb.invoke('flipRight')
-    await fb.advance(1100, { settle: false }) // do not wait for the slow pages requested by this flip
+    await fb.advance(1100, { settle: false }) // pages 5,6 are requested (and held) when this flip ends
     await fb.invoke('flipRight')
     await fb.advance(500, { settle: false })
+    expect(gate.count()).toBeGreaterThan(0)
     const imgs = await fb.polygonImages()
     expect(imgs.some((u) => u.startsWith(SPINNER))).toBe(true)
+    await gate.release()
     await fb.settle(8000)
     await fb.advance(700)
     expect(await fb.state()).toMatchObject({ page: 5 })
-    expect(await fb.fixedSrcs()).toEqual(['/fixtures/pages/page-05.svg?delay=1200', '/fixtures/pages/page-06.svg?delay=1200'])
+    expect(await fb.fixedSrcs()).toEqual(['/fixtures/pages/page-05.svg', '/fixtures/pages/page-06.svg'])
   })
 
   test('loadingImage prop replaces the default spinner', async ({ fb }) => {
-    await fb.open({ pages: slow(12, [4, 5]), loadingImage: '/fixtures/pages/loading.svg' }, LANDSCAPE)
+    const gate = await holdPages56(fb.page)
+    await fb.open({ pages: pages(12), loadingImage: '/fixtures/pages/loading.svg' }, LANDSCAPE)
     await fb.invoke('flipRight')
     await fb.advance(1100, { settle: false })
     await fb.invoke('flipRight')
@@ -85,6 +102,7 @@ test.describe('loading placeholder', () => {
     const imgs = await fb.polygonImages()
     expect(imgs.some((u) => u === '/fixtures/pages/loading.svg')).toBe(true)
     expect(imgs.some((u) => u.startsWith(SPINNER))).toBe(false)
+    await gate.release()
     await fb.settle(8000)
   })
 

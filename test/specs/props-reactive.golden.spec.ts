@@ -6,7 +6,7 @@ import { test, pages } from '../helpers/fixtures'
 import { LANDSCAPE, dragFlip } from '../helpers/scenarios'
 
 const FROM = 'rendering.golden'
-const sweeps: [string, object][] = [
+const sweeps: [string, Record<string, unknown>][] = [
   ['ambient 0', { ambient: 0 }],
   ['ambient 1 (no shading)', { ambient: 1 }],
   ['gloss 0 (no specular)', { gloss: 0 }],
