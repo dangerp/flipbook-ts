@@ -36,11 +36,20 @@ container-size slider, and an event/`change` log. `window.fb` is the instance fo
 
 ## Commands
 
-`pnpm check` (typecheck + layering + unit tests), `pnpm build`, and from the repo root `IMPL=port bin/test`
-for the integration suite (it builds the port first). See `tmp/docs/port-strategy.md` (local, git-ignored).
+| Command | What |
+| --- | --- |
+| `pnpm check` | typecheck, layering rules, unit tests, build, and a type-check of the built `.d.ts` against a sample consumer |
+| `pnpm mutation` | StrykerJS on `core`, `behavior`, `runtime` with the unit tests only (fails below 85%; currently ~89%) |
+| `pnpm demo` | hand-test page, see above |
+| `IMPL=port bin/test` (repo root) | the integration suite (Chromium, Firefox, WebKit); builds the port first |
 
 ## Status
 
-Phases 1-6 done: the full characterization suite (Chromium, Firefox, WebKit) passes against the port.
-Not done yet: packaging polish and docs (phase 7), removing the Vue oracle, new tests (destroy leaks, two
-instances, SSR import), and the known legacy quirks are all still reproduced on purpose.
+Done: the full characterization suite passes against the port (all three engines); unit tests for every core
+module, the behavior layer (fake clock/frames/viewport) and the runtime contract; golden-backed geometry unit
+tests; port-only lifecycle specs (destroy leaves nothing behind, two instances, partial `setOptions`, `change`,
+option warnings); SSR-safe import; public type tests; mutation testing.
+
+Not done (needs your decision): remove the Vue oracle and the legacy `src/`; pick the package name and publish;
+prune the integration suite now that unit tests exist (do it with `pnpm mutation` plus an integration-suite
+mutation run as the guard); decide which legacy quirks to fix (they are reproduced on purpose today).

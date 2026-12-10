@@ -11,17 +11,32 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "deps": "depcruise src --config .dependency-cruiser.cjs",
-    "check": "tsc --noEmit && depcruise src --config .dependency-cruiser.cjs && vitest run",
-    "demo": "vite build && vite build --mode iife && node examples/demo/serve.mjs"
-  },
-  "dependencies": {
-    "rematrix": "0.7.2"
+    "check": "tsc --noEmit && depcruise src --config .dependency-cruiser.cjs && vitest run && pnpm build && pnpm check:dist",
+    "demo": "vite build && vite build --mode iife && node examples/demo/serve.mjs",
+    "check:dist": "tsc -p tsconfig.consumer.json",
+    "mutation": "stryker run"
   },
   "devDependencies": {
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "@types/node": "^22.0.0",
     "dependency-cruiser": "^18.9.1",
+    "rematrix": "0.7.2",
     "typescript": "~5.9.3",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
-  }
+  },
+  "module": "./dist/flipbook.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/flipbook.js"
+    },
+    "./iife": "./dist/flipbook.iife.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false
 }
