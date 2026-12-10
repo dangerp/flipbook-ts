@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master, 'agent_*']
+    branches: "**"
   pull_request:
 
 jobs:
