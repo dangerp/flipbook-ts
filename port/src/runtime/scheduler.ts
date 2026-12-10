@@ -71,7 +71,8 @@ export class MicrotaskRuntime<S extends object> implements Runtime<S>, Store<S> 
   }
 
   private schedule(): void {
-    if (this.scheduled || this.destroyed) return
+    // writes made during a flush are consumed by that flush's own loops
+    if (this.scheduled || this.destroyed || this.flushing) return
     this.scheduled = true
     queueMicrotask(() => {
       if (!this.scheduled) return // flushSync already ran it
@@ -92,9 +93,8 @@ export class MicrotaskRuntime<S extends object> implements Runtime<S>, Store<S> 
       }
       throw new Error('[flipbook] flush did not settle (watchers/render keep writing state)')
     } finally {
+      // after an exception `dirty` stays set: the next write schedules a fresh flush (no retry loop)
       this.flushing = false
-      // writes made during the flush that were not consumed (e.g. an exception) still need a flush
-      if (this.dirty) this.schedule()
     }
   }
 
