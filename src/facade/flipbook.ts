@@ -19,6 +19,7 @@ import {
 import type { FlipbookEvents, FlipbookOptions, FlipbookState, ZoomAt } from '../core/types'
 import { createImageLoader } from '../dom/image-loader'
 import { createRenderer, type Renderer } from '../dom/renderer'
+import { watchSize } from '../dom/size-watch'
 import { ensureStyles } from '../dom/styles'
 import { MicrotaskRuntime } from '../runtime/scheduler'
 
@@ -46,6 +47,8 @@ export class Flipbook {
   private readonly renderer: Renderer
   private readonly win: Window & typeof globalThis
   private readonly onWindowResize: () => void
+  private readonly stopWatchingSize: () => void
+  private warnedEmpty = false
   private destroyed = false
 
   constructor(container: HTMLElement, options: FlipbookOptions) {
@@ -90,9 +93,16 @@ export class Flipbook {
 
     // legacy order: first render, then `mounted`
     this.renderer.render(rt.store.get())
-    this.onWindowResize = () => onResize(ctx)
+    this.onWindowResize = () => this.measure()
     win.addEventListener('resize', this.onWindowResize, { passive: true })
-    onResize(ctx)
+    // Container size changes that are not window resizes (CSS, layout, sidebars). Only acts when the size differs
+    // from what the model already has, so the initial observation and no-op notifications do nothing.
+    this.stopWatchingSize = watchSize(container, win, () => {
+      const vp = this.renderer.viewport
+      const m = this.rt.store.get()
+      if (vp.clientWidth !== m.viewWidth || vp.clientHeight !== m.viewHeight) this.measure()
+    })
+    this.measure()
     rt.store.set({ zoom: zoomsList(rt.store.get())[0]! })
     goToPage(ctx, rt.store.get().startPage)
   }
@@ -118,6 +128,7 @@ export class Flipbook {
   flipRight(): void {
     flipRight(this.ctx)
   }
+  /** Next magnification in `zooms`. Keeps `at` fixed (a mouse event works), or the centre of the book without it. */
   zoomIn(at?: ZoomAt): void {
     zoomIn(this.ctx, at ?? null)
   }
@@ -125,9 +136,23 @@ export class Flipbook {
     zoomOut(this.ctx, at ?? null)
   }
 
-  /** Re-measure the container (the instance also listens to window resizes). */
+  /** Re-measure the container. Normally not needed: window resizes and container size changes are noticed. */
   resize(): void {
+    this.measure()
+  }
+
+  private measure(): void {
     onResize(this.ctx)
+    const { clientWidth: w, clientHeight: h } = this.renderer.viewport
+    if (w > 0 && h > 0) {
+      this.warnedEmpty = false
+    } else if (!this.warnedEmpty) {
+      this.warnedEmpty = true
+      console.warn(
+        `[flipbook] the container is ${w}x${h}px, so nothing can be shown. Give it a width and a height: ` +
+          'the book fills its container (it is measured again when the container changes size).',
+      )
+    }
   }
 
   /** Remove the DOM and listeners; pending animations stop. The instance is unusable afterwards. */
@@ -135,6 +160,7 @@ export class Flipbook {
     if (this.destroyed) return
     this.destroyed = true
     this.win.removeEventListener('resize', this.onWindowResize)
+    this.stopWatchingSize()
     this.rt.destroy()
     this.emitter.clear()
     this.renderer.destroy()

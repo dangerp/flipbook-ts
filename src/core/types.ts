@@ -2,7 +2,10 @@
 
 export type Direction = 'left' | 'right'
 
-/** Point to keep fixed while zooming (same shape as the legacy `zoomAt` argument: a mouse/touch event works). */
+/**
+ * Point (in page coordinates) to keep fixed while zooming. A `MouseEvent`, `PointerEvent` or `Touch` can be passed
+ * as is. Without it, zooming keeps the centre of the book fixed; clicks and taps zoom toward the pointer.
+ */
 export interface ZoomAt {
   pageX: number
   pageY: number
@@ -44,7 +47,10 @@ export interface FlipbookOptions {
   forwardDirection?: Direction
   /** Center the cover pages. Default `true`. */
   centering?: boolean
-  /** Page number (1 or more) to open; changing it later navigates. Default `null` (the first page). */
+  /**
+   * Page number (1 or more) to open; changing it later navigates. Setting it to the page already shown does
+   * nothing, so it is safe to drive from a URL or router. Default `null` (the first page).
+   */
   startPage?: number | null
   /** URL of an image shown while a page loads. Default: a built-in animated SVG. */
   loadingImage?: string

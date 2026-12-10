@@ -56,5 +56,5 @@ Next/Nuxt/SvelteKit: import is SSR-safe, but construct only inside client-only l
 - Recreating the instance on every render/prop change: use `setOptions`.
 - Forgetting `destroy()` (leaks a window resize listener and animations).
 - `zooms: []` is invalid; use `null` to disable zoom.
-- Container resized by CSS only (not the window): call `book.resize()`.
+- A `[flipbook] the container is 0x…` console warning means the container has no width or height. (Container size changes are followed automatically; `book.resize()` is only for an immediate re-measure.)
 - Right-to-left documents: `forwardDirection: 'left'` (and order `pages` in reading order).

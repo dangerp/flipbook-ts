@@ -32,8 +32,8 @@ book.flipRight(); book.zoomIn(); book.resize(); book.destroy()
 ```
 
 The **container's size is the book's size**; give it a width and height. If it is wider than tall (and `singlePage`
-is false) two pages are shown, otherwise one. The instance listens to window `resize`; call `resize()` when only
-the container changes.
+is false) two pages are shown, otherwise one. The instance follows window resizes and container size changes
+(`ResizeObserver`); `resize()` re-measures on demand. A container with no width or height logs a `[flipbook]` warning.
 
 ## For AI agents
 
@@ -86,7 +86,7 @@ Invalid options log a `[flipbook]` warning and are otherwise used as given.
 
 `book.state` is `{ page, numPages, canFlipLeft, canFlipRight, canZoomIn, canZoomOut }`
 (`canFlip*` is false while a flip is animating). Methods: `flipLeft()`, `flipRight()`, `zoomIn(at?)`,
-`zoomOut(at?)` (`at` is `{ pageX, pageY }` to keep fixed), `setOptions()`, `resize()`, `destroy()`.
+`zoomOut(at?)` (`at` is `{ pageX, pageY }`, or a mouse event, to keep fixed; without it the centre stays fixed), `setOptions()`, `resize()`, `destroy()`.
 
 ## CSS
 

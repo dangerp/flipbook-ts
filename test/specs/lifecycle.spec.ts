@@ -134,3 +134,38 @@ test('invalid options warn but do not throw', async ({ page }) => {
   expect(warnings.join('\n')).toMatch(/forwardDirection/)
   expect(warnings.join('\n')).toMatch(/flipDuration/)
 })
+
+test('follows container size changes that are not window resizes (ResizeObserver)', async ({ page }) => {
+  await page.evaluate((P) => {
+    const host = document.getElementById('host')!
+    host.style.width = '800px'
+    host.style.height = '600px' // wider than tall: two pages
+    ;(window as any).fb = new window.Flipbook(host, { pages: P }) // eslint-disable-line
+  }, P)
+  const fixed = page.locator('#host img.page.fixed')
+  await expect(fixed).toHaveCount(2)
+  await page.evaluate(() => {
+    const host = document.getElementById('host')!
+    host.style.width = '300px' // taller than wide: one page; no window resize event
+    host.style.height = '600px'
+  })
+  await expect(fixed).toHaveCount(1)
+})
+
+test('warns once about a container without size, and recovers when it gets one', async ({ page }) => {
+  const warnings: string[] = []
+  page.on('console', (m) => m.type() === 'warning' && warnings.push(m.text()))
+  await page.evaluate((P) => {
+    const host = document.getElementById('host')!
+    host.style.width = '800px'
+    host.style.height = '0px'
+    ;(window as any).fb = new window.Flipbook(host, { pages: P }) // eslint-disable-line
+  }, P)
+  await expect.poll(() => warnings.filter((w) => w.includes('[flipbook] the container is 800x0px')).length).toBe(1)
+  await page.evaluate(() => {
+    document.getElementById('host')!.style.height = '600px'
+  })
+  await expect(page.locator('#host img.page.fixed')).toHaveCount(2)
+  await page.evaluate(() => (window as any).fb.resize()) // eslint-disable-line
+  expect(warnings.filter((w) => w.includes('the container is'))).toHaveLength(1)
+})
