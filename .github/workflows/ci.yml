@@ -2,37 +2,46 @@ name: CI
 
 on:
   push:
-    branches: "**"
+    branches: ["**"]
   pull_request:
 
 jobs:
   unit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: corepack enable
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: yarn
-      - run: yarn install --immutable
-      - run: yarn check
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with: { node-version-file: ".nvmrc", cache: yarn }
+      - name: Install dependencies
+        run: yarn install --immutable
+      - name: Run yarn check
+        run: yarn check
 
   browser:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: corepack enable
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: ".nvmrc"
           cache: yarn
           cache-dependency-path: |
             yarn.lock
             test/yarn.lock
-      - run: yarn install --immutable
+
+      - name: Install dependencies
+        run: yarn install --immutable
         working-directory: test
-      - run: yarn playwright install --with-deps chromium firefox webkit
+      - name: Install Playwright browsers
+        run: yarn playwright install --with-deps chromium firefox webkit
         working-directory: test
-      # The characterization suite (Chromium, Firefox, WebKit) against the built library.
-      - run: bin/test
+      - name: Run the characterization suite (Chromium, Firefox, WebKit) against the built library.
+        run: bin/test
