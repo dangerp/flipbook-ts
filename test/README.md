@@ -70,6 +70,15 @@ port's component, mounted in `#host`, with the same DOM structure and class name
 then `IMPL=port bin/test`. The server already serves `/impl/port/` from `driver/port/` and
 `/port-dist/` from `../port/dist/`.
 
+### Testing any other build (a candidate, a pull request, a different Vue version)
+
+```sh
+IMPL=custom HARNESS_URL=/extra/harness.html FLIPBOOK_EXTRA_ROOT=<dir with the build + harness page> bin/test --project=chromium
+```
+
+`FLIPBOOK_EXTRA_ROOT` is served at `/extra/`; the harness page must implement `window.__harness`
+(copy `driver/legacy-vue/vue3.html` and change the script tags).
+
 ## Layout
 
 ```

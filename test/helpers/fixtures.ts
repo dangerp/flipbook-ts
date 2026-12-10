@@ -4,12 +4,14 @@ import type { HarnessState, RecordedEvent, ZoomAt } from '../driver/contract'
 import { collectSnapshot } from './snapshot'
 import { DEFAULT_TOLERANCE, diff, readGolden, writeGolden, type ToleranceSpec } from './compare'
 
-export type Impl = 'legacy-vue3' | 'legacy-vue2' | 'port'
+export type Impl = 'legacy-vue3' | 'legacy-vue2' | 'port' | 'custom'
 
 const HARNESS_URL: Record<Impl, string> = {
   'legacy-vue3': '/impl/legacy-vue/vue3.html',
   'legacy-vue2': '/impl/legacy-vue/vue2.html',
   port: '/impl/port/index.html',
+  // IMPL=custom HARNESS_URL=/extra/my-harness.html FLIPBOOK_EXTRA_ROOT=<dir> bin/test
+  custom: process.env.HARNESS_URL || '/extra/index.html',
 }
 
 export type Props = Record<string, unknown>

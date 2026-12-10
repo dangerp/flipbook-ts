@@ -29,6 +29,8 @@ const roots = [
   // FLIPBOOK_DIST lets the mutation runner point at a build of a *scratch copy* of the sources
   ['/dist/', process.env.FLIPBOOK_DIST || join(repoRoot, 'dist')],
   ['/fixtures/', join(testRoot, 'fixtures')],
+  // FLIPBOOK_EXTRA_ROOT: any extra directory (e.g. a candidate build + its own harness page), served at /extra/
+  ...(process.env.FLIPBOOK_EXTRA_ROOT ? [['/extra/', process.env.FLIPBOOK_EXTRA_ROOT]] : []),
   ['/port-dist/', join(testRoot, '..', 'port', 'dist')],
 ]
 const vendor = {

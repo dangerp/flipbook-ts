@@ -36,7 +36,7 @@ export default defineConfig({
     command: 'node server/server.mjs',
     port: PORT,
     reuseExistingServer: false,
-    env: { FLIPBOOK_TEST_PORT: String(PORT), ...(process.env.FLIPBOOK_DIST ? { FLIPBOOK_DIST: process.env.FLIPBOOK_DIST } : {}) },
+    env: { FLIPBOOK_TEST_PORT: String(PORT), ...(process.env.FLIPBOOK_DIST ? { FLIPBOOK_DIST: process.env.FLIPBOOK_DIST } : {}), ...(process.env.FLIPBOOK_EXTRA_ROOT ? { FLIPBOOK_EXTRA_ROOT: process.env.FLIPBOOK_EXTRA_ROOT } : {}) },
   },
   projects,
 })
