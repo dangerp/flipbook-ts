@@ -45,6 +45,7 @@ Options (all optional except `pages`): `pages`, `pagesHiRes` (indexed exactly li
 
 ## Docs
 
+- [Changelog](https://github.com/dangerp/flipbook-ts/releases/latest/download/CHANGELOG.md) (also `CHANGELOG.md` in this package): what changed in each version, with upgrade notes first. Read it before upgrading.
 - [Integration examples](https://github.com/dangerp/flipbook-ts/tree/main/examples/integrations): plain HTML, React, Vue 3, Svelte 5 components (type-checked in CI)
 - [README](README.md): install, options table, events, CSS
 - [Integration skill](skills/flipbook-integration/SKILL.md): step-by-step recipe for agents, with React/Vue/Svelte patterns

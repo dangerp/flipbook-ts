@@ -70,6 +70,30 @@ unless asked.
 - Build targets ES2020 (no IE 11); the Trident user-agent code paths from the original are kept and tested.
 - No unit-test-only escape hatches in shipped code; unit tests live next to the code as `*.test.ts`.
 
+## Changelog
+
+`CHANGELOG.md` is read by the people and agents who upgrade the library, so it is written for them. **Only add or edit
+a changelog entry when the user asks for one; never as a side effect of other work.** When asked to prepare a release's
+section:
+
+1. Find the version: the `version` in `package.json` (ask if it still equals the last released section), and today's
+   date from `date +%F`. Heading: `## [X.Y.Z] - YYYY-MM-DD`, placed directly above the newest existing section.
+   `yarn check` and the release workflow fail if the section for the `package.json` version is missing or empty.
+2. Collect what changed with `git log --oneline vPREVIOUS..HEAD` and `git diff vPREVIOUS..HEAD -- src`, where
+   `vPREVIOUS` is the tag of the section below. Read the diff, not just the commit titles.
+3. Write only what a consumer needs, in these `###` groups in this order, omitting empty ones:
+   - **Upgrade notes**: anything that can change what an existing integration does or sees (changed defaults,
+     renamed or removed options and events, new DOM elements, attributes or CSS, a moved repository or URL, a raised
+     minimum). Write each as an instruction ("If you ..., now ...") and give the exact option, class or URL. This
+     group comes first. While the version is 0.x, upgrade notes about changed behavior mean the release is
+     arguably a minor bump (see the policy at the top of `CHANGELOG.md`): say so to the user and let them decide.
+   - **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, **Security**: Keep a Changelog meanings.
+   - **Internal (no effect on consumers)**: tooling, tests, CI, refactors, in at most three short bullets.
+4. Style: one bullet per change, present tense, no commit hashes or PR numbers, names of options, methods, events and
+   classes in backticks exactly as in the API, plain language. Prefer a short sentence to a paragraph.
+5. Keep `README.md`, `llms.txt` and the skill in sync with anything listed (their own rule), run `yarn format`, then
+   `yarn check` (it verifies the section exists). Do not bump the version, tag or push unless asked.
+
 ## Conventions
 
 - 2-space indent, no semicolons, single quotes, strict TypeScript. Small focused modules (soft cap ~200 lines).

@@ -65,6 +65,7 @@
     "dist",
     "README.md",
     "llms.txt",
+    "CHANGELOG.md",
     "skills",
     "!test/**",
     "!examples/**"

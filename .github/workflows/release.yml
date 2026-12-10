@@ -1,7 +1,7 @@
 name: release
 
 # Push a tag like `v0.1.0` (must match package.json "version") to build the package tarball and attach it to
-# a GitHub release, together with llms.txt (stable URL: .../releases/latest/download/llms.txt). Consumers install that tarball URL; nothing is published to npm.
+# a GitHub release (description = the CHANGELOG.md section of that version), together with llms.txt and CHANGELOG.md (stable URL: .../releases/latest/download/llms.txt). Consumers install that tarball URL; nothing is published to npm.
 on:
   push:
     tags: ["v*"]
@@ -25,9 +25,11 @@ jobs:
           v="$(node -p "require('./package.json').version")"
           test "v$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != package version $v"; exit 1; }
       - run: yarn check
+      - name: Release notes from CHANGELOG.md
+        run: node scripts/changelog-section.mjs "${GITHUB_REF_NAME#v}" > "$RUNNER_TEMP/release-notes.md"
       - name: Pack
         run: mkdir -p "$RUNNER_TEMP/pack" && yarn pack --out "$RUNNER_TEMP/pack/dangerp-flipbook-typescript-$(node -p "require('./package.json').version").tgz"
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/pack/*.tgz llms.txt --title "$GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/pack/*.tgz llms.txt CHANGELOG.md --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/release-notes.md"
