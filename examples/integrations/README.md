@@ -9,12 +9,12 @@ Copy-paste starting points for using `@dangerp/flipbook-typescript` in common se
 
 The book fills its container, so **the container needs a width and height**.
 
-| Folder | Setup |
-| --- | --- |
-| `vanilla/` | Plain HTML with a `<script>` tag (the `Flipbook` global from `dist/flipbook.iife.js`) |
-| `react/` | React 19 function component (`FlipbookView`) and a `Reader` with buttons; safe under strict mode |
-| `vue/` | Vue 3 single-file component (`Flipbook.vue`, `<script setup lang="ts">`) and a `Reader.vue` |
-| `svelte/` | Svelte 5 component (`Flipbook.svelte`, runes) and a `Reader.svelte`; safe with SvelteKit |
+| Folder     | Setup                                                                                            |
+| ---------- | ------------------------------------------------------------------------------------------------ |
+| `vanilla/` | Plain HTML with a `<script>` tag (the `Flipbook` global from `dist/flipbook.iife.js`)            |
+| `react/`   | React 19 function component (`FlipbookView`) and a `Reader` with buttons; safe under strict mode |
+| `vue/`     | Vue 3 single-file component (`Flipbook.vue`, `<script setup lang="ts">`) and a `Reader.vue`      |
+| `svelte/`  | Svelte 5 component (`Flipbook.svelte`, runes) and a `Reader.svelte`; safe with SvelteKit         |
 
 Next.js, Nuxt and SvelteKit: use the React, Vue or Svelte component as is. Importing the library is safe on the server,
 and the components only construct the book inside `useEffect` / `onMounted` / `onMount`. In Next.js add `'use client'` at the

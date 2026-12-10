@@ -1,19 +1,19 @@
-import { defineConfig, devices } from '@playwright/test'
+import { defineConfig, devices } from "@playwright/test";
 
-const PORT = Number(process.env.FLIPBOOK_TEST_PORT || 47311)
+const PORT = Number(process.env.FLIPBOOK_TEST_PORT || 47311);
 
 const projects = [
-  { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-  { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-  { name: 'webkit', use: { ...devices['Desktop Safari'] } },
-]
+  { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+  { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+  { name: "webkit", use: { ...devices["Desktop Safari"] } },
+];
 
 export default defineConfig({
-  testDir: './specs',
+  testDir: "./specs",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 0,
-  reporter: [['list']],
+  reporter: [["list"]],
   timeout: 30_000,
   expect: { timeout: 5_000 },
   use: {
@@ -23,10 +23,10 @@ export default defineConfig({
     launchOptions: {},
   },
   webServer: {
-    command: 'node server/server.mjs',
+    command: "node server/server.mjs",
     port: PORT,
     reuseExistingServer: false,
     env: { FLIPBOOK_TEST_PORT: String(PORT) },
   },
   projects,
-})
+});

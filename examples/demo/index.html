@@ -1,210 +1,448 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>flipbook - hand test</title>
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; color: #222; background: #f4f4f4; display: flex; min-height: 100vh; }
-  aside { width: 300px; padding: 16px; background: #fff; border-right: 1px solid #ddd; overflow-y: auto; }
-  main { flex: 1; padding: 16px; display: flex; flex-direction: column; min-width: 0; }
-  h1 { font-size: 16px; margin: 0 0 12px; }
-  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #777; margin: 18px 0 6px; }
-  label { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
-  label span.name { flex: 1; }
-  input[type=number], select { width: 90px; }
-  input[type=range] { flex: 1; }
-  button { margin: 2px 2px 2px 0; padding: 4px 10px; }
-  #stage { flex: 1; min-height: 200px; display: flex; align-items: center; justify-content: center; }
-  /* The container's size is the book's size. */
-  #book { width: 900px; height: 600px; max-width: 100%; max-height: 100%; background: #fff; outline: 1px dashed #bbb; }
-  #state { font-family: ui-monospace, monospace; font-size: 12px; background: #fff; border: 1px solid #ddd; padding: 8px; margin-bottom: 8px; white-space: pre; }
-  #log { font-family: ui-monospace, monospace; font-size: 12px; height: 140px; overflow-y: auto; background: #111; color: #9f9; padding: 8px; margin-top: 8px; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; }
-</style>
-</head>
-<body>
-<aside>
-  <h1>flipbook - hand test</h1>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>flipbook - hand test</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+        color: #222;
+        background: #f4f4f4;
+        display: flex;
+        min-height: 100vh;
+      }
+      aside {
+        width: 300px;
+        padding: 16px;
+        background: #fff;
+        border-right: 1px solid #ddd;
+        overflow-y: auto;
+      }
+      main {
+        flex: 1;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0 0 12px;
+      }
+      h2 {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #777;
+        margin: 18px 0 6px;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 4px 0;
+      }
+      label span.name {
+        flex: 1;
+      }
+      input[type="number"],
+      select {
+        width: 90px;
+      }
+      input[type="range"] {
+        flex: 1;
+      }
+      button {
+        margin: 2px 2px 2px 0;
+        padding: 4px 10px;
+      }
+      #stage {
+        flex: 1;
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* The container's size is the book's size. */
+      #book {
+        width: 900px;
+        height: 600px;
+        max-width: 100%;
+        max-height: 100%;
+        background: #fff;
+        outline: 1px dashed #bbb;
+      }
+      #state {
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 8px;
+        margin-bottom: 8px;
+        white-space: pre;
+      }
+      #log {
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        height: 140px;
+        overflow-y: auto;
+        background: #111;
+        color: #9f9;
+        padding: 8px;
+        margin-top: 8px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <h1>flipbook - hand test</h1>
 
-  <h2>Actions</h2>
-  <div class="row">
-    <button id="flipLeft">&larr; flipLeft</button>
-    <button id="flipRight">flipRight &rarr;</button>
-    <button id="zoomIn">zoomIn +</button>
-    <button id="zoomOut">zoomOut &minus;</button>
-    <button id="resize">resize()</button>
-  </div>
-  <div class="row">
-    <button id="destroy">destroy()</button>
-    <button id="recreate">(re)create</button>
-  </div>
+      <h2>Actions</h2>
+      <div class="row">
+        <button id="flipLeft">&larr; flipLeft</button>
+        <button id="flipRight">flipRight &rarr;</button>
+        <button id="zoomIn">zoomIn +</button>
+        <button id="zoomOut">zoomOut &minus;</button>
+        <button id="resize">resize()</button>
+      </div>
+      <div class="row">
+        <button id="destroy">destroy()</button>
+        <button id="recreate">(re)create</button>
+      </div>
 
-  <h2>Container size (resizes the book)</h2>
-  <label><span class="name">width</span> <input id="w" type="range" min="200" max="1400" value="900"> <output id="wo">900</output></label>
-  <label><span class="name">height</span> <input id="h" type="range" min="200" max="900" value="600"> <output id="ho">600</output></label>
-  <small>Wider than tall = two pages, otherwise one. The window <code>resize</code> event is what the component listens to; the sliders call <code>resize()</code> for you.</small>
+      <h2>Container size (resizes the book)</h2>
+      <label
+        ><span class="name">width</span>
+        <input id="w" type="range" min="200" max="1400" value="900" />
+        <output id="wo">900</output></label
+      >
+      <label
+        ><span class="name">height</span>
+        <input id="h" type="range" min="200" max="900" value="600" />
+        <output id="ho">600</output></label
+      >
+      <small
+        >Wider than tall = two pages, otherwise one. The window
+        <code>resize</code> event is what the component listens to; the sliders
+        call <code>resize()</code> for you.</small
+      >
 
-  <h2>Content</h2>
-  <label><span class="name">pages</span> <input id="nPages" type="number" min="0" max="16" value="12"></label>
-  <label><span class="name">null cover</span> <input id="cover" type="checkbox"></label>
-  <label><span class="name">hi-res images</span> <input id="hires" type="checkbox" checked></label>
-  <label><span class="name">wide images</span> <input id="wide" type="checkbox"></label>
-  <small>Content, null cover, hi-res and wide change the <code>pages</code>/<code>pagesHiRes</code> options live.</small>
+      <h2>Content</h2>
+      <label
+        ><span class="name">pages</span>
+        <input id="nPages" type="number" min="0" max="16" value="12"
+      /></label>
+      <label
+        ><span class="name">null cover</span> <input id="cover" type="checkbox"
+      /></label>
+      <label
+        ><span class="name">hi-res images</span>
+        <input id="hires" type="checkbox" checked
+      /></label>
+      <label
+        ><span class="name">wide images</span> <input id="wide" type="checkbox"
+      /></label>
+      <small
+        >Content, null cover, hi-res and wide change the
+        <code>pages</code>/<code>pagesHiRes</code> options live.</small
+      >
 
-  <h2>Options (live via setOptions)</h2>
-  <label><span class="name">startPage</span> <input id="startPage" type="number" min="1" max="16" placeholder="none"></label>
-  <label><span class="name">singlePage</span> <input id="singlePage" type="checkbox"></label>
-  <label><span class="name">forwardDirection</span>
-    <select id="forwardDirection"><option>right</option><option>left</option></select></label>
-  <label><span class="name">centering</span> <input id="centering" type="checkbox" checked></label>
-  <label><span class="name">clickToZoom</span> <input id="clickToZoom" type="checkbox" checked></label>
-  <label><span class="name">dragToFlip</span> <input id="dragToFlip" type="checkbox" checked></label>
-  <label><span class="name">wheel</span>
-    <select id="wheel"><option>scroll</option><option>zoom</option></select></label>
-  <label><span class="name">flipDuration</span> <input id="flipDuration" type="number" value="1000" step="100"></label>
-  <label><span class="name">zoomDuration</span> <input id="zoomDuration" type="number" value="500" step="100"></label>
-  <label><span class="name">nPolygons</span> <input id="nPolygons" type="number" value="10" min="2"></label>
-  <label><span class="name">perspective</span> <input id="perspective" type="number" value="2400" step="200"></label>
-  <label><span class="name">ambient</span> <input id="ambient" type="number" value="0.4" step="0.1" min="0" max="1"></label>
-  <label><span class="name">gloss</span> <input id="gloss" type="number" value="0.6" step="0.1" min="0" max="1"></label>
-  <label><span class="name">swipeMin</span> <input id="swipeMin" type="number" value="3"></label>
-  <label><span class="name">zooms</span> <input id="zooms" type="text" value="1,2,4" size="8"></label>
+      <h2>Options (live via setOptions)</h2>
+      <label
+        ><span class="name">startPage</span>
+        <input id="startPage" type="number" min="1" max="16" placeholder="none"
+      /></label>
+      <label
+        ><span class="name">singlePage</span>
+        <input id="singlePage" type="checkbox"
+      /></label>
+      <label
+        ><span class="name">forwardDirection</span>
+        <select id="forwardDirection">
+          <option>right</option>
+          <option>left</option>
+        </select></label
+      >
+      <label
+        ><span class="name">centering</span>
+        <input id="centering" type="checkbox" checked
+      /></label>
+      <label
+        ><span class="name">clickToZoom</span>
+        <input id="clickToZoom" type="checkbox" checked
+      /></label>
+      <label
+        ><span class="name">dragToFlip</span>
+        <input id="dragToFlip" type="checkbox" checked
+      /></label>
+      <label
+        ><span class="name">wheel</span>
+        <select id="wheel">
+          <option>scroll</option>
+          <option>zoom</option>
+        </select></label
+      >
+      <label
+        ><span class="name">flipDuration</span>
+        <input id="flipDuration" type="number" value="1000" step="100"
+      /></label>
+      <label
+        ><span class="name">zoomDuration</span>
+        <input id="zoomDuration" type="number" value="500" step="100"
+      /></label>
+      <label
+        ><span class="name">nPolygons</span>
+        <input id="nPolygons" type="number" value="10" min="2"
+      /></label>
+      <label
+        ><span class="name">perspective</span>
+        <input id="perspective" type="number" value="2400" step="200"
+      /></label>
+      <label
+        ><span class="name">ambient</span>
+        <input
+          id="ambient"
+          type="number"
+          value="0.4"
+          step="0.1"
+          min="0"
+          max="1"
+      /></label>
+      <label
+        ><span class="name">gloss</span>
+        <input id="gloss" type="number" value="0.6" step="0.1" min="0" max="1"
+      /></label>
+      <label
+        ><span class="name">swipeMin</span>
+        <input id="swipeMin" type="number" value="3"
+      /></label>
+      <label
+        ><span class="name">zooms</span>
+        <input id="zooms" type="text" value="1,2,4" size="8"
+      /></label>
 
-  <h2>Things to try</h2>
-  <ul>
-    <li>Click the left/right margin, drag a page edge, click the page to cycle zoom.</li>
-    <li>While zoomed: drag to scroll, wheel to scroll (or zoom with wheel = zoom).</li>
-    <li>Touch (device mode) swipe / tap.</li>
-    <li>Change options mid-flip, resize the container, toggle the cover.</li>
-    <li>destroy() then (re)create; check the log stays quiet after destroy.</li>
-  </ul>
-</aside>
+      <h2>Things to try</h2>
+      <ul>
+        <li>
+          Click the left/right margin, drag a page edge, click the page to cycle
+          zoom.
+        </li>
+        <li>
+          While zoomed: drag to scroll, wheel to scroll (or zoom with wheel =
+          zoom).
+        </li>
+        <li>Touch (device mode) swipe / tap.</li>
+        <li>
+          Change options mid-flip, resize the container, toggle the cover.
+        </li>
+        <li>
+          destroy() then (re)create; check the log stays quiet after destroy.
+        </li>
+      </ul>
+    </aside>
 
-<main>
-  <div id="state"></div>
-  <div id="stage"><div id="book"></div></div>
-  <div id="log"></div>
-</main>
+    <main>
+      <div id="state"></div>
+      <div id="stage"><div id="book"></div></div>
+      <div id="log"></div>
+    </main>
 
-<script src="/dist/flipbook.iife.js"></script>
-<script>
-(function () {
-  var $ = function (id) { return document.getElementById(id) }
-  var book = $('book')
-  var fb = null
-  var offs = []
+    <script src="/dist/flipbook.iife.js"></script>
+    <script>
+      (function () {
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var book = $("book");
+        var fb = null;
+        var offs = [];
 
-  function pageUrls() {
-    var n = +$('nPages').value
-    var kind = $('wide').checked ? 'wide' : 'page'
-    var list = []
-    for (var i = 1; i <= n; i++) list.push('/pages/' + kind + '-' + String(i).padStart(2, '0') + '.svg')
-    if ($('cover').checked) list.unshift(null)
-    return list
-  }
-  function hiresUrls() {
-    if (!$('hires').checked) return []
-    var list = []
-    for (var i = 1; i <= Math.min(+$('nPages').value, 16); i++) list.push('/pages/hires-' + String(i).padStart(2, '0') + '.svg')
-    if ($('cover').checked) list.unshift(null)
-    return list
-  }
-  function zoomsValue() {
-    var t = $('zooms').value.trim()
-    if (t === '' || t === 'null') return null
-    var a = t.split(',').map(Number).filter(function (x) { return x > 0 })
-    return a.length ? a : null
-  }
-  function options() {
-    var start = $('startPage').value
-    return {
-      pages: pageUrls(),
-      pagesHiRes: hiresUrls(),
-      startPage: start === '' ? null : +start,
-      singlePage: $('singlePage').checked,
-      forwardDirection: $('forwardDirection').value,
-      centering: $('centering').checked,
-      clickToZoom: $('clickToZoom').checked,
-      dragToFlip: $('dragToFlip').checked,
-      wheel: $('wheel').value,
-      flipDuration: +$('flipDuration').value,
-      zoomDuration: +$('zoomDuration').value,
-      nPolygons: +$('nPolygons').value,
-      perspective: +$('perspective').value,
-      ambient: +$('ambient').value,
-      gloss: +$('gloss').value,
-      swipeMin: +$('swipeMin').value,
-      zooms: zoomsValue(),
-    }
-  }
+        function pageUrls() {
+          var n = +$("nPages").value;
+          var kind = $("wide").checked ? "wide" : "page";
+          var list = [];
+          for (var i = 1; i <= n; i++)
+            list.push(
+              "/pages/" + kind + "-" + String(i).padStart(2, "0") + ".svg",
+            );
+          if ($("cover").checked) list.unshift(null);
+          return list;
+        }
+        function hiresUrls() {
+          if (!$("hires").checked) return [];
+          var list = [];
+          for (var i = 1; i <= Math.min(+$("nPages").value, 16); i++)
+            list.push("/pages/hires-" + String(i).padStart(2, "0") + ".svg");
+          if ($("cover").checked) list.unshift(null);
+          return list;
+        }
+        function zoomsValue() {
+          var t = $("zooms").value.trim();
+          if (t === "" || t === "null") return null;
+          var a = t
+            .split(",")
+            .map(Number)
+            .filter(function (x) {
+              return x > 0;
+            });
+          return a.length ? a : null;
+        }
+        function options() {
+          var start = $("startPage").value;
+          return {
+            pages: pageUrls(),
+            pagesHiRes: hiresUrls(),
+            startPage: start === "" ? null : +start,
+            singlePage: $("singlePage").checked,
+            forwardDirection: $("forwardDirection").value,
+            centering: $("centering").checked,
+            clickToZoom: $("clickToZoom").checked,
+            dragToFlip: $("dragToFlip").checked,
+            wheel: $("wheel").value,
+            flipDuration: +$("flipDuration").value,
+            zoomDuration: +$("zoomDuration").value,
+            nPolygons: +$("nPolygons").value,
+            perspective: +$("perspective").value,
+            ambient: +$("ambient").value,
+            gloss: +$("gloss").value,
+            swipeMin: +$("swipeMin").value,
+            zooms: zoomsValue(),
+          };
+        }
 
-  function log(text) {
-    var el = $('log')
-    var t = new Date().toISOString().slice(11, 23)
-    el.textContent += t + '  ' + text + '\n'
-    el.scrollTop = el.scrollHeight
-  }
-  function showState() {
-    $('state').textContent = fb
-      ? JSON.stringify(fb.state).replace(/,/g, ',  ')
-      : '(destroyed)'
-  }
+        function log(text) {
+          var el = $("log");
+          var t = new Date().toISOString().slice(11, 23);
+          el.textContent += t + "  " + text + "\n";
+          el.scrollTop = el.scrollHeight;
+        }
+        function showState() {
+          $("state").textContent = fb
+            ? JSON.stringify(fb.state).replace(/,/g, ",  ")
+            : "(destroyed)";
+        }
 
-  var EVENTS = ['flip-left-start', 'flip-left-end', 'flip-right-start', 'flip-right-end', 'zoom-start', 'zoom-end']
-  function create() {
-    if (fb) return
-    fb = new Flipbook(book, options())
-    window.fb = fb // for the console
-    EVENTS.forEach(function (name) {
-      offs.push(fb.on(name, function (arg) { log(name + ' ' + arg); showState() }))
-    })
-    offs.push(fb.on('change', function (s) { showState(); log('change ' + JSON.stringify(s)) }))
-    showState()
-    log('created')
-  }
-  function destroy() {
-    if (!fb) return
-    fb.destroy(); fb = null; window.fb = null; offs = []
-    showState(); log('destroyed')
-  }
+        var EVENTS = [
+          "flip-left-start",
+          "flip-left-end",
+          "flip-right-start",
+          "flip-right-end",
+          "zoom-start",
+          "zoom-end",
+        ];
+        function create() {
+          if (fb) return;
+          fb = new Flipbook(book, options());
+          window.fb = fb; // for the console
+          EVENTS.forEach(function (name) {
+            offs.push(
+              fb.on(name, function (arg) {
+                log(name + " " + arg);
+                showState();
+              }),
+            );
+          });
+          offs.push(
+            fb.on("change", function (s) {
+              showState();
+              log("change " + JSON.stringify(s));
+            }),
+          );
+          showState();
+          log("created");
+        }
+        function destroy() {
+          if (!fb) return;
+          fb.destroy();
+          fb = null;
+          window.fb = null;
+          offs = [];
+          showState();
+          log("destroyed");
+        }
 
-  // actions
-  $('flipLeft').onclick = function () { fb && fb.flipLeft() }
-  $('flipRight').onclick = function () { fb && fb.flipRight() }
-  $('zoomIn').onclick = function () { fb && fb.zoomIn() }
-  $('zoomOut').onclick = function () { fb && fb.zoomOut() }
-  $('resize').onclick = function () { fb && fb.resize() }
-  $('destroy').onclick = destroy
-  $('recreate').onclick = function () { destroy(); create() }
+        // actions
+        $("flipLeft").onclick = function () {
+          fb && fb.flipLeft();
+        };
+        $("flipRight").onclick = function () {
+          fb && fb.flipRight();
+        };
+        $("zoomIn").onclick = function () {
+          fb && fb.zoomIn();
+        };
+        $("zoomOut").onclick = function () {
+          fb && fb.zoomOut();
+        };
+        $("resize").onclick = function () {
+          fb && fb.resize();
+        };
+        $("destroy").onclick = destroy;
+        $("recreate").onclick = function () {
+          destroy();
+          create();
+        };
 
-  // container size
-  function size() {
-    book.style.width = $('w').value + 'px'; book.style.height = $('h').value + 'px'
-    $('wo').textContent = $('w').value; $('ho').textContent = $('h').value
-    fb && fb.resize()
-  }
-  $('w').oninput = size; $('h').oninput = size
+        // container size
+        function size() {
+          book.style.width = $("w").value + "px";
+          book.style.height = $("h").value + "px";
+          $("wo").textContent = $("w").value;
+          $("ho").textContent = $("h").value;
+          fb && fb.resize();
+        }
+        $("w").oninput = size;
+        $("h").oninput = size;
 
-  // every option control pushes its own option live
-  var live = ['startPage', 'singlePage', 'forwardDirection', 'centering', 'clickToZoom', 'dragToFlip', 'wheel',
-    'flipDuration', 'zoomDuration', 'nPolygons', 'perspective', 'ambient', 'gloss', 'swipeMin', 'zooms']
-  live.concat(['nPages', 'cover', 'hires', 'wide']).forEach(function (id) {
-    $(id).onchange = function () {
-      if (!fb) return
-      var all = options()
-      var patch = {}
-      if (['nPages', 'cover', 'hires', 'wide'].indexOf(id) >= 0) { patch.pages = all.pages; patch.pagesHiRes = all.pagesHiRes }
-      else patch[id] = all[id]
-      log('setOptions ' + JSON.stringify(patch).slice(0, 140))
-      fb.setOptions(patch)
-      showState()
-    }
-  })
+        // every option control pushes its own option live
+        var live = [
+          "startPage",
+          "singlePage",
+          "forwardDirection",
+          "centering",
+          "clickToZoom",
+          "dragToFlip",
+          "wheel",
+          "flipDuration",
+          "zoomDuration",
+          "nPolygons",
+          "perspective",
+          "ambient",
+          "gloss",
+          "swipeMin",
+          "zooms",
+        ];
+        live
+          .concat(["nPages", "cover", "hires", "wide"])
+          .forEach(function (id) {
+            $(id).onchange = function () {
+              if (!fb) return;
+              var all = options();
+              var patch = {};
+              if (["nPages", "cover", "hires", "wide"].indexOf(id) >= 0) {
+                patch.pages = all.pages;
+                patch.pagesHiRes = all.pagesHiRes;
+              } else patch[id] = all[id];
+              log("setOptions " + JSON.stringify(patch).slice(0, 140));
+              fb.setOptions(patch);
+              showState();
+            };
+          });
 
-  create()
-})()
-</script>
-</body>
+        create();
+      })();
+    </script>
+  </body>
 </html>

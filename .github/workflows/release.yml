@@ -4,7 +4,7 @@ name: release
 # a GitHub release, together with llms.txt (stable URL: .../releases/latest/download/llms.txt). Consumers install that tarball URL; nothing is published to npm.
 on:
   push:
-    tags: ['v*']
+    tags: ["v*"]
 
 permissions:
   contents: write

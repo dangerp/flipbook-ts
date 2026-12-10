@@ -10,10 +10,7 @@
     "!src/core/env.ts",
     "!src/core/model.ts"
   ],
-  "reporters": [
-    "clear-text",
-    "json"
-  ],
+  "reporters": ["clear-text", "json"],
   "jsonReporter": {
     "fileName": "coverage/mutation.json"
   },
@@ -24,9 +21,7 @@
     "low": 80,
     "break": 85
   },
-  "plugins": [
-    "@stryker-mutator/vitest-runner"
-  ],
+  "plugins": ["@stryker-mutator/vitest-runner"],
   "vitest": {
     "related": false
   },

@@ -15,18 +15,18 @@ the original (`src/core/geometry-golden/`, frozen).
 
 ## Layout
 
-| Path | Purpose |
-| --- | --- |
-| `src/core` | Pure code (no DOM, no state): options, page model, layout, geometry, lighting, zoom math, easing, matrix, emitter, `env.ts` interfaces |
-| `src/runtime` | `Store`/`Runtime` interfaces and the microtask scheduler. Swappable; `scheduler.test.ts` holds the contract any implementation must pass |
-| `src/behavior` | Flip, zoom, input, page navigation, watchers. Only talks to the outside via `core/env` interfaces |
-| `src/dom` | Renderer, image loader, styles |
-| `src/facade` | The `Flipbook` class that wires everything |
-| `src/test-support` | Unit-test helpers (fake clock/frames/viewport); not shipped |
-| `test/` | Playwright browser suite (own package, own lockfile); see `test/README.md` |
-| `examples/demo` | Hand-test page (`yarn demo`) |
-| `examples/integrations` | Type-checked React / Vue / Svelte components and a plain HTML page (own Yarn project; `yarn check` there, after `yarn build`) |
-| `type-tests/consumer.ts` | Type-checks the built `.d.ts` the way an application uses it |
+| Path                     | Purpose                                                                                                                                  |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/core`               | Pure code (no DOM, no state): options, page model, layout, geometry, lighting, zoom math, easing, matrix, emitter, `env.ts` interfaces   |
+| `src/runtime`            | `Store`/`Runtime` interfaces and the microtask scheduler. Swappable; `scheduler.test.ts` holds the contract any implementation must pass |
+| `src/behavior`           | Flip, zoom, input, page navigation, watchers. Only talks to the outside via `core/env` interfaces                                        |
+| `src/dom`                | Renderer, image loader, styles                                                                                                           |
+| `src/facade`             | The `Flipbook` class that wires everything                                                                                               |
+| `src/test-support`       | Unit-test helpers (fake clock/frames/viewport); not shipped                                                                              |
+| `test/`                  | Playwright browser suite (own package, own lockfile); see `test/README.md`                                                               |
+| `examples/demo`          | Hand-test page (`yarn demo`)                                                                                                             |
+| `examples/integrations`  | Type-checked React / Vue / Svelte components and a plain HTML page (own Yarn project; `yarn check` there, after `yarn build`)            |
+| `type-tests/consumer.ts` | Type-checks the built `.d.ts` the way an application uses it                                                                             |
 
 Dependencies point down only (`facade` > `dom`, `behavior` > `runtime` > `core`); `yarn deps` enforces it.
 
