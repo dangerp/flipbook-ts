@@ -56,7 +56,7 @@
         "background-position": "0% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(0.995047, 0, 0.0464687, -1.93e-05, 0, 1, 0, 0, -0.129712, 0, 0.99892, -0.0004162, 0, 0, 0, 1)",
+        "transform": "matrix3d(0.995722, 0, 0.0411658, -1.71e-05, 0, 1, 0, 0, -0.124429, 0, 0.999152, -0.0004163, 0, 0, 0, 1)",
         "z-index": "0"
       },
       "lighting": {
@@ -74,12 +74,12 @@
         "background-position": "11.1111% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(0.978708, 0, 0.139005, -5.79e-05, 0, 1, 0, 0, -0.221529, 0, 0.990292, -0.0004126, 39.7876, 0, 1.85808, 0.999226)",
+        "transform": "matrix3d(0.982111, 0, 0.123218, -5.13e-05, 0, 1, 0, 0, -0.205917, 0, 0.99238, -0.0004134, 39.8176, 0, 1.64617, 0.999314)",
         "z-index": "2"
       },
       "lighting": {
         "display": "",
-        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.004), rgba(0, 0, 0, 0.004) 25%, rgba(0, 0, 0, 0.004) 50%, rgba(0, 0, 0, 0.008) 75%, rgba(0, 0, 0, 0.01)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.004), rgba(0, 0, 0, 0.004) 25%, rgba(0, 0, 0, 0.004) 50%, rgba(0, 0, 0, 0.008) 75%, rgba(0, 0, 0, 0.008)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
       }
     },
     {
@@ -92,12 +92,12 @@
         "background-position": "22.2222% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(0.953915, 0, 0.230341, -9.59e-05, 0, 1, 0, 0, -0.311433, 0, 0.97311, -0.0004054, 78.9218, 0, 7.41628, 0.99691)",
+        "transform": "matrix3d(0.961844, 0, 0.204436, -8.51e-05, 0, 1, 0, 0, -0.286009, 0, 0.97888, -0.0004078, 79.091, 0, 6.57352, 0.997261)",
         "z-index": "7"
       },
       "lighting": {
         "display": "",
-        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.01), rgba(0, 0, 0, 0.01) 25%, rgba(0, 0, 0, 0.016) 50%, rgba(0, 0, 0, 0.02) 75%, rgba(0, 0, 0, 0.024)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.008), rgba(0, 0, 0, 0.01) 25%, rgba(0, 0, 0, 0.01) 50%, rgba(0, 0, 0, 0.016) 75%, rgba(0, 0, 0, 0.02)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
       }
     },
     {
@@ -110,12 +110,12 @@
         "background-position": "33.3333% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(0.920883, 0, 0.319687, -0.0001332, 0, 1, 0, 0, -0.398647, 0, 0.947523, -0.0003948, 117.065, 0, 16.6266, 0.993072)",
-        "z-index": "17"
+        "transform": "matrix3d(0.935056, 0, 0.284268, -0.0001184, 0, 1, 0, 0, -0.364163, 0, 0.958745, -0.0003994, 117.554, 0, 14.7486, 0.993855)",
+        "z-index": "15"
       },
       "lighting": {
         "display": "",
-        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.024), rgba(0, 0, 0, 0.027) 25%, rgba(0, 0, 0, 0.03) 50%, rgba(0, 0, 0, 0.035) 75%, rgba(0, 0, 0, 0.04)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.004) 25%, rgba(255, 255, 255, 0.01) 50%, rgba(255, 255, 255, 0.027) 75%, rgba(255, 255, 255, 0.06))"
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.02) 25%, rgba(0, 0, 0, 0.024) 50%, rgba(0, 0, 0, 0.027) 75%, rgba(0, 0, 0, 0.03)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0.004) 50%, rgba(255, 255, 255, 0.004) 75%, rgba(255, 255, 255, 0.01))"
       }
     },
     {
@@ -128,12 +128,12 @@
         "background-position": "44.4444% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(0.879897, 0, 0.406271, -0.0001692, 0, 1, 0, 0, -0.482417, 0, 0.913753, -0.0003807, 153.887, 0, 29.4094, 0.987746)",
-        "z-index": "29"
+        "transform": "matrix3d(0.90193, 0, 0.362172, -0.0001509, 0, 1, 0, 0, -0.439848, 0, 0.932111, -0.0003883, 154.946, 0, 26.1161, 0.989118)",
+        "z-index": "26"
       },
       "lighting": {
         "display": "",
-        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.047) 25%, rgba(0, 0, 0, 0.05) 50%, rgba(0, 0, 0, 0.06) 75%, rgba(0, 0, 0, 0.063)), linear-gradient(to right, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.114) 25%, rgba(255, 255, 255, 0.196) 50%, rgba(255, 255, 255, 0.306) 75%, rgba(255, 255, 255, 0.424))"
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.035) 25%, rgba(0, 0, 0, 0.04) 50%, rgba(0, 0, 0, 0.047) 75%, rgba(0, 0, 0, 0.05)), linear-gradient(to right, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.027) 25%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.1) 75%, rgba(255, 255, 255, 0.173))"
       }
     },
     {
@@ -146,12 +146,12 @@
         "background-position": "55.5556% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(0.83131, 0, 0.489347, -0.0002038, 0, 1, 0, 0, -0.562021, 0, 0.872089, -0.0003633, 189.07, 0, 45.6544, 0.980977)",
-        "z-index": "46"
+        "transform": "matrix3d(0.862691, 0, 0.437622, -0.0001823, 0, 1, 0, 0, -0.512552, 0, 0.899159, -0.0003746, 191.013, 0, 40.5989, 0.983084)",
+        "z-index": "41"
       },
       "lighting": {
         "display": "",
-        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.063), rgba(0, 0, 0, 0.07) 25%, rgba(0, 0, 0, 0.08) 50%, rgba(0, 0, 0, 0.082) 75%, rgba(0, 0, 0, 0.09)), linear-gradient(to right, rgba(255, 255, 255, 0.424), rgba(255, 255, 255, 0.53) 25%, rgba(255, 255, 255, 0.592) 50%, rgba(255, 255, 255, 0.592) 75%, rgba(255, 255, 255, 0.533))"
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.055) 25%, rgba(0, 0, 0, 0.06) 50%, rgba(0, 0, 0, 0.067) 75%, rgba(0, 0, 0, 0.07)), linear-gradient(to right, rgba(255, 255, 255, 0.173), rgba(255, 255, 255, 0.26) 25%, rgba(255, 255, 255, 0.365) 50%, rgba(255, 255, 255, 0.467) 75%, rgba(255, 255, 255, 0.55))"
       }
     },
     {
@@ -164,12 +164,12 @@
         "background-position": "66.6667% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(0.775544, 0, 0.568196, -0.0002367, 0, 1, 0, 0, -0.63677, 0, 0.822893, -0.0003428, 222.31, 0, 65.2213, 0.972824)",
-        "z-index": "65"
+        "transform": "matrix3d(0.817603, 0, 0.510105, -0.0002125, 0, 1, 0, 0, -0.581781, 0, 0.860112, -0.0003583, 225.51, 0, 58.0989, 0.975792)",
+        "z-index": "58"
       },
       "lighting": {
         "display": "",
-        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.09), rgba(0, 0, 0, 0.098) 25%, rgba(0, 0, 0, 0.106) 50%, rgba(0, 0, 0, 0.114) 75%, rgba(0, 0, 0, 0.12)), linear-gradient(to right, rgba(255, 255, 255, 0.533), rgba(255, 255, 255, 0.43) 25%, rgba(255, 255, 255, 0.314) 50%, rgba(255, 255, 255, 0.204) 75%, rgba(255, 255, 255, 0.118))"
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0.08) 25%, rgba(0, 0, 0, 0.082) 50%, rgba(0, 0, 0, 0.09) 75%, rgba(0, 0, 0, 0.098)), linear-gradient(to right, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.596) 25%, rgba(255, 255, 255, 0.592) 50%, rgba(255, 255, 255, 0.54) 75%, rgba(255, 255, 255, 0.455))"
       }
     },
     {
@@ -182,12 +182,12 @@
         "background-position": "77.7778% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(0.713078, 0, 0.642137, -0.0002675, 0, 1, 0, 0, -0.70602, 0, 0.76659, -0.0003194, 253.321, 0, 87.9409, 0.963358)",
-        "z-index": "88"
+        "transform": "matrix3d(0.766974, 0, 0.579131, -0.0002413, 0, 1, 0, 0, -0.647067, 0, 0.815235, -0.0003396, 258.205, 0, 78.4973, 0.967293)",
+        "z-index": "78"
       },
       "lighting": {
         "display": "",
-        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.13) 25%, rgba(0, 0, 0, 0.14) 50%, rgba(0, 0, 0, 0.15) 75%, rgba(0, 0, 0, 0.157)), linear-gradient(to right, rgba(255, 255, 255, 0.118), rgba(255, 255, 255, 0.063) 25%, rgba(255, 255, 255, 0.027) 50%, rgba(255, 255, 255, 0.01) 75%, rgba(255, 255, 255, 0.004))"
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.098), rgba(0, 0, 0, 0.1) 25%, rgba(0, 0, 0, 0.11) 50%, rgba(0, 0, 0, 0.118) 75%, rgba(0, 0, 0, 0.125)), linear-gradient(to right, rgba(255, 255, 255, 0.455), rgba(255, 255, 255, 0.35) 25%, rgba(255, 255, 255, 0.247) 50%, rgba(255, 255, 255, 0.16) 75%, rgba(255, 255, 255, 0.094))"
       }
     },
     {
@@ -200,12 +200,12 @@
         "background-position": "88.8889% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(0.644454, 0, 0.710532, -0.000296, 0, 1, 0, 0, -0.769171, 0, 0.703665, -0.0002931, 281.834, 0, 113.617, 0.95266)",
-        "z-index": "114"
+        "transform": "matrix3d(0.711145, 0, 0.644231, -0.0002684, 0, 1, 0, 0, -0.707967, 0, 0.764831, -0.0003186, 288.876, 0, 101.656, 0.957643)",
+        "z-index": "102"
       },
       "lighting": {
         "display": "",
-        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.157), rgba(0, 0, 0, 0.17) 25%, rgba(0, 0, 0, 0.176) 50%, rgba(0, 0, 0, 0.19) 75%, rgba(0, 0, 0, 0.2)), linear-gradient(to right, rgba(255, 255, 255, 0.004), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.125), rgba(0, 0, 0, 0.133) 25%, rgba(0, 0, 0, 0.14) 50%, rgba(0, 0, 0, 0.15) 75%, rgba(0, 0, 0, 0.157)), linear-gradient(to right, rgba(255, 255, 255, 0.094), rgba(255, 255, 255, 0.05) 25%, rgba(255, 255, 255, 0.027) 50%, rgba(255, 255, 255, 0.01) 75%, rgba(255, 255, 255, 0.004))"
       }
     },
     {
@@ -218,12 +218,12 @@
         "background-position": "100% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(0.570263, 0, 0.77279, -0.0003219, 0, 1, 0, 0, -0.825678, 0, 0.634662, -0.0002644, 307.603, 0, 142.028, 0.940822)",
-        "z-index": "142"
+        "transform": "matrix3d(0.650496, 0, 0.704964, -0.0002937, 0, 1, 0, 0, -0.764067, 0, 0.709243, -0.0002955, 317.313, 0, 127.418, 0.946909)",
+        "z-index": "127"
       },
       "lighting": {
         "display": "",
-        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.208) 25%, rgba(0, 0, 0, 0.22) 50%, rgba(0, 0, 0, 0.23) 75%, rgba(0, 0, 0, 0.24)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
+        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.157), rgba(0, 0, 0, 0.165) 25%, rgba(0, 0, 0, 0.173) 50%, rgba(0, 0, 0, 0.184) 75%, rgba(0, 0, 0, 0.192)), linear-gradient(to right, rgba(255, 255, 255, 0.004), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
       }
     },
     {
@@ -236,26 +236,8 @@
         "background-position": "0% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(-0.570263, 0, -0.77279, 0.0003219, 0, 1, 0, 0, 0.825678, 0, -0.634662, 0.0002644, 330.405, 0, 172.929, 0.927946)",
-        "z-index": "173"
-      },
-      "lighting": {
-        "display": "",
-        "backgroundImage": "linear-gradient(to right, rgba(0, 0, 0, 0.96), rgba(0, 0, 0, 0.97) 25%, rgba(0, 0, 0, 0.98) 50%, rgba(0, 0, 0, 0.992) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
-      }
-    },
-    {
-      "classes": [
-        "blank",
-        "polygon"
-      ],
-      "style": {
-        "background-size": "400px 600px",
-        "background-position": "11.1111% 0px",
-        "width": "41px",
-        "height": "600px",
-        "transform": "matrix3d(-0.644454, 0, -0.710532, 0.000296, 0, 1, 0, 0, 0.769171, 0, -0.703665, 0.0002931, 307.603, 0, 142.028, 0.940822)",
-        "z-index": "142"
+        "transform": "matrix3d(-0.650496, 0, -0.704964, 0.0002937, 0, 1, 0, 0, 0.764067, 0, -0.709243, 0.0002955, 343.326, 0, 155.609, 0.935163)",
+        "z-index": "156"
       },
       "lighting": {
         "display": "",
@@ -269,15 +251,33 @@
       ],
       "style": {
         "background-size": "400px 600px",
-        "background-position": "22.2222% 0px",
+        "background-position": "11.1111% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(-0.713078, 0, -0.642137, 0.0002675, 0, 1, 0, 0, 0.70602, 0, -0.76659, 0.0003194, 281.834, 0, 113.617, 0.95266)",
-        "z-index": "114"
+        "transform": "matrix3d(-0.711145, 0, -0.644231, 0.0002684, 0, 1, 0, 0, 0.707967, 0, -0.764831, 0.0003186, 317.313, 0, 127.418, 0.946909)",
+        "z-index": "127"
       },
       "lighting": {
         "display": "",
-        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0.004), rgba(255, 255, 255, 0.01) 25%, rgba(255, 255, 255, 0.027) 50%, rgba(255, 255, 255, 0.063) 75%, rgba(255, 255, 255, 0.118))"
+        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0.004), rgba(255, 255, 255, 0.01) 25%, rgba(255, 255, 255, 0.027) 50%, rgba(255, 255, 255, 0.05) 75%, rgba(255, 255, 255, 0.094))"
+      }
+    },
+    {
+      "classes": [
+        "blank",
+        "polygon"
+      ],
+      "style": {
+        "background-size": "400px 600px",
+        "background-position": "22.2222% 0px",
+        "width": "41px",
+        "height": "600px",
+        "transform": "matrix3d(-0.766974, 0, -0.579131, 0.0002413, 0, 1, 0, 0, 0.647067, 0, -0.815235, 0.0003396, 288.876, 0, 101.656, 0.957643)",
+        "z-index": "102"
+      },
+      "lighting": {
+        "display": "",
+        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0.094), rgba(255, 255, 255, 0.16) 25%, rgba(255, 255, 255, 0.247) 50%, rgba(255, 255, 255, 0.35) 75%, rgba(255, 255, 255, 0.455))"
       }
     },
     {
@@ -290,12 +290,12 @@
         "background-position": "33.3333% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(-0.775544, 0, -0.568196, 0.0002367, 0, 1, 0, 0, 0.63677, 0, -0.822893, 0.0003428, 253.321, 0, 87.9409, 0.963358)",
-        "z-index": "88"
+        "transform": "matrix3d(-0.817603, 0, -0.510105, 0.0002125, 0, 1, 0, 0, 0.581781, 0, -0.860112, 0.0003583, 258.205, 0, 78.4973, 0.967293)",
+        "z-index": "78"
       },
       "lighting": {
         "display": "",
-        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0.118), rgba(255, 255, 255, 0.204) 25%, rgba(255, 255, 255, 0.314) 50%, rgba(255, 255, 255, 0.43) 75%, rgba(255, 255, 255, 0.533))"
+        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0.455), rgba(255, 255, 255, 0.54) 25%, rgba(255, 255, 255, 0.592) 50%, rgba(255, 255, 255, 0.596) 75%, rgba(255, 255, 255, 0.55))"
       }
     },
     {
@@ -308,12 +308,12 @@
         "background-position": "44.4444% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(-0.83131, 0, -0.489347, 0.0002038, 0, 1, 0, 0, 0.562021, 0, -0.872089, 0.0003633, 222.31, 0, 65.2213, 0.972824)",
-        "z-index": "65"
+        "transform": "matrix3d(-0.862691, 0, -0.437622, 0.0001823, 0, 1, 0, 0, 0.512552, 0, -0.899159, 0.0003746, 225.51, 0, 58.0989, 0.975792)",
+        "z-index": "58"
       },
       "lighting": {
         "display": "",
-        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0.533), rgba(255, 255, 255, 0.592) 25%, rgba(255, 255, 255, 0.592) 50%, rgba(255, 255, 255, 0.53) 75%, rgba(255, 255, 255, 0.424))"
+        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.467) 25%, rgba(255, 255, 255, 0.365) 50%, rgba(255, 255, 255, 0.26) 75%, rgba(255, 255, 255, 0.173))"
       }
     },
     {
@@ -326,12 +326,12 @@
         "background-position": "55.5556% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(-0.879897, 0, -0.406271, 0.0001692, 0, 1, 0, 0, 0.482417, 0, -0.913753, 0.0003807, 189.07, 0, 45.6544, 0.980977)",
-        "z-index": "46"
+        "transform": "matrix3d(-0.90193, 0, -0.362172, 0.0001509, 0, 1, 0, 0, 0.439848, 0, -0.932111, 0.0003883, 191.013, 0, 40.5989, 0.983084)",
+        "z-index": "41"
       },
       "lighting": {
         "display": "",
-        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0.424), rgba(255, 255, 255, 0.306) 25%, rgba(255, 255, 255, 0.196) 50%, rgba(255, 255, 255, 0.114) 75%, rgba(255, 255, 255, 0.06))"
+        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0.173), rgba(255, 255, 255, 0.1) 25%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.027) 75%, rgba(255, 255, 255, 0.01))"
       }
     },
     {
@@ -344,12 +344,12 @@
         "background-position": "66.6667% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(-0.920883, 0, -0.319687, 0.0001332, 0, 1, 0, 0, 0.398647, 0, -0.947523, 0.0003948, 153.887, 0, 29.4094, 0.987746)",
-        "z-index": "29"
+        "transform": "matrix3d(-0.935056, 0, -0.284268, 0.0001184, 0, 1, 0, 0, 0.364163, 0, -0.958745, 0.0003994, 154.946, 0, 26.1161, 0.989118)",
+        "z-index": "26"
       },
       "lighting": {
         "display": "",
-        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.027) 25%, rgba(255, 255, 255, 0.01) 50%, rgba(255, 255, 255, 0.004) 75%, rgba(255, 255, 255, 0))"
+        "backgroundImage": "linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0) 25%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 75%, rgb(0, 0, 0)), linear-gradient(to right, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.004) 25%, rgba(255, 255, 255, 0.004) 50%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0))"
       }
     },
     {
@@ -362,8 +362,8 @@
         "background-position": "77.7778% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(-0.953915, 0, -0.230341, 9.59e-05, 0, 1, 0, 0, 0.311433, 0, -0.97311, 0.0004054, 117.065, 0, 16.6266, 0.993072)",
-        "z-index": "17"
+        "transform": "matrix3d(-0.961844, 0, -0.204436, 8.51e-05, 0, 1, 0, 0, 0.286009, 0, -0.97888, 0.0004078, 117.554, 0, 14.7486, 0.993855)",
+        "z-index": "15"
       },
       "lighting": {
         "display": "",
@@ -380,7 +380,7 @@
         "background-position": "88.8889% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(-0.978708, 0, -0.139005, 5.79e-05, 0, 1, 0, 0, 0.221529, 0, -0.990292, 0.0004126, 78.9218, 0, 7.41628, 0.99691)",
+        "transform": "matrix3d(-0.982111, 0, -0.123218, 5.13e-05, 0, 1, 0, 0, 0.205917, 0, -0.99238, 0.0004134, 79.091, 0, 6.57352, 0.997261)",
         "z-index": "7"
       },
       "lighting": {
@@ -398,7 +398,7 @@
         "background-position": "100% 0px",
         "width": "41px",
         "height": "600px",
-        "transform": "matrix3d(-0.995047, 0, -0.0464687, 1.93e-05, 0, 1, 0, 0, 0.129712, 0, -0.99892, 0.0004162, 39.7876, 0, 1.85808, 0.999226)",
+        "transform": "matrix3d(-0.995722, 0, -0.0411658, 1.71e-05, 0, 1, 0, 0, 0.124429, 0, -0.999152, 0.0004163, 39.8176, 0, 1.64617, 0.999314)",
         "z-index": "2"
       },
       "lighting": {

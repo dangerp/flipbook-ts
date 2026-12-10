@@ -26,7 +26,8 @@ const types = {
 
 const roots = [
   ['/impl/', join(testRoot, 'driver')],
-  ['/dist/', join(repoRoot, 'dist')],
+  // FLIPBOOK_DIST lets the mutation runner point at a build of a *scratch copy* of the sources
+  ['/dist/', process.env.FLIPBOOK_DIST || join(repoRoot, 'dist')],
   ['/fixtures/', join(testRoot, 'fixtures')],
   ['/port-dist/', join(testRoot, '..', 'port', 'dist')],
 ]

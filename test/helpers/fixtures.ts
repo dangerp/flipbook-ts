@@ -64,7 +64,8 @@ export class FlipbookHandle {
       }, ua)
     }
     await this.page.goto(HARNESS_URL[this.impl])
-    await this.page.clock.pauseAt(1000)
+    // The fake clock runs in real time until paused; pause well beyond any plausible page-load time.
+    await this.page.clock.pauseAt(60_000)
     await this.page.evaluate(([w, h]) => {
       const host = document.getElementById('host')!
       host.style.width = w + 'px'
@@ -257,12 +258,12 @@ export class FlipbookHandle {
    * Compare a value against its committed golden (recorded from the legacy Vue 3 build in
    * Chromium). Set UPDATE_GOLDEN=1 to (re)record; only allowed for that reference config.
    */
-  async golden(name: string, value: unknown, tol: ToleranceSpec = DEFAULT_TOLERANCE) {
-    const specFile = this.info.file.split('/').pop()!.replace(/\.spec\.ts$/, '')
+  async golden(name: string, value: unknown, tol: ToleranceSpec = DEFAULT_TOLERANCE, fromSpec?: string) {
+    const specFile = fromSpec ?? this.info.file.split('/').pop()!.replace(/\.spec\.ts$/, '')
     const file = join(this.info.config.rootDir, '..', '__golden__', specFile, `${slug(name)}.json`)
     const data = JSON.parse(JSON.stringify(value))
     if (process.env.UPDATE_GOLDEN) {
-      if (this.impl !== 'legacy-vue3' || this.info.project.name !== 'chromium') {
+      if (fromSpec || this.impl !== 'legacy-vue3' || this.info.project.name !== 'chromium') {
         // other configs just verify against what the reference config records
       } else {
         writeGolden(file, data)
@@ -274,8 +275,8 @@ export class FlipbookHandle {
     expect(diff(data, expected, tol), `golden mismatch: ${name}`).toEqual([])
   }
   /** snapshot() + golden() in one go. */
-  async expectSnapshot(name: string, tol?: ToleranceSpec) {
-    await this.golden(name, await this.snapshot(), tol)
+  async expectSnapshot(name: string, tol?: ToleranceSpec, fromSpec?: string) {
+    await this.golden(name, await this.snapshot(), tol, fromSpec)
   }
 }
 

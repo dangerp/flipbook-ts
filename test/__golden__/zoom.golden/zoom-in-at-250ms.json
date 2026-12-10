@@ -9,13 +9,13 @@
     "style": {
       "cursor": "auto"
     },
-    "scrollLeft": 295,
-    "scrollTop": 74,
+    "scrollLeft": 276,
+    "scrollTop": 69,
     "clientWidth": 800,
     "clientHeight": 600
   },
   "container": {
-    "transform": "scale(1.49203)"
+    "transform": "scale(1.4608)"
   },
   "clickToFlip": {
     "left": {
