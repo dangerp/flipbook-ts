@@ -1,0 +1,57 @@
+---
+name: flipbook-integration
+description: Add a 3D page-flip book (flipbook) to a web project with @dangerp/flipbook-typescript. Use when the user wants a flipbook, page-turn viewer, magazine/catalog/brochure viewer, or image-page book in any framework (React, Vue, Svelte, plain HTML).
+---
+
+# Integrating @dangerp/flipbook-typescript
+
+Read `llms.txt` in the package (`node_modules/@dangerp/flipbook-typescript/llms.txt`) for the full API; types are in `dist/index.d.ts` (every option has JSDoc with its default).
+
+## Steps
+
+1. **Install** (not on npm; use the release tarball URL, pinned to a version): `yarn add @dangerp/flipbook-typescript@<tarball URL>` (or `npm i` / `pnpm add` with the same URL). Ask the user for the URL if you do not know the repository.
+2. **Prepare a sized container.** The book fills its container, so give it an explicit width and height (e.g. `width: 90vw; height: 90vh`). A zero-height container renders nothing; this is the most common mistake.
+3. **Prepare page images**: same aspect ratio, one URL per page, optional `pagesHiRes` for zoom. A leading `null` shows the first real page alone as a cover.
+4. **Create it on the client only**, after the element exists, and destroy it on teardown.
+5. **Wire UI** (buttons, page counter) through `book.on('change', state => ...)` and the methods; never reach into the library's DOM.
+6. **Verify** in a browser: pages show, a drag flips a page, no `[flipbook]` console warnings. Type-check with `tsc --noEmit`.
+
+## Patterns
+
+Plain TypeScript:
+
+```ts
+const book = new Flipbook(el, { pages })
+const off = book.on('change', render)
+// teardown
+off(); book.destroy()
+```
+
+React:
+
+```tsx
+function Book({ pages }: { pages: string[] }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const book = useRef<Flipbook>()
+  useEffect(() => {
+    book.current = new Flipbook(ref.current!, { pages })
+    return () => book.current?.destroy()
+  }, [])                                   // create once
+  useEffect(() => book.current?.setOptions({ pages }), [pages]) // then update
+  return <div ref={ref} style={{ width: '90vw', height: '90vh' }} />
+}
+```
+
+Vue 3: `onMounted(() => { book = new Flipbook(el.value!, opts) })`, `watch(() => props.pages, p => book.setOptions({ pages: p }))`, `onBeforeUnmount(() => book.destroy())`.
+
+Svelte: `onMount(() => { const b = new Flipbook(el, opts); return () => b.destroy() })`.
+
+Next/Nuxt/SvelteKit: import is SSR-safe, but construct only inside client-only lifecycle hooks (`useEffect`, `onMounted`, `onMount`).
+
+## Pitfalls
+
+- Recreating the instance on every render/prop change: use `setOptions`.
+- Forgetting `destroy()` (leaks a window resize listener and animations).
+- `zooms: []` is invalid; use `null` to disable zoom.
+- Container resized by CSS only (not the window): call `book.resize()`.
+- Right-to-left documents: `forwardDirection: 'left'` (and order `pages` in reading order).

@@ -57,6 +57,7 @@ unless asked.
   first. Several pinned quirks depend on that (see the stale `centerOffset` read in `goToPage`).
 - **Public API surface** is `src/index.ts`, `core/types.ts` (options, events, state), the README tables and the
   CSS class names / DOM structure the test snapshot reads. Keep them in sync.
+- `llms.txt` and `skills/flipbook-integration/SKILL.md` ship in the package for consuming agents: update them with any public API change. `dist/*.d.ts` are bundled by `dts-bundle-generator` (plain `tsc` output has extensionless imports that Node16 ESM consumers cannot resolve); `pnpm check` verifies the package with publint and attw.
 - `rematrix` is bundled into `dist` (a devDependency on purpose), so the package has no runtime dependencies.
 - Build targets ES2020 (no IE 11); the Trident user-agent code paths from the original are kept and tested.
 - No unit-test-only escape hatches in shipped code; unit tests live next to the code as `*.test.ts`.

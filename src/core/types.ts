@@ -8,30 +8,47 @@ export interface ZoomAt {
   pageY: number
 }
 
-/** Options; same names and defaults as the legacy component's props. */
+/** Options; same names and defaults as the original component's props. All but `pages` are optional. */
 export interface FlipbookOptions {
-  /** Page image URLs. A leading `null` means the next page is shown alone as the cover. */
+  /**
+   * Page image URLs, all with the same aspect ratio. A leading `null` means the next page is shown
+   * alone as the cover.
+   */
   pages: (string | null)[]
-  /** High resolution versions, used when zoomed. */
+  /** High resolution versions of `pages`, used when zoomed. Default `[]`. */
   pagesHiRes?: string[]
+  /** Page flip animation, in milliseconds. Default `1000`. */
   flipDuration?: number
+  /** Zoom animation, in milliseconds. Default `500`. */
   zoomDuration?: number
-  /** Possible magnifications. `null` is equivalent to `[1]` (no zoom). */
+  /** Possible magnifications. `null` is equivalent to `[1]` (no zoom). Never pass an empty array. Default `[1, 2, 4]`. */
   zooms?: number[] | null
+  /** Distance in pixels between the screen and the viewer; higher gives less 3D effect. Default `2400`. */
   perspective?: number
+  /** Slices per page; higher is smoother but slower. Default `10`. */
   nPolygons?: number
+  /** Ambient light, 0 to 1; smaller gives more shade. Default `0.4`. */
   ambient?: number
+  /** Specular light, 0 to 1; higher is glossier. Default `0.6`. */
   gloss?: number
+  /** Pixels a pointer must move before a drag starts a flip (below it, a click stays a click). Default `3`. */
   swipeMin?: number
+  /** Force single page mode regardless of the container's shape (applied on the next resize). Default `false`. */
   singlePage?: boolean
+  /** Reading direction; `'left'` for right-to-left documents. Default `'right'`. */
   forwardDirection?: Direction
+  /** Center the cover pages. Default `true`. */
   centering?: boolean
+  /** Page number (1 or more) to open; changing it later navigates. Default `null` (the first page). */
   startPage?: number | null
+  /** URL of an image shown while a page loads. Default: a built-in animated SVG. */
   loadingImage?: string
+  /** Zoom in or out on click or tap. Default `true`. */
   clickToZoom?: boolean
+  /** Flip by dragging or swiping. Default `true`. */
   dragToFlip?: boolean
-  /** `'zoom'`: wheel zooms; anything else (default `'scroll'`): wheel scrolls the zoomed page. */
-  wheel?: string
+  /** `'zoom'`: the wheel zooms; anything else (default `'scroll'`) scrolls the zoomed page. */
+  wheel?: 'zoom' | 'scroll' | (string & {})
 }
 
 export type ResolvedOptions = Required<FlipbookOptions>

@@ -17,21 +17,26 @@
   "main": "./dist/flipbook.js",
   "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "vite build && vite build --mode iife && tsc -p tsconfig.build.json",
+    "build": "vite build && vite build --mode iife && pnpm build:types",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "deps": "depcruise src --config .dependency-cruiser.cjs",
-    "check": "tsc --noEmit && depcruise src --config .dependency-cruiser.cjs && vitest run && pnpm build && pnpm check:dist",
+    "check": "tsc --noEmit && depcruise src --config .dependency-cruiser.cjs && vitest run && pnpm build && pnpm check:dist && pnpm check:package",
     "demo": "vite build && vite build --mode iife && node examples/demo/serve.mjs",
     "check:dist": "tsc -p tsconfig.consumer.json",
     "mutation": "stryker run",
-    "prepack": "pnpm run build"
+    "prepack": "pnpm run build",
+    "check:package": "publint && attw --pack . --profile esm-only",
+    "build:types": "dts-bundle-generator --silent --project tsconfig.build.json --no-check -o dist/index.d.ts src/index.ts && dts-bundle-generator --silent --project tsconfig.build.json --no-check -o dist/iife.d.ts src/iife.ts"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@stryker-mutator/core": "^10.1.1",
     "@stryker-mutator/vitest-runner": "^10.1.1",
     "@types/node": "^22.0.0",
     "dependency-cruiser": "^18.9.1",
+    "dts-bundle-generator": "^10.0.0",
+    "publint": "^0.3.25",
     "rematrix": "0.7.2",
     "typescript": "~5.9.3",
     "vite": "^8.4.2",
@@ -43,11 +48,17 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/flipbook.js"
     },
-    "./iife": "./dist/flipbook.iife.js"
+    "./iife": {
+      "types": "./dist/iife.d.ts",
+      "default": "./dist/flipbook.iife.js"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "llms.txt",
+    "skills"
   ],
   "sideEffects": false
 }

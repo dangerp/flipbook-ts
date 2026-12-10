@@ -35,6 +35,14 @@ The **container's size is the book's size**; give it a width and height. If it i
 is false) two pages are shown, otherwise one. The instance listens to window `resize`; call `resize()` when only
 the container changes.
 
+## For AI agents
+
+The package ships `llms.txt` (the whole API on one page, with gotchas) and `skills/flipbook-integration/SKILL.md`
+(an agent skill: step-by-step integration plus React, Vue and Svelte patterns), both under
+`node_modules/@dangerp/flipbook-typescript/`. Copy the skill folder into your project's skills directory
+(for example `.claude/skills/`) to have it picked up automatically. Types are self-contained
+(`dist/index.d.ts`, every option documented with its default).
+
 ## Options
 
 Pass them to the constructor, or change them later with `setOptions` (`undefined` restores the default).
@@ -95,7 +103,7 @@ reproduced on purpose (tests named `characterization: ...`). Differences: no Vue
 
 ```sh
 pnpm install
-pnpm check        # typecheck, layering rules, unit tests, build, type-check of the built .d.ts
+pnpm check        # typecheck, layering rules, unit tests, build, type-check of the built .d.ts, package lint (publint, are-the-types-wrong)
 pnpm mutation     # StrykerJS on core/behavior/runtime with the unit tests (fails below 85%)
 pnpm demo         # builds, then serves a hand-test page at http://127.0.0.1:47320/ (DEMO_PORT to change)
 bin/test          # the browser suite (Chromium, Firefox, WebKit); see test/README.md

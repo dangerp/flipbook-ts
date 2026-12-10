@@ -1,0 +1,45 @@
+# @dangerp/flipbook-typescript
+
+> Framework-free 3D page-flip book (flip animation, zoom, drag/swipe, lighting) in TypeScript. Zero runtime dependencies, ES2020, browser only (importing is SSR-safe; constructing needs a DOM). Works with any framework or none.
+
+Not on npm. Install from the GitHub release tarball (Yarn Berry / npm / pnpm):
+`yarn add @dangerp/flipbook-typescript@https://github.com/dangerp/flipbook-vue/releases/download/v<version>/dangerp-flipbook-typescript-<version>.tgz`
+
+## Minimal use
+
+```ts
+import { Flipbook } from '@dangerp/flipbook-typescript'
+
+// The container MUST have a width and height: the book fills it.
+const book = new Flipbook(document.getElementById('book')!, {
+  pages: ['p1.jpg', 'p2.jpg', 'p3.jpg', 'p4.jpg'], // same aspect ratio; leading null = cover shown alone
+})
+book.on('change', (state) => {}) // { page, numPages, canFlipLeft, canFlipRight, canZoomIn, canZoomOut }
+book.flipRight()
+book.destroy() // always call when the element is removed / the component unmounts
+```
+
+## API (complete)
+
+- `new Flipbook(container: HTMLElement, options: FlipbookOptions)`; `book.root` is the element it created.
+- `book.state: FlipbookState` (read-only snapshot). `canFlipLeft/Right` are false while a flip animates.
+- `book.setOptions(partial)`: change options later; `undefined` restores a default. Never recreate the instance for option changes.
+- `book.on(name, listener): Unsubscribe`. Events: `flip-left-start`, `flip-left-end`, `flip-right-start`, `flip-right-end` (arg: page number), `zoom-start`, `zoom-end` (arg: magnification), `change` (arg: `FlipbookState`; not fired for the initial state).
+- `flipLeft()`, `flipRight()`, `zoomIn(at?: {pageX, pageY})`, `zoomOut(at?)`, `resize()` (call when only the container changed size; window resizes are handled), `destroy()` (idempotent cleanup of DOM, listeners and animations; the instance is unusable afterwards).
+- Exported types: `Flipbook`, `FlipbookOptions`, `FlipbookState`, `FlipbookEvents`, `Direction`, `ZoomAt`, `Unsubscribe`. Every option is documented with its default in `dist/index.d.ts`.
+
+Options (all optional except `pages`): `pages`, `pagesHiRes`, `flipDuration`=1000, `zoomDuration`=500, `zooms`=[1,2,4] (`null` = no zoom, never `[]`), `perspective`=2400, `nPolygons`=10, `ambient`=0.4, `gloss`=0.6, `swipeMin`=3, `singlePage`=false, `forwardDirection`='right' ('left' for RTL), `centering`=true, `startPage`=null, `loadingImage`, `clickToZoom`=true, `dragToFlip`=true, `wheel`='scroll' ('zoom' makes the wheel zoom).
+
+## Gotchas
+
+- Two pages are shown when the container is wider than tall (and `singlePage` is false), otherwise one.
+- The library injects its own scoped stylesheet; styleable classes: `.viewport`, `.bounding-box` (put `box-shadow` here), `.page`, `.polygon`, `.lighting`, `.click-to-flip`.
+- Do not mutate the arrays you passed in; pass new arrays to `setOptions` instead.
+- In frameworks: create in the mount hook (React `useEffect`, Vue `onMounted`, Svelte `onMount`), `destroy()` in the cleanup, `setOptions` in a reactive effect. Do not construct during server rendering.
+- A `<script>` global build is at `dist/flipbook.iife.js` (`window.Flipbook` is the class).
+- Invalid options log a `[flipbook]` console warning and are used as given.
+
+## Docs
+
+- [README](README.md): install, options table, events, CSS
+- [Integration skill](skills/flipbook-integration/SKILL.md): step-by-step recipe for agents, with React/Vue/Svelte patterns
