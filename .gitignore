@@ -22,3 +22,6 @@ yarn-error.log*
 *.sw?
 
 .pnpm-debug.log
+
+# scratch notes and experiments (not committed)
+/tmp
