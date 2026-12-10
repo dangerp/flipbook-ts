@@ -70,6 +70,9 @@ Pass them to the constructor, or change them later with `setOptions` (`undefined
 | `dragToFlip` | `true` | Flip by dragging or swiping. |
 | `swipeMin` | `3` | Pixels of movement before a drag starts a flip (and below which a click is a click). |
 | `wheel` | `'scroll'` | `'zoom'`: the wheel zooms; otherwise it scrolls the zoomed page. |
+| `motion` | `'auto'` | `'auto'` follows the visitor's `prefers-reduced-motion` (flips and zooms jump to their end state), `'full'` always animates, `'reduced'` never does. |
+| `label` | `'Book'` | Accessible name of the book (`role="region"`, `aria-label`). Page changes are announced politely ("Pages 4 and 5 of 24"). |
+| `keyboard` | `false` | `true` makes the book focusable and handles the arrow keys (flip) and `+` / `-` (zoom); modified keys and form fields are ignored. |
 
 Invalid options log a `[flipbook]` warning and are otherwise used as given.
 
@@ -87,6 +90,12 @@ Invalid options log a `[flipbook]` warning and are otherwise used as given.
 `book.state` is `{ page, numPages, canFlipLeft, canFlipRight, canZoomIn, canZoomOut }`
 (`canFlip*` is false while a flip is animating). Methods: `flipLeft()`, `flipRight()`, `zoomIn(at?)`,
 `zoomOut(at?)` (`at` is `{ pageX, pageY }`, or a mouse event, to keep fixed; without it the centre stays fixed), `setOptions()`, `resize()`, `destroy()`.
+
+## Accessibility
+
+The root is a labelled `region` (set `label`), a visually hidden live region announces the visible pages after each flip,
+and `motion: 'auto'` respects reduced-motion preferences. Keyboard control is opt-in (`keyboard: true`). Per-page
+alternative text is not supported yet.
 
 ## CSS
 

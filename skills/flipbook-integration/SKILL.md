@@ -50,6 +50,10 @@ Svelte: `onMount(() => { const b = new Flipbook(el, opts); return () => b.destro
 
 Next/Nuxt/SvelteKit: import is SSR-safe, but construct only inside client-only lifecycle hooks (`useEffect`, `onMounted`, `onMount`).
 
+## Accessibility
+
+Always pass a meaningful `label` (for example the document title). Consider `keyboard: true` for readers that have no other controls. Animations already respect `prefers-reduced-motion` (`motion: 'auto'`).
+
 ## Pitfalls
 
 - `pagesHiRes` must line up index-for-index with `pages`. If `pages` starts with `null` (cover), `pagesHiRes` needs a `null` or `''` in slot 0 too; dropping it makes zoomed pages show their neighbour's image. Entries that are `null`, `''` or missing fall back to the normal image.

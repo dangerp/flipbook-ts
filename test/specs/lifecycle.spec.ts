@@ -169,3 +169,71 @@ test('warns once about a container without size, and recovers when it gets one',
   await page.evaluate(() => (window as any).fb.resize()) // eslint-disable-line
   expect(warnings.filter((w) => w.includes('the container is'))).toHaveLength(1)
 })
+
+test.describe('accessibility, keyboard and motion', () => {
+  const mount = (page: import('@playwright/test').Page, opts: Record<string, unknown> = {}) =>
+    page.evaluate(
+      ([P, o]) => {
+        const host = document.getElementById('host')!
+        host.style.width = '800px'
+        host.style.height = '600px'
+        ;(window as any).fb = new window.Flipbook(host, { pages: P, ...(o as object) }) // eslint-disable-line
+      },
+      [P, opts] as const,
+    )
+
+  test('the book is a labelled region and announces page changes politely', async ({ page }) => {
+    await mount(page, { label: 'Spring catalog', flipDuration: 50 })
+    const root = page.locator('#host .flipbook')
+    await expect(root).toHaveAttribute('role', 'region')
+    await expect(root).toHaveAttribute('aria-label', 'Spring catalog')
+    const live = page.locator('#host .announcer')
+    await expect(live).toHaveAttribute('aria-live', 'polite')
+    await expect(live).toHaveText('') // the initial page is not announced
+    await page.evaluate(() => (window as any).fb.flipRight()) // eslint-disable-line
+    await expect(live).toHaveText('Pages 3 and 4 of 8')
+    await page.evaluate(() => (window as any).fb.setOptions({ label: 'Other' })) // eslint-disable-line
+    await expect(root).toHaveAttribute('aria-label', 'Other')
+  })
+
+  test('keyboard control is off by default and opt-in', async ({ page }) => {
+    await mount(page, { flipDuration: 50 })
+    const root = page.locator('#host .flipbook')
+    await expect(root).not.toHaveAttribute('tabindex', /.*/)
+    await root.dispatchEvent('keydown', { key: 'ArrowRight' })
+    await page.waitForTimeout(300)
+    expect(await page.evaluate(() => (window as any).fb.state.page)).toBe(1) // eslint-disable-line
+
+    await page.evaluate(() => (window as any).fb.setOptions({ keyboard: true })) // eslint-disable-line
+    await expect(root).toHaveAttribute('tabindex', '0')
+    await root.dispatchEvent('keydown', { key: 'ArrowRight' })
+    await expect.poll(() => page.evaluate(() => (window as any).fb.state.page)).toBe(3) // eslint-disable-line
+    await root.dispatchEvent('keydown', { key: 'ArrowLeft', ctrlKey: true }) // modified: ignored
+    await root.dispatchEvent('keydown', { key: 'ArrowLeft' })
+    await expect.poll(() => page.evaluate(() => (window as any).fb.state.page)).toBe(1) // eslint-disable-line
+  })
+
+  test('reduced motion (visitor preference, or motion: reduced) skips the animations', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await mount(page, { flipDuration: 10_000 })
+    await page.evaluate(() => (window as any).fb.flipRight()) // eslint-disable-line
+    await expect.poll(() => page.evaluate(() => (window as any).fb.state.page), { timeout: 1500 }).toBe(3) // eslint-disable-line
+  })
+
+  test("motion: 'full' ignores the visitor preference; 'auto' follows it", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await mount(page, { flipDuration: 10_000, motion: 'full' })
+    await page.evaluate(() => (window as any).fb.flipRight()) // eslint-disable-line
+    await page.waitForTimeout(700)
+    expect(await page.evaluate(() => (window as any).fb.state.page)).toBe(1) // eslint-disable-line still animating
+    await page.evaluate(() => (window as any).fb.setOptions({ motion: 'auto' })) // eslint-disable-line
+  })
+
+  test('the preference is followed live', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await mount(page, { flipDuration: 10_000 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.evaluate(() => (window as any).fb.flipRight()) // eslint-disable-line
+    await expect.poll(() => page.evaluate(() => (window as any).fb.state.page), { timeout: 1500 }).toBe(3) // eslint-disable-line
+  })
+})

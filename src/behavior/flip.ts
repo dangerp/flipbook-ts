@@ -2,6 +2,7 @@ import type { Ctx } from './ctx'
 import { get, set, setFlip } from './ctx'
 import { preloadImages } from './page-nav'
 import { easeInOut } from '../core/easing'
+import { flipDurationOf } from '../core/motion'
 import { canFlipLeft, canFlipRight, pageNumber, pageUrl } from '../core/page-model'
 import type { Direction } from '../core/types'
 
@@ -54,7 +55,7 @@ export function flipStart(c: Ctx, direction: Direction, auto: boolean): void {
 export function flipAuto(c: Ctx, ease: boolean): void {
   const t0 = c.env.now()
   const m0 = get(c)
-  const duration = m0.flipDuration * (1 - m0.flip.progress)
+  const duration = flipDurationOf(m0) * (1 - m0.flip.progress)
   const startRatio = m0.flip.progress
   setFlip(c, { auto: true })
   c.emit(`flip-${m0.flip.direction!}-start`, pageNumber(get(c)))
@@ -88,7 +89,7 @@ export function flipAuto(c: Ctx, ease: boolean): void {
 export function flipRevert(c: Ctx): void {
   const t0 = c.env.now()
   const m0 = get(c)
-  const duration = m0.flipDuration * m0.flip.progress
+  const duration = flipDurationOf(m0) * m0.flip.progress
   const startRatio = m0.flip.progress
   setFlip(c, { auto: true })
   const animate = (): void =>

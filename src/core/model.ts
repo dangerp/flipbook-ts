@@ -44,6 +44,8 @@ export interface Data {
   loadedImages: Readonly<Record<string, true>>
   /** Internet Explorer (Trident) user agent; decided once at construction. */
   ie: boolean
+  /** Animations are skipped (the `motion` option, or the visitor's reduced-motion preference). */
+  reducedMotion: boolean
 }
 
 /** Everything the pure functions read: options and data in one flat object (like the legacy `this`). */
@@ -82,5 +84,6 @@ export function initialData(ie: boolean): Data {
     scrollTop: 0,
     loadedImages: {},
     ie: ie,
+    reducedMotion: false,
   }
 }

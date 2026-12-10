@@ -64,12 +64,13 @@ test.describe('computed styles', () => {
     expect(bg).toBe('rgb(221, 221, 221)')
   })
 
-  test('public structure: root > slot content, then .viewport', async ({ fb }) => {
+  test('public structure: root > .viewport, then the visually hidden live region', async ({ fb }) => {
     await fb.open({ pages: pages(6) }, LANDSCAPE)
     const structure = await fb.page.evaluate(() => {
       const root = document.getElementById('host')!.firstElementChild!
       return { rootTag: root.tagName, children: Array.from(root.children).map((c) => c.className) }
     })
-    expect(structure).toEqual({ rootTag: 'DIV', children: ['viewport drag-to-scroll'] })
+    expect(structure).toEqual({ rootTag: 'DIV', children: ['viewport drag-to-scroll', 'announcer'] })
+    // intended change from the original (which had only .viewport): the live region announces page changes
   })
 })

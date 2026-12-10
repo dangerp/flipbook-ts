@@ -46,6 +46,9 @@ describe('validateOptions in detail', () => {
     ['loadingImage', 5, /loadingImage.*string/],
     ['wheel', 5, /wheel.*string/],
     ['forwardDirection', 'up', /forwardDirection.*"left" or "right"/],
+    ['motion', 'fast', /motion.*"auto", "full" or "reduced"/],
+    ['keyboard', 'yes', /keyboard.*boolean/],
+    ['label', 3, /label.*string/],
     ['zooms', 'x', /zooms.*array or null/],
     ['startPage', 'x', /startPage.*number or null/],
   ]

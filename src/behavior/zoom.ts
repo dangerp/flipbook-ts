@@ -1,6 +1,7 @@
 import type { Ctx } from './ctx'
 import { get, set } from './ctx'
 import { preloadImages } from './page-nav'
+import { zoomDurationOf } from '../core/motion'
 import { canZoomIn, canZoomOut, zoomsList } from '../core/page-model'
 import { planZoom, zoomFrame } from '../core/zoom-math'
 import type { ZoomAt } from '../core/types'
@@ -49,9 +50,10 @@ export function zoomTo(c: Ctx, zoom: number, at: ZoomAt | null = null): void {
     c.env.raf(() => {
       const m = get(c)
       const t = c.env.now() - t0
-      const f = zoomFrame(plan, t, m.zoomDuration, m.ie)
+      const duration = zoomDurationOf(m)
+      const f = zoomFrame(plan, t, duration, m.ie)
       set(c, { zoom: f.zoom, scrollLeft: f.scrollLeft, scrollTop: f.scrollTop })
-      if (t < m.zoomDuration) {
+      if (t < duration) {
         animate()
       } else {
         c.emit('zoom-end', zoom)

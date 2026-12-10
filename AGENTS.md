@@ -48,7 +48,8 @@ unless asked.
 ## Things to know before editing
 
 - Public API changes also need the examples in `examples/integrations` updated (CI type-checks them).
-- **Parity first.** Do not change behavior casually. Many odd behaviors are intentional copies of the original;
+- **Parity is no longer the goal.** The port is complete; fixes, features and behavior changes are welcome. Keep changes deliberate: the golden-backed suite still pins the original's behavior, so an intended change means updating the affected tests (and goldens, with `UPDATE_GOLDEN=1`) in the same commit and saying why. The next bullet describes the original rule, which applies to anything you do not intend to change.
+- **Parity first (for what is not being changed).** Do not change behavior casually. Many odd behaviors are intentional copies of the original;
   tests named `characterization: ...` pin them. Changing one means editing the test in the same commit and saying why.
   Goldens are re-recorded (`UPDATE_GOLDEN=1`) only for an intended, agreed change.
 - **Pure core, effects at the edges.** Computed values are functions of a state snapshot (`Model`); writes go
